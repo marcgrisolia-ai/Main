@@ -1,0 +1,5557 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-04-14T12:03:14.626227+00:00",
+    "phase": [
+      "phase_1_audit",
+      "phase_2_mapping"
+    ],
+    "source_files": [
+      "/Users/marcrodriguez/Desktop/IP_DUST/IEC 62208_9.9.2_Degree of protection IP Water test 5.dotm",
+      "/Users/marcrodriguez/Desktop/IP_DUST/Degree of Protection IP SOLID Test (IP CODE)_v05 (1).xlsm"
+    ]
+  },
+  "excel_audit": {
+    "file": {
+      "name": "Degree of Protection IP SOLID Test (IP CODE)_v05 (1).xlsm",
+      "path": "/Users/marcrodriguez/Desktop/IP_DUST/Degree of Protection IP SOLID Test (IP CODE)_v05 (1).xlsm",
+      "size_bytes": 12240757,
+      "sha256": "2a473f612e64d8521190a9aa802c7c969229252472a6932dc78153ac21ec9b86"
+    },
+    "workbook": {
+      "sheet_names": [
+        "Registro",
+        "RECUPERAR DATOS",
+        "Recuperar ",
+        "Cálculos tiempos",
+        "Options",
+        "Sheet3"
+      ],
+      "sheets_meta": {
+        "Registro": {
+          "max_row": 281,
+          "max_column": 216,
+          "merged_range_count": 499
+        },
+        "RECUPERAR DATOS": {
+          "max_row": 281,
+          "max_column": 216,
+          "merged_range_count": 490
+        },
+        "Recuperar ": {
+          "max_row": 277,
+          "max_column": 216,
+          "merged_range_count": 477
+        },
+        "Cálculos tiempos": {
+          "max_row": 92,
+          "max_column": 52,
+          "merged_range_count": 45
+        },
+        "Options": {
+          "max_row": 62,
+          "max_column": 37,
+          "merged_range_count": 0
+        },
+        "Sheet3": {
+          "max_row": 48,
+          "max_column": 1,
+          "merged_range_count": 0
+        }
+      }
+    },
+    "registro_test_parameter_and_results": {
+      "row_range": "108-182",
+      "sample_columns": [
+        "Y",
+        "AC",
+        "AG"
+      ],
+      "required_column_anchor": "S",
+      "nonempty_cell_count": 161,
+      "formula_cell_count": 16,
+      "nonempty_cells": [
+        {
+          "cell": "A108",
+          "row": 108,
+          "col": 1,
+          "value": "TEST PARAMETER AND RESULTS ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C108",
+          "row": 108,
+          "col": 3,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S108",
+          "row": 108,
+          "col": 19,
+          "value": "Requiered",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y108",
+          "row": 108,
+          "col": 25,
+          "value": "Samples  Tested",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y109",
+          "row": 109,
+          "col": 25,
+          "value": 1,
+          "is_formula": false,
+          "data_type": "n",
+          "number_format": "General"
+        },
+        {
+          "cell": "AC109",
+          "row": 109,
+          "col": 29,
+          "value": 2,
+          "is_formula": false,
+          "data_type": "n",
+          "number_format": "General"
+        },
+        {
+          "cell": "AG109",
+          "row": 109,
+          "col": 33,
+          "value": 3,
+          "is_formula": false,
+          "data_type": "n",
+          "number_format": "General"
+        },
+        {
+          "cell": "C110",
+          "row": 110,
+          "col": 3,
+          "value": "5.1 PROTECCION AGAINST ACCESS TO HAZARDOUS PARTS  (Meaning for the protection of Equipment)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S110",
+          "row": 110,
+          "col": 19,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x13791aca0>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "D112",
+          "row": 112,
+          "col": 4,
+          "value": "Diameter of probe",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R112",
+          "row": 112,
+          "col": 18,
+          "value": "mm",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S112",
+          "row": 112,
+          "col": 19,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x13791eac0>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "D113",
+          "row": 113,
+          "col": 4,
+          "value": "Force",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R113",
+          "row": 113,
+          "col": 18,
+          "value": "N",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S113",
+          "row": 113,
+          "col": 19,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137921220>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "D114",
+          "row": 114,
+          "col": 4,
+          "value": "Acceptance conditions EN 60529",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R114",
+          "row": 114,
+          "col": 18,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S114",
+          "row": 114,
+          "col": 19,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D115",
+          "row": 115,
+          "col": 4,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x13793a040>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "R115",
+          "row": 115,
+          "col": 18,
+          "value": "P/F",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S115",
+          "row": 115,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D116",
+          "row": 116,
+          "col": 4,
+          "value": "Test according to the standard IEC 62208",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D117",
+          "row": 117,
+          "col": 4,
+          "value": "Probe NO penetrates in the enclosure",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R117",
+          "row": 117,
+          "col": 18,
+          "value": "P/F",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S117",
+          "row": 117,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C118",
+          "row": 118,
+          "col": 3,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D118",
+          "row": 118,
+          "col": 4,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R118",
+          "row": 118,
+          "col": 18,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S118",
+          "row": 118,
+          "col": 19,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C119",
+          "row": 119,
+          "col": 3,
+          "value": "5.2 PROTECTION AGAINST SOLID FOREIGN OBJETS  (Meaning for the protection of persons)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R119",
+          "row": 119,
+          "col": 18,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S119",
+          "row": 119,
+          "col": 19,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C121",
+          "row": 121,
+          "col": 3,
+          "value": "13.2 Test conditions for first characteristic numerals 1, 2, 3, 4",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R121",
+          "row": 121,
+          "col": 18,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "AP121",
+          "row": 121,
+          "col": 42,
+          "value": "±",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D122",
+          "row": 122,
+          "col": 4,
+          "value": "The object probe is pushed against any openings of the enclosure with the force specified.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R122",
+          "row": 122,
+          "col": 18,
+          "value": "P/F",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S122",
+          "row": 122,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C124",
+          "row": 124,
+          "col": 3,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D124",
+          "row": 124,
+          "col": 4,
+          "value": "Diameter of probe",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R124",
+          "row": 124,
+          "col": 18,
+          "value": "mm",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S124",
+          "row": 124,
+          "col": 19,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137944eb0>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "D125",
+          "row": 125,
+          "col": 4,
+          "value": "Force",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R125",
+          "row": 125,
+          "col": 18,
+          "value": "N",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S125",
+          "row": 125,
+          "col": 19,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137947610>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "C127",
+          "row": 127,
+          "col": 3,
+          "value": "13.3 Acceptance conditions",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D128",
+          "row": 128,
+          "col": 4,
+          "value": "The protection is satisfactory if the full diameter of the probe specified does not pass through any opening.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R128",
+          "row": 128,
+          "col": 18,
+          "value": "P/F",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S128",
+          "row": 128,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "AL128",
+          "row": 128,
+          "col": 38,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C130",
+          "row": 130,
+          "col": 3,
+          "value": "13.4 IP5X PROTECTION DEGREE",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "AL130",
+          "row": 130,
+          "col": 38,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D132",
+          "row": 132,
+          "col": 4,
+          "value": "Category 1: Enclosures where the normal working cycle of the equipment causes reductions in air pressure within the enclosure below that of the surrounding air, for example, due to thermal cycling effects.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R132",
+          "row": 132,
+          "col": 18,
+          "value": "P/F",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S132",
+          "row": 132,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D134",
+          "row": 134,
+          "col": 4,
+          "value": "The depression no exceed 2 kPa (20 mbar)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R134",
+          "row": 134,
+          "col": 18,
+          "value": "mbar",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S134",
+          "row": 134,
+          "col": 19,
+          "value": "≤ 2 kPa (20 mbar)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D136",
+          "row": 136,
+          "col": 4,
+          "value": "If an extraction rate of 40 to 60 volumes per hour is obtained the duration of the test is 2 h.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R136",
+          "row": 136,
+          "col": 18,
+          "value": "h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S136",
+          "row": 136,
+          "col": 19,
+          "value": "2h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y136",
+          "row": 136,
+          "col": 25,
+          "value": "=IFERROR((Y138-Y137),\"-\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "AC136",
+          "row": 136,
+          "col": 29,
+          "value": "=IFERROR((AC138-AC137),\"-\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "AG136",
+          "row": 136,
+          "col": 33,
+          "value": "=IFERROR((AG138-AG137),\"-\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "D137",
+          "row": 137,
+          "col": 4,
+          "value": "Start date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S137",
+          "row": 137,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D138",
+          "row": 138,
+          "col": 4,
+          "value": "End date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S138",
+          "row": 138,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D140",
+          "row": 140,
+          "col": 4,
+          "value": "the extraction rate is < 40 volumes per hour, the test is continued until 80 volumes have been drawn through, or a period of 8 h has elapsed.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R140",
+          "row": 140,
+          "col": 18,
+          "value": "h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S140",
+          "row": 140,
+          "col": 19,
+          "value": "Continued until 80 volumes have been drawn through, or a period of 8 h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y140",
+          "row": 140,
+          "col": 25,
+          "value": "=IFERROR((Y142-Y141),\"-\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "h:mm;@"
+        },
+        {
+          "cell": "AC140",
+          "row": 140,
+          "col": 29,
+          "value": "=IFERROR((AC142-AC141),\"-\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "h:mm;@"
+        },
+        {
+          "cell": "AG140",
+          "row": 140,
+          "col": 33,
+          "value": "=IFERROR((AG142-AG141),\"-\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "h:mm;@"
+        },
+        {
+          "cell": "D141",
+          "row": 141,
+          "col": 4,
+          "value": "Start date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S141",
+          "row": 141,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D142",
+          "row": 142,
+          "col": 4,
+          "value": "End date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S142",
+          "row": 142,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D143",
+          "row": 143,
+          "col": 4,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R143",
+          "row": 143,
+          "col": 18,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S143",
+          "row": 143,
+          "col": 19,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "A144",
+          "row": 144,
+          "col": 1,
+          "value": "The results are referred exclusively to the sample, product or material delivered to the Laboratory, as indicated in the paragraph regarding the description of the material received, and tested under the conditions described in this document. This document is confidential and property of SCHNEIDER ELECTRIC and Universal Enclosures division.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "A145",
+          "row": 145,
+          "col": 1,
+          "value": "Without the approval of the SCHNEIDER ELECTRIC laboratory, this report should not be reproduced, except when reproduced in full  to provide assurance that parts of a report are not taken out of context.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "A146",
+          "row": 146,
+          "col": 1,
+          "value": "=A1",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "A147",
+          "row": 147,
+          "col": 1,
+          "value": "TEST PARAMETER AND RESULTS ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C147",
+          "row": 147,
+          "col": 3,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S147",
+          "row": 147,
+          "col": 19,
+          "value": "Requiered",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y147",
+          "row": 147,
+          "col": 25,
+          "value": "Samples  Tested",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y148",
+          "row": 148,
+          "col": 25,
+          "value": 1,
+          "is_formula": false,
+          "data_type": "n",
+          "number_format": "General"
+        },
+        {
+          "cell": "AC148",
+          "row": 148,
+          "col": 29,
+          "value": 2,
+          "is_formula": false,
+          "data_type": "n",
+          "number_format": "General"
+        },
+        {
+          "cell": "AG148",
+          "row": 148,
+          "col": 33,
+          "value": 3,
+          "is_formula": false,
+          "data_type": "n",
+          "number_format": "General"
+        },
+        {
+          "cell": "D149",
+          "row": 149,
+          "col": 4,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R149",
+          "row": 149,
+          "col": 18,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S149",
+          "row": 149,
+          "col": 19,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C150",
+          "row": 150,
+          "col": 3,
+          "value": "13.4 IP5X PROTECTION DEGREE",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D152",
+          "row": 152,
+          "col": 4,
+          "value": "Category 2: Enclosures where no pressure difference relative to the surrounding air is present.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R152",
+          "row": 152,
+          "col": 18,
+          "value": "P/F",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S152",
+          "row": 152,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Z153",
+          "row": 153,
+          "col": 26,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "AD153",
+          "row": 153,
+          "col": 30,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "AH153",
+          "row": 153,
+          "col": 34,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D154",
+          "row": 154,
+          "col": 4,
+          "value": "The test shall be continued for a period of ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R154",
+          "row": 154,
+          "col": 18,
+          "value": "h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S154",
+          "row": 154,
+          "col": 19,
+          "value": "8 h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y154",
+          "row": 154,
+          "col": 25,
+          "value": "=IFERROR((Y156-Y155),\"-\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "h:mm;@"
+        },
+        {
+          "cell": "AC154",
+          "row": 154,
+          "col": 29,
+          "value": "=AC156-AC155",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "AG154",
+          "row": 154,
+          "col": 33,
+          "value": "=AG156-AG155",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "D155",
+          "row": 155,
+          "col": 4,
+          "value": "Start date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S155",
+          "row": 155,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D156",
+          "row": 156,
+          "col": 4,
+          "value": "End date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S156",
+          "row": 156,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D158",
+          "row": 158,
+          "col": 4,
+          "value": "13.5.2 Acceptance conditions for first characteristic numeral 5",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R158",
+          "row": 158,
+          "col": 18,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S158",
+          "row": 158,
+          "col": 19,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D159",
+          "row": 159,
+          "col": 4,
+          "value": "According to IEC 60529",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D161",
+          "row": 161,
+          "col": 4,
+          "value": "The protection is satisfactory if, on inspection, talcum powder has not accumulated in a\nquantity or location such that, as with any other kind of dust, it could interfere with the correct\noperation of the equipment or impair safety. Except for special cases to be clearly specified in the relevant product standard, no dust shall deposit where it could lead to tracking along the creepage distances.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R161",
+          "row": 161,
+          "col": 18,
+          "value": "P/F",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S161",
+          "row": 161,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D163",
+          "row": 163,
+          "col": 4,
+          "value": "According to IEC 62208",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D164",
+          "row": 164,
+          "col": 4,
+          "value": "After the test, talcum powder shall not form deposits of more than 1 g/m2.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S164",
+          "row": 164,
+          "col": 19,
+          "value": "≤ 1 g/m2.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "AM164",
+          "row": 164,
+          "col": 39,
+          "value": "Indicar el peso del cristal antes y después + polvo en REPORT REMARK",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D166",
+          "row": 166,
+          "col": 4,
+          "value": "According to IEC 62208",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S166",
+          "row": 166,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y166",
+          "row": 166,
+          "col": 25,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137a21670>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "AC166",
+          "row": 166,
+          "col": 29,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137a216d0>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "AG166",
+          "row": 166,
+          "col": 33,
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137a21730>",
+          "is_formula": false,
+          "data_type": "f",
+          "number_format": "General"
+        },
+        {
+          "cell": "C168",
+          "row": 168,
+          "col": 3,
+          "value": "IPX6 Protection degree (with depression)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R168",
+          "row": 168,
+          "col": 18,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S168",
+          "row": 168,
+          "col": 19,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "C170",
+          "row": 170,
+          "col": 3,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R170",
+          "row": 170,
+          "col": 18,
+          "value": "mbar",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S170",
+          "row": 170,
+          "col": 19,
+          "value": "≤ 2 kPa (20 mbar)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D172",
+          "row": 172,
+          "col": 4,
+          "value": "If an extraction rate of 40 to 60 volumes per hour is obtained the duration of the test is 2 h.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R172",
+          "row": 172,
+          "col": 18,
+          "value": "h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S172",
+          "row": 172,
+          "col": 19,
+          "value": "2h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y172",
+          "row": 172,
+          "col": 25,
+          "value": "=IFERROR(Y174-Y173,\"---\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "AC172",
+          "row": 172,
+          "col": 29,
+          "value": "=IFERROR(AC174-AC173,\"---\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "AG172",
+          "row": 172,
+          "col": 33,
+          "value": "=IFERROR(AG174-AG173,\"---\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "D173",
+          "row": 173,
+          "col": 4,
+          "value": "Start date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S173",
+          "row": 173,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D174",
+          "row": 174,
+          "col": 4,
+          "value": "End date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S174",
+          "row": 174,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D176",
+          "row": 176,
+          "col": 4,
+          "value": "the extraction rate is < 40 volumes per hour, the test is continued until 80 volumes have been drawn through, or a period of 8 h has elapsed.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R176",
+          "row": 176,
+          "col": 18,
+          "value": "h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S176",
+          "row": 176,
+          "col": 19,
+          "value": "Continued until 80 volumes have been drawn through, or a period of 8 h",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "Y176",
+          "row": 176,
+          "col": 25,
+          "value": "=IFERROR(Y178-Y177,\"---\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "AC176",
+          "row": 176,
+          "col": 29,
+          "value": "=IFERROR(AC178-AC177,\"---\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "AG176",
+          "row": 176,
+          "col": 33,
+          "value": "=IFERROR(AG178-AG177,\"---\")",
+          "is_formula": true,
+          "data_type": "f",
+          "number_format": "[h]:mm;@"
+        },
+        {
+          "cell": "D177",
+          "row": 177,
+          "col": 4,
+          "value": "Start date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S177",
+          "row": 177,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D178",
+          "row": 178,
+          "col": 4,
+          "value": "End date (dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S178",
+          "row": 178,
+          "col": 19,
+          "value": "(dd/mm/yyyy hh:mm)",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D179",
+          "row": 179,
+          "col": 4,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S179",
+          "row": 179,
+          "col": 19,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D180",
+          "row": 180,
+          "col": 4,
+          "value": "13.6.2 Acceptance conditions",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "D181",
+          "row": 181,
+          "col": 4,
+          "value": "The protection is satisfactory if no deposit of dust is observable inside the enclosure at the end of the test.",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "R181",
+          "row": 181,
+          "col": 18,
+          "value": "P/F",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "S181",
+          "row": 181,
+          "col": 19,
+          "value": "P",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "A182",
+          "row": 182,
+          "col": 1,
+          "value": "CONCLUSION ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        },
+        {
+          "cell": "L182",
+          "row": 182,
+          "col": 12,
+          "value": " ",
+          "is_formula": false,
+          "data_type": "s",
+          "number_format": "General"
+        }
+      ],
+      "row_snapshots": [
+        {
+          "row": 108,
+          "cells": [
+            {
+              "cell": "A108",
+              "row": 108,
+              "col": 1,
+              "value": "TEST PARAMETER AND RESULTS ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "C108",
+              "row": 108,
+              "col": 3,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S108",
+              "row": 108,
+              "col": 19,
+              "value": "Requiered",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "Y108",
+              "row": 108,
+              "col": 25,
+              "value": "Samples  Tested",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 109,
+          "cells": [
+            {
+              "cell": "Y109",
+              "row": 109,
+              "col": 25,
+              "value": 1,
+              "is_formula": false,
+              "data_type": "n",
+              "number_format": "General"
+            },
+            {
+              "cell": "AC109",
+              "row": 109,
+              "col": 29,
+              "value": 2,
+              "is_formula": false,
+              "data_type": "n",
+              "number_format": "General"
+            },
+            {
+              "cell": "AG109",
+              "row": 109,
+              "col": 33,
+              "value": 3,
+              "is_formula": false,
+              "data_type": "n",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 110,
+          "cells": [
+            {
+              "cell": "C110",
+              "row": 110,
+              "col": 3,
+              "value": "5.1 PROTECCION AGAINST ACCESS TO HAZARDOUS PARTS  (Meaning for the protection of Equipment)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S110",
+              "row": 110,
+              "col": 19,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x13791aca0>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 111,
+          "cells": []
+        },
+        {
+          "row": 112,
+          "cells": [
+            {
+              "cell": "D112",
+              "row": 112,
+              "col": 4,
+              "value": "Diameter of probe",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R112",
+              "row": 112,
+              "col": 18,
+              "value": "mm",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S112",
+              "row": 112,
+              "col": 19,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x13791eac0>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 113,
+          "cells": [
+            {
+              "cell": "D113",
+              "row": 113,
+              "col": 4,
+              "value": "Force",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R113",
+              "row": 113,
+              "col": 18,
+              "value": "N",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S113",
+              "row": 113,
+              "col": 19,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137921220>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 114,
+          "cells": [
+            {
+              "cell": "D114",
+              "row": 114,
+              "col": 4,
+              "value": "Acceptance conditions EN 60529",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R114",
+              "row": 114,
+              "col": 18,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S114",
+              "row": 114,
+              "col": 19,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 115,
+          "cells": [
+            {
+              "cell": "D115",
+              "row": 115,
+              "col": 4,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x13793a040>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            },
+            {
+              "cell": "R115",
+              "row": 115,
+              "col": 18,
+              "value": "P/F",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S115",
+              "row": 115,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 116,
+          "cells": [
+            {
+              "cell": "D116",
+              "row": 116,
+              "col": 4,
+              "value": "Test according to the standard IEC 62208",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 117,
+          "cells": [
+            {
+              "cell": "D117",
+              "row": 117,
+              "col": 4,
+              "value": "Probe NO penetrates in the enclosure",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R117",
+              "row": 117,
+              "col": 18,
+              "value": "P/F",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S117",
+              "row": 117,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 118,
+          "cells": [
+            {
+              "cell": "C118",
+              "row": 118,
+              "col": 3,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "D118",
+              "row": 118,
+              "col": 4,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R118",
+              "row": 118,
+              "col": 18,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S118",
+              "row": 118,
+              "col": 19,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 119,
+          "cells": [
+            {
+              "cell": "C119",
+              "row": 119,
+              "col": 3,
+              "value": "5.2 PROTECTION AGAINST SOLID FOREIGN OBJETS  (Meaning for the protection of persons)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R119",
+              "row": 119,
+              "col": 18,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S119",
+              "row": 119,
+              "col": 19,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 120,
+          "cells": []
+        },
+        {
+          "row": 121,
+          "cells": [
+            {
+              "cell": "C121",
+              "row": 121,
+              "col": 3,
+              "value": "13.2 Test conditions for first characteristic numerals 1, 2, 3, 4",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R121",
+              "row": 121,
+              "col": 18,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "AP121",
+              "row": 121,
+              "col": 42,
+              "value": "±",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 122,
+          "cells": [
+            {
+              "cell": "D122",
+              "row": 122,
+              "col": 4,
+              "value": "The object probe is pushed against any openings of the enclosure with the force specified.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R122",
+              "row": 122,
+              "col": 18,
+              "value": "P/F",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S122",
+              "row": 122,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 123,
+          "cells": []
+        },
+        {
+          "row": 124,
+          "cells": [
+            {
+              "cell": "C124",
+              "row": 124,
+              "col": 3,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "D124",
+              "row": 124,
+              "col": 4,
+              "value": "Diameter of probe",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R124",
+              "row": 124,
+              "col": 18,
+              "value": "mm",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S124",
+              "row": 124,
+              "col": 19,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137944eb0>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 125,
+          "cells": [
+            {
+              "cell": "D125",
+              "row": 125,
+              "col": 4,
+              "value": "Force",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R125",
+              "row": 125,
+              "col": 18,
+              "value": "N",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S125",
+              "row": 125,
+              "col": 19,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137947610>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 126,
+          "cells": []
+        },
+        {
+          "row": 127,
+          "cells": [
+            {
+              "cell": "C127",
+              "row": 127,
+              "col": 3,
+              "value": "13.3 Acceptance conditions",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 128,
+          "cells": [
+            {
+              "cell": "D128",
+              "row": 128,
+              "col": 4,
+              "value": "The protection is satisfactory if the full diameter of the probe specified does not pass through any opening.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R128",
+              "row": 128,
+              "col": 18,
+              "value": "P/F",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S128",
+              "row": 128,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "AL128",
+              "row": 128,
+              "col": 38,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 129,
+          "cells": []
+        },
+        {
+          "row": 130,
+          "cells": [
+            {
+              "cell": "C130",
+              "row": 130,
+              "col": 3,
+              "value": "13.4 IP5X PROTECTION DEGREE",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "AL130",
+              "row": 130,
+              "col": 38,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 131,
+          "cells": []
+        },
+        {
+          "row": 132,
+          "cells": [
+            {
+              "cell": "D132",
+              "row": 132,
+              "col": 4,
+              "value": "Category 1: Enclosures where the normal working cycle of the equipment causes reductions in air pressure within the enclosure below that of the surrounding air, for example, due to thermal cycling effects.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R132",
+              "row": 132,
+              "col": 18,
+              "value": "P/F",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S132",
+              "row": 132,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 133,
+          "cells": []
+        },
+        {
+          "row": 134,
+          "cells": [
+            {
+              "cell": "D134",
+              "row": 134,
+              "col": 4,
+              "value": "The depression no exceed 2 kPa (20 mbar)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R134",
+              "row": 134,
+              "col": 18,
+              "value": "mbar",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S134",
+              "row": 134,
+              "col": 19,
+              "value": "≤ 2 kPa (20 mbar)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 135,
+          "cells": []
+        },
+        {
+          "row": 136,
+          "cells": [
+            {
+              "cell": "D136",
+              "row": 136,
+              "col": 4,
+              "value": "If an extraction rate of 40 to 60 volumes per hour is obtained the duration of the test is 2 h.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R136",
+              "row": 136,
+              "col": 18,
+              "value": "h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S136",
+              "row": 136,
+              "col": 19,
+              "value": "2h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "Y136",
+              "row": 136,
+              "col": 25,
+              "value": "=IFERROR((Y138-Y137),\"-\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            },
+            {
+              "cell": "AC136",
+              "row": 136,
+              "col": 29,
+              "value": "=IFERROR((AC138-AC137),\"-\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            },
+            {
+              "cell": "AG136",
+              "row": 136,
+              "col": 33,
+              "value": "=IFERROR((AG138-AG137),\"-\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            }
+          ]
+        },
+        {
+          "row": 137,
+          "cells": [
+            {
+              "cell": "D137",
+              "row": 137,
+              "col": 4,
+              "value": "Start date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S137",
+              "row": 137,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 138,
+          "cells": [
+            {
+              "cell": "D138",
+              "row": 138,
+              "col": 4,
+              "value": "End date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S138",
+              "row": 138,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 139,
+          "cells": []
+        },
+        {
+          "row": 140,
+          "cells": [
+            {
+              "cell": "D140",
+              "row": 140,
+              "col": 4,
+              "value": "the extraction rate is < 40 volumes per hour, the test is continued until 80 volumes have been drawn through, or a period of 8 h has elapsed.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R140",
+              "row": 140,
+              "col": 18,
+              "value": "h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S140",
+              "row": 140,
+              "col": 19,
+              "value": "Continued until 80 volumes have been drawn through, or a period of 8 h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "Y140",
+              "row": 140,
+              "col": 25,
+              "value": "=IFERROR((Y142-Y141),\"-\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "h:mm;@"
+            },
+            {
+              "cell": "AC140",
+              "row": 140,
+              "col": 29,
+              "value": "=IFERROR((AC142-AC141),\"-\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "h:mm;@"
+            },
+            {
+              "cell": "AG140",
+              "row": 140,
+              "col": 33,
+              "value": "=IFERROR((AG142-AG141),\"-\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "h:mm;@"
+            }
+          ]
+        },
+        {
+          "row": 141,
+          "cells": [
+            {
+              "cell": "D141",
+              "row": 141,
+              "col": 4,
+              "value": "Start date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S141",
+              "row": 141,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 142,
+          "cells": [
+            {
+              "cell": "D142",
+              "row": 142,
+              "col": 4,
+              "value": "End date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S142",
+              "row": 142,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 143,
+          "cells": [
+            {
+              "cell": "D143",
+              "row": 143,
+              "col": 4,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R143",
+              "row": 143,
+              "col": 18,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S143",
+              "row": 143,
+              "col": 19,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 144,
+          "cells": [
+            {
+              "cell": "A144",
+              "row": 144,
+              "col": 1,
+              "value": "The results are referred exclusively to the sample, product or material delivered to the Laboratory, as indicated in the paragraph regarding the description of the material received, and tested under the conditions described in this document. This document is confidential and property of SCHNEIDER ELECTRIC and Universal Enclosures division.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 145,
+          "cells": [
+            {
+              "cell": "A145",
+              "row": 145,
+              "col": 1,
+              "value": "Without the approval of the SCHNEIDER ELECTRIC laboratory, this report should not be reproduced, except when reproduced in full  to provide assurance that parts of a report are not taken out of context.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 146,
+          "cells": [
+            {
+              "cell": "A146",
+              "row": 146,
+              "col": 1,
+              "value": "=A1",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 147,
+          "cells": [
+            {
+              "cell": "A147",
+              "row": 147,
+              "col": 1,
+              "value": "TEST PARAMETER AND RESULTS ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "C147",
+              "row": 147,
+              "col": 3,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S147",
+              "row": 147,
+              "col": 19,
+              "value": "Requiered",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "Y147",
+              "row": 147,
+              "col": 25,
+              "value": "Samples  Tested",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 148,
+          "cells": [
+            {
+              "cell": "Y148",
+              "row": 148,
+              "col": 25,
+              "value": 1,
+              "is_formula": false,
+              "data_type": "n",
+              "number_format": "General"
+            },
+            {
+              "cell": "AC148",
+              "row": 148,
+              "col": 29,
+              "value": 2,
+              "is_formula": false,
+              "data_type": "n",
+              "number_format": "General"
+            },
+            {
+              "cell": "AG148",
+              "row": 148,
+              "col": 33,
+              "value": 3,
+              "is_formula": false,
+              "data_type": "n",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 149,
+          "cells": [
+            {
+              "cell": "D149",
+              "row": 149,
+              "col": 4,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R149",
+              "row": 149,
+              "col": 18,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S149",
+              "row": 149,
+              "col": 19,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 150,
+          "cells": [
+            {
+              "cell": "C150",
+              "row": 150,
+              "col": 3,
+              "value": "13.4 IP5X PROTECTION DEGREE",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 151,
+          "cells": []
+        },
+        {
+          "row": 152,
+          "cells": [
+            {
+              "cell": "D152",
+              "row": 152,
+              "col": 4,
+              "value": "Category 2: Enclosures where no pressure difference relative to the surrounding air is present.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R152",
+              "row": 152,
+              "col": 18,
+              "value": "P/F",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S152",
+              "row": 152,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 153,
+          "cells": [
+            {
+              "cell": "Z153",
+              "row": 153,
+              "col": 26,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "AD153",
+              "row": 153,
+              "col": 30,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "AH153",
+              "row": 153,
+              "col": 34,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 154,
+          "cells": [
+            {
+              "cell": "D154",
+              "row": 154,
+              "col": 4,
+              "value": "The test shall be continued for a period of ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R154",
+              "row": 154,
+              "col": 18,
+              "value": "h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S154",
+              "row": 154,
+              "col": 19,
+              "value": "8 h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "Y154",
+              "row": 154,
+              "col": 25,
+              "value": "=IFERROR((Y156-Y155),\"-\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "h:mm;@"
+            },
+            {
+              "cell": "AC154",
+              "row": 154,
+              "col": 29,
+              "value": "=AC156-AC155",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            },
+            {
+              "cell": "AG154",
+              "row": 154,
+              "col": 33,
+              "value": "=AG156-AG155",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            }
+          ]
+        },
+        {
+          "row": 155,
+          "cells": [
+            {
+              "cell": "D155",
+              "row": 155,
+              "col": 4,
+              "value": "Start date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S155",
+              "row": 155,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 156,
+          "cells": [
+            {
+              "cell": "D156",
+              "row": 156,
+              "col": 4,
+              "value": "End date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S156",
+              "row": 156,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 157,
+          "cells": []
+        },
+        {
+          "row": 158,
+          "cells": [
+            {
+              "cell": "D158",
+              "row": 158,
+              "col": 4,
+              "value": "13.5.2 Acceptance conditions for first characteristic numeral 5",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R158",
+              "row": 158,
+              "col": 18,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S158",
+              "row": 158,
+              "col": 19,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 159,
+          "cells": [
+            {
+              "cell": "D159",
+              "row": 159,
+              "col": 4,
+              "value": "According to IEC 60529",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 160,
+          "cells": []
+        },
+        {
+          "row": 161,
+          "cells": [
+            {
+              "cell": "D161",
+              "row": 161,
+              "col": 4,
+              "value": "The protection is satisfactory if, on inspection, talcum powder has not accumulated in a\nquantity or location such that, as with any other kind of dust, it could interfere with the correct\noperation of the equipment or impair safety. Except for special cases to be clearly specified in the relevant product standard, no dust shall deposit where it could lead to tracking along the creepage distances.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R161",
+              "row": 161,
+              "col": 18,
+              "value": "P/F",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S161",
+              "row": 161,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 162,
+          "cells": []
+        },
+        {
+          "row": 163,
+          "cells": [
+            {
+              "cell": "D163",
+              "row": 163,
+              "col": 4,
+              "value": "According to IEC 62208",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 164,
+          "cells": [
+            {
+              "cell": "D164",
+              "row": 164,
+              "col": 4,
+              "value": "After the test, talcum powder shall not form deposits of more than 1 g/m2.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S164",
+              "row": 164,
+              "col": 19,
+              "value": "≤ 1 g/m2.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "AM164",
+              "row": 164,
+              "col": 39,
+              "value": "Indicar el peso del cristal antes y después + polvo en REPORT REMARK",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 165,
+          "cells": []
+        },
+        {
+          "row": 166,
+          "cells": [
+            {
+              "cell": "D166",
+              "row": 166,
+              "col": 4,
+              "value": "According to IEC 62208",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S166",
+              "row": 166,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "Y166",
+              "row": 166,
+              "col": 25,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137a21670>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            },
+            {
+              "cell": "AC166",
+              "row": 166,
+              "col": 29,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137a216d0>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            },
+            {
+              "cell": "AG166",
+              "row": 166,
+              "col": 33,
+              "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137a21730>",
+              "is_formula": false,
+              "data_type": "f",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 167,
+          "cells": []
+        },
+        {
+          "row": 168,
+          "cells": [
+            {
+              "cell": "C168",
+              "row": 168,
+              "col": 3,
+              "value": "IPX6 Protection degree (with depression)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R168",
+              "row": 168,
+              "col": 18,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S168",
+              "row": 168,
+              "col": 19,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 169,
+          "cells": []
+        },
+        {
+          "row": 170,
+          "cells": [
+            {
+              "cell": "C170",
+              "row": 170,
+              "col": 3,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R170",
+              "row": 170,
+              "col": 18,
+              "value": "mbar",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S170",
+              "row": 170,
+              "col": 19,
+              "value": "≤ 2 kPa (20 mbar)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 171,
+          "cells": []
+        },
+        {
+          "row": 172,
+          "cells": [
+            {
+              "cell": "D172",
+              "row": 172,
+              "col": 4,
+              "value": "If an extraction rate of 40 to 60 volumes per hour is obtained the duration of the test is 2 h.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R172",
+              "row": 172,
+              "col": 18,
+              "value": "h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S172",
+              "row": 172,
+              "col": 19,
+              "value": "2h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "Y172",
+              "row": 172,
+              "col": 25,
+              "value": "=IFERROR(Y174-Y173,\"---\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            },
+            {
+              "cell": "AC172",
+              "row": 172,
+              "col": 29,
+              "value": "=IFERROR(AC174-AC173,\"---\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            },
+            {
+              "cell": "AG172",
+              "row": 172,
+              "col": 33,
+              "value": "=IFERROR(AG174-AG173,\"---\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            }
+          ]
+        },
+        {
+          "row": 173,
+          "cells": [
+            {
+              "cell": "D173",
+              "row": 173,
+              "col": 4,
+              "value": "Start date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S173",
+              "row": 173,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 174,
+          "cells": [
+            {
+              "cell": "D174",
+              "row": 174,
+              "col": 4,
+              "value": "End date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S174",
+              "row": 174,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 175,
+          "cells": []
+        },
+        {
+          "row": 176,
+          "cells": [
+            {
+              "cell": "D176",
+              "row": 176,
+              "col": 4,
+              "value": "the extraction rate is < 40 volumes per hour, the test is continued until 80 volumes have been drawn through, or a period of 8 h has elapsed.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R176",
+              "row": 176,
+              "col": 18,
+              "value": "h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S176",
+              "row": 176,
+              "col": 19,
+              "value": "Continued until 80 volumes have been drawn through, or a period of 8 h",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "Y176",
+              "row": 176,
+              "col": 25,
+              "value": "=IFERROR(Y178-Y177,\"---\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            },
+            {
+              "cell": "AC176",
+              "row": 176,
+              "col": 29,
+              "value": "=IFERROR(AC178-AC177,\"---\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            },
+            {
+              "cell": "AG176",
+              "row": 176,
+              "col": 33,
+              "value": "=IFERROR(AG178-AG177,\"---\")",
+              "is_formula": true,
+              "data_type": "f",
+              "number_format": "[h]:mm;@"
+            }
+          ]
+        },
+        {
+          "row": 177,
+          "cells": [
+            {
+              "cell": "D177",
+              "row": 177,
+              "col": 4,
+              "value": "Start date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S177",
+              "row": 177,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 178,
+          "cells": [
+            {
+              "cell": "D178",
+              "row": 178,
+              "col": 4,
+              "value": "End date (dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S178",
+              "row": 178,
+              "col": 19,
+              "value": "(dd/mm/yyyy hh:mm)",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 179,
+          "cells": [
+            {
+              "cell": "D179",
+              "row": 179,
+              "col": 4,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S179",
+              "row": 179,
+              "col": 19,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 180,
+          "cells": [
+            {
+              "cell": "D180",
+              "row": 180,
+              "col": 4,
+              "value": "13.6.2 Acceptance conditions",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 181,
+          "cells": [
+            {
+              "cell": "D181",
+              "row": 181,
+              "col": 4,
+              "value": "The protection is satisfactory if no deposit of dust is observable inside the enclosure at the end of the test.",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "R181",
+              "row": 181,
+              "col": 18,
+              "value": "P/F",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "S181",
+              "row": 181,
+              "col": 19,
+              "value": "P",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        },
+        {
+          "row": 182,
+          "cells": [
+            {
+              "cell": "A182",
+              "row": 182,
+              "col": 1,
+              "value": "CONCLUSION ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            },
+            {
+              "cell": "L182",
+              "row": 182,
+              "col": 12,
+              "value": " ",
+              "is_formula": false,
+              "data_type": "s",
+              "number_format": "General"
+            }
+          ]
+        }
+      ],
+      "merged_ranges_intersecting_section": [
+        {
+          "range": "D137:P137",
+          "min_row": 137,
+          "max_row": 137,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y175:AB175",
+          "min_row": 175,
+          "max_row": 175,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D132:P132",
+          "min_row": 132,
+          "max_row": 132,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "S158:X158",
+          "min_row": 158,
+          "max_row": 158,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC134:AF134",
+          "min_row": 134,
+          "max_row": 134,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S108:X108",
+          "min_row": 108,
+          "max_row": 108,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC170:AF170",
+          "min_row": 170,
+          "max_row": 170,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "A144:AJ144",
+          "min_row": 144,
+          "max_row": 144,
+          "min_col": 1,
+          "max_col": 36
+        },
+        {
+          "range": "AC139:AF139",
+          "min_row": 139,
+          "max_row": 139,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG154:AJ154",
+          "min_row": 154,
+          "max_row": 154,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S164:X164",
+          "min_row": 164,
+          "max_row": 164,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "S161:X161",
+          "min_row": 161,
+          "max_row": 161,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y178:AB178",
+          "min_row": 178,
+          "max_row": 178,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AG156:AJ156",
+          "min_row": 156,
+          "max_row": 156,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "D122:P122",
+          "min_row": 122,
+          "max_row": 122,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "C110:R110",
+          "min_row": 110,
+          "max_row": 110,
+          "min_col": 3,
+          "max_col": 18
+        },
+        {
+          "range": "A145:AJ145",
+          "min_row": 145,
+          "max_row": 145,
+          "min_col": 1,
+          "max_col": 36
+        },
+        {
+          "range": "Y125:AB125",
+          "min_row": 125,
+          "max_row": 125,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D138:P138",
+          "min_row": 138,
+          "max_row": 138,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y112:AB112",
+          "min_row": 112,
+          "max_row": 112,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AG109:AJ109",
+          "min_row": 109,
+          "max_row": 109,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "A147:A148",
+          "min_row": 147,
+          "max_row": 148,
+          "min_col": 1,
+          "max_col": 1
+        },
+        {
+          "range": "Y133:AB133",
+          "min_row": 133,
+          "max_row": 133,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y127:AB127",
+          "min_row": 127,
+          "max_row": 127,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y176:AB176",
+          "min_row": 176,
+          "max_row": 176,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D140:P140",
+          "min_row": 140,
+          "max_row": 140,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y114:AB114",
+          "min_row": 114,
+          "max_row": 114,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "S149:X149",
+          "min_row": 149,
+          "max_row": 149,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y128:AB128",
+          "min_row": 128,
+          "max_row": 128,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D141:P141",
+          "min_row": 141,
+          "max_row": 141,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "AC171:AF171",
+          "min_row": 171,
+          "max_row": 171,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "A182:A196",
+          "min_row": 182,
+          "max_row": 196,
+          "min_col": 1,
+          "max_col": 1
+        },
+        {
+          "range": "AG175:AJ175",
+          "min_row": 175,
+          "max_row": 175,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y140:AB140",
+          "min_row": 140,
+          "max_row": 140,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AC173:AF173",
+          "min_row": 173,
+          "max_row": 173,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG137:AJ137",
+          "min_row": 137,
+          "max_row": 137,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC148:AF148",
+          "min_row": 148,
+          "max_row": 148,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG177:AJ177",
+          "min_row": 177,
+          "max_row": 177,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AG176:AJ176",
+          "min_row": 176,
+          "max_row": 176,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AG114:AJ114",
+          "min_row": 114,
+          "max_row": 114,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y181:AB181",
+          "min_row": 181,
+          "max_row": 181,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AG143:AJ143",
+          "min_row": 143,
+          "max_row": 143,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC130:AF130",
+          "min_row": 130,
+          "max_row": 130,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AC166:AF166",
+          "min_row": 166,
+          "max_row": 166,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S155:X155",
+          "min_row": 155,
+          "max_row": 155,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "D179:P179",
+          "min_row": 179,
+          "max_row": 179,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "AC161:AF161",
+          "min_row": 161,
+          "max_row": 161,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG125:AJ125",
+          "min_row": 125,
+          "max_row": 125,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AG112:AJ112",
+          "min_row": 112,
+          "max_row": 112,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S122:X122",
+          "min_row": 122,
+          "max_row": 122,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "S147:X148",
+          "min_row": 147,
+          "max_row": 148,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y136:AB136",
+          "min_row": 136,
+          "max_row": 136,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AC110:AF110",
+          "min_row": 110,
+          "max_row": 110,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "Y131:AB131",
+          "min_row": 131,
+          "max_row": 131,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AC174:AF174",
+          "min_row": 174,
+          "max_row": 174,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "D159:P159",
+          "min_row": 159,
+          "max_row": 159,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "AG178:AJ178",
+          "min_row": 178,
+          "max_row": 178,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S114:X114",
+          "min_row": 114,
+          "max_row": 114,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y149:AB149",
+          "min_row": 149,
+          "max_row": 149,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AC113:AF113",
+          "min_row": 113,
+          "max_row": 113,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S130:X130",
+          "min_row": 130,
+          "max_row": 130,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y124:AB124",
+          "min_row": 124,
+          "max_row": 124,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D156:P156",
+          "min_row": 156,
+          "max_row": 156,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "S117:X117",
+          "min_row": 117,
+          "max_row": 117,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC142:AF142",
+          "min_row": 142,
+          "max_row": 142,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S132:X132",
+          "min_row": 132,
+          "max_row": 132,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG133:AJ133",
+          "min_row": 133,
+          "max_row": 133,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S136:X136",
+          "min_row": 136,
+          "max_row": 136,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG128:AJ128",
+          "min_row": 128,
+          "max_row": 128,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC131:AF131",
+          "min_row": 131,
+          "max_row": 131,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG164:AJ164",
+          "min_row": 164,
+          "max_row": 164,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y137:AB137",
+          "min_row": 137,
+          "max_row": 137,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "S176:X176",
+          "min_row": 176,
+          "max_row": 176,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC117:AF117",
+          "min_row": 117,
+          "max_row": 117,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "Y155:AB155",
+          "min_row": 155,
+          "max_row": 155,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D177:P177",
+          "min_row": 177,
+          "max_row": 177,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y151:AB151",
+          "min_row": 151,
+          "max_row": 151,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AC115:AF115",
+          "min_row": 115,
+          "max_row": 115,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "D164:P164",
+          "min_row": 164,
+          "max_row": 164,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y150:AB150",
+          "min_row": 150,
+          "max_row": 150,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AG110:AJ110",
+          "min_row": 110,
+          "max_row": 110,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "D178:P178",
+          "min_row": 178,
+          "max_row": 178,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y152:AB152",
+          "min_row": 152,
+          "max_row": 152,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D172:P172",
+          "min_row": 172,
+          "max_row": 172,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "S110:X110",
+          "min_row": 110,
+          "max_row": 110,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG136:AJ136",
+          "min_row": 136,
+          "max_row": 136,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S177:X177",
+          "min_row": 177,
+          "max_row": 177,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC122:AF122",
+          "min_row": 122,
+          "max_row": 122,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "Y170:AB170",
+          "min_row": 170,
+          "max_row": 170,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D152:P152",
+          "min_row": 152,
+          "max_row": 152,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "D176:P176",
+          "min_row": 176,
+          "max_row": 176,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "AC138:AF138",
+          "min_row": 138,
+          "max_row": 138,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AC132:AF132",
+          "min_row": 132,
+          "max_row": 132,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S128:X128",
+          "min_row": 128,
+          "max_row": 128,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC140:AF140",
+          "min_row": 140,
+          "max_row": 140,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S154:X154",
+          "min_row": 154,
+          "max_row": 154,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG149:AJ149",
+          "min_row": 149,
+          "max_row": 149,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC135:AF135",
+          "min_row": 135,
+          "max_row": 135,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG151:AJ151",
+          "min_row": 151,
+          "max_row": 151,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC109:AF109",
+          "min_row": 109,
+          "max_row": 109,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "D181:P181",
+          "min_row": 181,
+          "max_row": 181,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "S142:X142",
+          "min_row": 142,
+          "max_row": 142,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y171:AB171",
+          "min_row": 171,
+          "max_row": 171,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "C121:P121",
+          "min_row": 121,
+          "max_row": 121,
+          "min_col": 3,
+          "max_col": 16
+        },
+        {
+          "range": "S172:X172",
+          "min_row": 172,
+          "max_row": 172,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG181:AJ181",
+          "min_row": 181,
+          "max_row": 181,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y115:AB115",
+          "min_row": 115,
+          "max_row": 115,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D128:P128",
+          "min_row": 128,
+          "max_row": 128,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y173:AB173",
+          "min_row": 173,
+          "max_row": 173,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y148:AB148",
+          "min_row": 148,
+          "max_row": 148,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AG139:AJ139",
+          "min_row": 139,
+          "max_row": 139,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC179:AF179",
+          "min_row": 179,
+          "max_row": 179,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG155:AJ155",
+          "min_row": 155,
+          "max_row": 155,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S156:X156",
+          "min_row": 156,
+          "max_row": 156,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC141:AF141",
+          "min_row": 141,
+          "max_row": 141,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG170:AJ170",
+          "min_row": 170,
+          "max_row": 170,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC143:AF143",
+          "min_row": 143,
+          "max_row": 143,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG172:AJ172",
+          "min_row": 172,
+          "max_row": 172,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S170:X170",
+          "min_row": 170,
+          "max_row": 170,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG150:AJ150",
+          "min_row": 150,
+          "max_row": 150,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AG152:AJ152",
+          "min_row": 152,
+          "max_row": 152,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y161:AB161",
+          "min_row": 161,
+          "max_row": 161,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AC125:AF125",
+          "min_row": 125,
+          "max_row": 125,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "D174:P174",
+          "min_row": 174,
+          "max_row": 174,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "S178:X178",
+          "min_row": 178,
+          "max_row": 178,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC154:AF154",
+          "min_row": 154,
+          "max_row": 154,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "A108:A110",
+          "min_row": 108,
+          "max_row": 110,
+          "min_col": 1,
+          "max_col": 1
+        },
+        {
+          "range": "AC156:AF156",
+          "min_row": 156,
+          "max_row": 156,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "D136:P136",
+          "min_row": 136,
+          "max_row": 136,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y110:AB110",
+          "min_row": 110,
+          "max_row": 110,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "S173:X173",
+          "min_row": 173,
+          "max_row": 173,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG174:AJ174",
+          "min_row": 174,
+          "max_row": 174,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y174:AB174",
+          "min_row": 174,
+          "max_row": 174,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D134:P134",
+          "min_row": 134,
+          "max_row": 134,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "AC180:AF180",
+          "min_row": 180,
+          "max_row": 180,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG171:AJ171",
+          "min_row": 171,
+          "max_row": 171,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AG173:AJ173",
+          "min_row": 173,
+          "max_row": 173,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y134:AB134",
+          "min_row": 134,
+          "max_row": 134,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y142:AB142",
+          "min_row": 142,
+          "max_row": 142,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D155:P155",
+          "min_row": 155,
+          "max_row": 155,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "S125:X125",
+          "min_row": 125,
+          "max_row": 125,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC177:AF177",
+          "min_row": 177,
+          "max_row": 177,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AC164:AF164",
+          "min_row": 164,
+          "max_row": 164,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S181:X181",
+          "min_row": 181,
+          "max_row": 181,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "D142:P142",
+          "min_row": 142,
+          "max_row": 142,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "AC172:AF172",
+          "min_row": 172,
+          "max_row": 172,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "Y130:AB130",
+          "min_row": 130,
+          "max_row": 130,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y117:AB117",
+          "min_row": 117,
+          "max_row": 117,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "S113:X113",
+          "min_row": 113,
+          "max_row": 113,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC175:AF175",
+          "min_row": 175,
+          "max_row": 175,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AC112:AF112",
+          "min_row": 112,
+          "max_row": 112,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S115:X115",
+          "min_row": 115,
+          "max_row": 115,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "S179:X179",
+          "min_row": 179,
+          "max_row": 179,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG134:AJ134",
+          "min_row": 134,
+          "max_row": 134,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S166:X166",
+          "min_row": 166,
+          "max_row": 166,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC137:AF137",
+          "min_row": 137,
+          "max_row": 137,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG180:AJ180",
+          "min_row": 180,
+          "max_row": 180,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y139:AB139",
+          "min_row": 139,
+          "max_row": 139,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y122:AB122",
+          "min_row": 122,
+          "max_row": 122,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AC178:AF178",
+          "min_row": 178,
+          "max_row": 178,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG131:AJ131",
+          "min_row": 131,
+          "max_row": 131,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AG124:AJ124",
+          "min_row": 124,
+          "max_row": 124,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y138:AB138",
+          "min_row": 138,
+          "max_row": 138,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "C119:P119",
+          "min_row": 119,
+          "max_row": 119,
+          "min_col": 3,
+          "max_col": 16
+        },
+        {
+          "range": "Y132:AB132",
+          "min_row": 132,
+          "max_row": 132,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "A146:F146",
+          "min_row": 146,
+          "max_row": 146,
+          "min_col": 1,
+          "max_col": 6
+        },
+        {
+          "range": "AC133:AF133",
+          "min_row": 133,
+          "max_row": 133,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AC176:AF176",
+          "min_row": 176,
+          "max_row": 176,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AC114:AF114",
+          "min_row": 114,
+          "max_row": 114,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "Y135:AB135",
+          "min_row": 135,
+          "max_row": 135,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "A130:A132",
+          "min_row": 130,
+          "max_row": 132,
+          "min_col": 1,
+          "max_col": 1
+        },
+        {
+          "range": "AG142:AJ142",
+          "min_row": 142,
+          "max_row": 142,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S152:X152",
+          "min_row": 152,
+          "max_row": 152,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG117:AJ117",
+          "min_row": 117,
+          "max_row": 117,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC128:AF128",
+          "min_row": 128,
+          "max_row": 128,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "S118:X118",
+          "min_row": 118,
+          "max_row": 118,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "D158:P158",
+          "min_row": 158,
+          "max_row": 158,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "AG148:AJ148",
+          "min_row": 148,
+          "max_row": 148,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S134:X134",
+          "min_row": 134,
+          "max_row": 134,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC181:AF181",
+          "min_row": 181,
+          "max_row": 181,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG130:AJ130",
+          "min_row": 130,
+          "max_row": 130,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y179:AB179",
+          "min_row": 179,
+          "max_row": 179,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y166:AB166",
+          "min_row": 166,
+          "max_row": 166,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "S112:X112",
+          "min_row": 112,
+          "max_row": 112,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y141:AB141",
+          "min_row": 141,
+          "max_row": 141,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D173:P173",
+          "min_row": 173,
+          "max_row": 173,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "AG132:AJ132",
+          "min_row": 132,
+          "max_row": 132,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S141:X141",
+          "min_row": 141,
+          "max_row": 141,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y143:AB143",
+          "min_row": 143,
+          "max_row": 143,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D115:P115",
+          "min_row": 115,
+          "max_row": 115,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "S124:X124",
+          "min_row": 124,
+          "max_row": 124,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AC136:AF136",
+          "min_row": 136,
+          "max_row": 136,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "Y113:AB113",
+          "min_row": 113,
+          "max_row": 113,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y147:AJ147",
+          "min_row": 147,
+          "max_row": 147,
+          "min_col": 25,
+          "max_col": 36
+        },
+        {
+          "range": "S119:X119",
+          "min_row": 119,
+          "max_row": 119,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG122:AJ122",
+          "min_row": 122,
+          "max_row": 122,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y154:AB154",
+          "min_row": 154,
+          "max_row": 154,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "D161:P161",
+          "min_row": 161,
+          "max_row": 161,
+          "min_col": 4,
+          "max_col": 16
+        },
+        {
+          "range": "Y156:AB156",
+          "min_row": 156,
+          "max_row": 156,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "S137:X137",
+          "min_row": 137,
+          "max_row": 137,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG138:AJ138",
+          "min_row": 138,
+          "max_row": 138,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC149:AF149",
+          "min_row": 149,
+          "max_row": 149,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG113:AJ113",
+          "min_row": 113,
+          "max_row": 113,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC124:AF124",
+          "min_row": 124,
+          "max_row": 124,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "Y108:AJ108",
+          "min_row": 108,
+          "max_row": 108,
+          "min_col": 25,
+          "max_col": 36
+        },
+        {
+          "range": "Y180:AB180",
+          "min_row": 180,
+          "max_row": 180,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AG140:AJ140",
+          "min_row": 140,
+          "max_row": 140,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S138:X138",
+          "min_row": 138,
+          "max_row": 138,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "S168:X168",
+          "min_row": 168,
+          "max_row": 168,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "S143:X143",
+          "min_row": 143,
+          "max_row": 143,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "S140:X140",
+          "min_row": 140,
+          "max_row": 140,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "AG135:AJ135",
+          "min_row": 135,
+          "max_row": 135,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AG161:AJ161",
+          "min_row": 161,
+          "max_row": 161,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y177:AB177",
+          "min_row": 177,
+          "max_row": 177,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "Y164:AB164",
+          "min_row": 164,
+          "max_row": 164,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AC155:AF155",
+          "min_row": 155,
+          "max_row": 155,
+          "min_col": 29,
+          "max_col": 32
+        },
+        {
+          "range": "AG115:AJ115",
+          "min_row": 115,
+          "max_row": 115,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "S174:X174",
+          "min_row": 174,
+          "max_row": 174,
+          "min_col": 19,
+          "max_col": 24
+        },
+        {
+          "range": "Y172:AB172",
+          "min_row": 172,
+          "max_row": 172,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AG179:AJ179",
+          "min_row": 179,
+          "max_row": 179,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "Y109:AB109",
+          "min_row": 109,
+          "max_row": 109,
+          "min_col": 25,
+          "max_col": 28
+        },
+        {
+          "range": "AG166:AJ166",
+          "min_row": 166,
+          "max_row": 166,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AG141:AJ141",
+          "min_row": 141,
+          "max_row": 141,
+          "min_col": 33,
+          "max_col": 36
+        },
+        {
+          "range": "AC152:AF152",
+          "min_row": 152,
+          "max_row": 152,
+          "min_col": 29,
+          "max_col": 32
+        }
+      ],
+      "formula_dependencies": [
+        {
+          "cell": "Y136",
+          "formula": "=IFERROR((Y138-Y137),\"-\")",
+          "refs": [
+            "Y138",
+            "Y137"
+          ]
+        },
+        {
+          "cell": "AC136",
+          "formula": "=IFERROR((AC138-AC137),\"-\")",
+          "refs": [
+            "AC138",
+            "AC137"
+          ]
+        },
+        {
+          "cell": "AG136",
+          "formula": "=IFERROR((AG138-AG137),\"-\")",
+          "refs": [
+            "AG138",
+            "AG137"
+          ]
+        },
+        {
+          "cell": "Y140",
+          "formula": "=IFERROR((Y142-Y141),\"-\")",
+          "refs": [
+            "Y142",
+            "Y141"
+          ]
+        },
+        {
+          "cell": "AC140",
+          "formula": "=IFERROR((AC142-AC141),\"-\")",
+          "refs": [
+            "AC142",
+            "AC141"
+          ]
+        },
+        {
+          "cell": "AG140",
+          "formula": "=IFERROR((AG142-AG141),\"-\")",
+          "refs": [
+            "AG142",
+            "AG141"
+          ]
+        },
+        {
+          "cell": "A146",
+          "formula": "=A1",
+          "refs": [
+            "A1"
+          ]
+        },
+        {
+          "cell": "Y154",
+          "formula": "=IFERROR((Y156-Y155),\"-\")",
+          "refs": [
+            "Y156",
+            "Y155"
+          ]
+        },
+        {
+          "cell": "AC154",
+          "formula": "=AC156-AC155",
+          "refs": [
+            "AC156",
+            "AC155"
+          ]
+        },
+        {
+          "cell": "AG154",
+          "formula": "=AG156-AG155",
+          "refs": [
+            "AG156",
+            "AG155"
+          ]
+        },
+        {
+          "cell": "Y172",
+          "formula": "=IFERROR(Y174-Y173,\"---\")",
+          "refs": [
+            "Y174",
+            "Y173"
+          ]
+        },
+        {
+          "cell": "AC172",
+          "formula": "=IFERROR(AC174-AC173,\"---\")",
+          "refs": [
+            "AC174",
+            "AC173"
+          ]
+        },
+        {
+          "cell": "AG172",
+          "formula": "=IFERROR(AG174-AG173,\"---\")",
+          "refs": [
+            "AG174",
+            "AG173"
+          ]
+        },
+        {
+          "cell": "Y176",
+          "formula": "=IFERROR(Y178-Y177,\"---\")",
+          "refs": [
+            "Y178",
+            "Y177"
+          ]
+        },
+        {
+          "cell": "AC176",
+          "formula": "=IFERROR(AC178-AC177,\"---\")",
+          "refs": [
+            "AC178",
+            "AC177"
+          ]
+        },
+        {
+          "cell": "AG176",
+          "formula": "=IFERROR(AG178-AG177,\"---\")",
+          "refs": [
+            "AG178",
+            "AG177"
+          ]
+        }
+      ],
+      "row_classification": [
+        {
+          "row": 108,
+          "classification": "mixed",
+          "text_joined": "test parameter and results    requiered samples  tested"
+        },
+        {
+          "row": 109,
+          "classification": "execution",
+          "text_joined": "1 2 3"
+        },
+        {
+          "row": 110,
+          "classification": "execution",
+          "text_joined": "5.1 proteccion against access to hazardous parts  (meaning for the protection of equipment) <openpyxl.worksheet.formula.arrayformula object at 0x13791aca0>"
+        },
+        {
+          "row": 111,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 112,
+          "classification": "execution",
+          "text_joined": "diameter of probe mm <openpyxl.worksheet.formula.arrayformula object at 0x13791eac0>"
+        },
+        {
+          "row": 113,
+          "classification": "execution",
+          "text_joined": "force n <openpyxl.worksheet.formula.arrayformula object at 0x137921220>"
+        },
+        {
+          "row": 114,
+          "classification": "supporting_or_layout",
+          "text_joined": "acceptance conditions en 60529    "
+        },
+        {
+          "row": 115,
+          "classification": "results",
+          "text_joined": "<openpyxl.worksheet.formula.arrayformula object at 0x13793a040> p/f p"
+        },
+        {
+          "row": 116,
+          "classification": "execution",
+          "text_joined": "test according to the standard iec 62208"
+        },
+        {
+          "row": 117,
+          "classification": "results",
+          "text_joined": "probe no penetrates in the enclosure p/f p"
+        },
+        {
+          "row": 118,
+          "classification": "supporting_or_layout",
+          "text_joined": "       "
+        },
+        {
+          "row": 119,
+          "classification": "execution",
+          "text_joined": "5.2 protection against solid foreign objets  (meaning for the protection of persons)    "
+        },
+        {
+          "row": 120,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 121,
+          "classification": "execution",
+          "text_joined": "13.2 test conditions for first characteristic numerals 1, 2, 3, 4   ±"
+        },
+        {
+          "row": 122,
+          "classification": "mixed",
+          "text_joined": "the object probe is pushed against any openings of the enclosure with the force specified. p/f p"
+        },
+        {
+          "row": 123,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 124,
+          "classification": "execution",
+          "text_joined": "  diameter of probe mm <openpyxl.worksheet.formula.arrayformula object at 0x137944eb0>"
+        },
+        {
+          "row": 125,
+          "classification": "execution",
+          "text_joined": "force n <openpyxl.worksheet.formula.arrayformula object at 0x137947610>"
+        },
+        {
+          "row": 126,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 127,
+          "classification": "results",
+          "text_joined": "13.3 acceptance conditions"
+        },
+        {
+          "row": 128,
+          "classification": "results",
+          "text_joined": "the protection is satisfactory if the full diameter of the probe specified does not pass through any opening. p/f p  "
+        },
+        {
+          "row": 129,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 130,
+          "classification": "execution",
+          "text_joined": "13.4 ip5x protection degree  "
+        },
+        {
+          "row": 131,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 132,
+          "classification": "mixed",
+          "text_joined": "category 1: enclosures where the normal working cycle of the equipment causes reductions in air pressure within the enclosure below that of the surrounding air, for example, due to thermal cycling effects. p/f p"
+        },
+        {
+          "row": 133,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 134,
+          "classification": "execution",
+          "text_joined": "the depression no exceed 2 kpa (20 mbar) mbar ≤ 2 kpa (20 mbar)"
+        },
+        {
+          "row": 135,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 136,
+          "classification": "execution",
+          "text_joined": "if an extraction rate of 40 to 60 volumes per hour is obtained the duration of the test is 2 h. h 2h =iferror((y138-y137),\"-\") =iferror((ac138-ac137),\"-\") =iferror((ag138-ag137),\"-\")"
+        },
+        {
+          "row": 137,
+          "classification": "execution",
+          "text_joined": "start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 138,
+          "classification": "execution",
+          "text_joined": "end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 139,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 140,
+          "classification": "execution",
+          "text_joined": "the extraction rate is < 40 volumes per hour, the test is continued until 80 volumes have been drawn through, or a period of 8 h has elapsed. h continued until 80 volumes have been drawn through, or a period of 8 h =iferror((y142-y141),\"-\") =iferror((ac142-ac141),\"-\") =iferror((ag142-ag141),\"-\")"
+        },
+        {
+          "row": 141,
+          "classification": "execution",
+          "text_joined": "start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 142,
+          "classification": "execution",
+          "text_joined": "end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 143,
+          "classification": "supporting_or_layout",
+          "text_joined": "     "
+        },
+        {
+          "row": 144,
+          "classification": "supporting_or_layout",
+          "text_joined": "the results are referred exclusively to the sample, product or material delivered to the laboratory, as indicated in the paragraph regarding the description of the material received, and tested under the conditions described in this document. this document is confidential and property of schneider electric and universal enclosures division."
+        },
+        {
+          "row": 145,
+          "classification": "supporting_or_layout",
+          "text_joined": "without the approval of the schneider electric laboratory, this report should not be reproduced, except when reproduced in full  to provide assurance that parts of a report are not taken out of context."
+        },
+        {
+          "row": 146,
+          "classification": "supporting_or_layout",
+          "text_joined": "=a1"
+        },
+        {
+          "row": 147,
+          "classification": "mixed",
+          "text_joined": "test parameter and results    requiered samples  tested"
+        },
+        {
+          "row": 148,
+          "classification": "execution",
+          "text_joined": "1 2 3"
+        },
+        {
+          "row": 149,
+          "classification": "supporting_or_layout",
+          "text_joined": "     "
+        },
+        {
+          "row": 150,
+          "classification": "execution",
+          "text_joined": "13.4 ip5x protection degree"
+        },
+        {
+          "row": 151,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 152,
+          "classification": "mixed",
+          "text_joined": "category 2: enclosures where no pressure difference relative to the surrounding air is present. p/f p"
+        },
+        {
+          "row": 153,
+          "classification": "supporting_or_layout",
+          "text_joined": "     "
+        },
+        {
+          "row": 154,
+          "classification": "execution",
+          "text_joined": "the test shall be continued for a period of  h 8 h =iferror((y156-y155),\"-\") =ac156-ac155 =ag156-ag155"
+        },
+        {
+          "row": 155,
+          "classification": "execution",
+          "text_joined": "start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 156,
+          "classification": "execution",
+          "text_joined": "end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 157,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 158,
+          "classification": "results",
+          "text_joined": "13.5.2 acceptance conditions for first characteristic numeral 5    "
+        },
+        {
+          "row": 159,
+          "classification": "supporting_or_layout",
+          "text_joined": "according to iec 60529"
+        },
+        {
+          "row": 160,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 161,
+          "classification": "results",
+          "text_joined": "the protection is satisfactory if, on inspection, talcum powder has not accumulated in a\nquantity or location such that, as with any other kind of dust, it could interfere with the correct\noperation of the equipment or impair safety. except for special cases to be clearly specified in the relevant product standard, no dust shall deposit where it could lead to tracking along the creepage distances. p/f p"
+        },
+        {
+          "row": 162,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 163,
+          "classification": "supporting_or_layout",
+          "text_joined": "according to iec 62208"
+        },
+        {
+          "row": 164,
+          "classification": "results",
+          "text_joined": "after the test, talcum powder shall not form deposits of more than 1 g/m2. ≤ 1 g/m2. indicar el peso del cristal antes y después + polvo en report remark"
+        },
+        {
+          "row": 165,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 166,
+          "classification": "results",
+          "text_joined": "according to iec 62208 p <openpyxl.worksheet.formula.arrayformula object at 0x137a21670> <openpyxl.worksheet.formula.arrayformula object at 0x137a216d0> <openpyxl.worksheet.formula.arrayformula object at 0x137a21730>"
+        },
+        {
+          "row": 167,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 168,
+          "classification": "execution",
+          "text_joined": "ipx6 protection degree (with depression)    "
+        },
+        {
+          "row": 169,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 170,
+          "classification": "execution",
+          "text_joined": "  mbar ≤ 2 kpa (20 mbar)"
+        },
+        {
+          "row": 171,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 172,
+          "classification": "execution",
+          "text_joined": "if an extraction rate of 40 to 60 volumes per hour is obtained the duration of the test is 2 h. h 2h =iferror(y174-y173,\"---\") =iferror(ac174-ac173,\"---\") =iferror(ag174-ag173,\"---\")"
+        },
+        {
+          "row": 173,
+          "classification": "execution",
+          "text_joined": "start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 174,
+          "classification": "execution",
+          "text_joined": "end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 175,
+          "classification": "supporting_or_layout",
+          "text_joined": ""
+        },
+        {
+          "row": 176,
+          "classification": "execution",
+          "text_joined": "the extraction rate is < 40 volumes per hour, the test is continued until 80 volumes have been drawn through, or a period of 8 h has elapsed. h continued until 80 volumes have been drawn through, or a period of 8 h =iferror(y178-y177,\"---\") =iferror(ac178-ac177,\"---\") =iferror(ag178-ag177,\"---\")"
+        },
+        {
+          "row": 177,
+          "classification": "execution",
+          "text_joined": "start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 178,
+          "classification": "execution",
+          "text_joined": "end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)"
+        },
+        {
+          "row": 179,
+          "classification": "supporting_or_layout",
+          "text_joined": "   "
+        },
+        {
+          "row": 180,
+          "classification": "results",
+          "text_joined": "13.6.2 acceptance conditions"
+        },
+        {
+          "row": 181,
+          "classification": "results",
+          "text_joined": "the protection is satisfactory if no deposit of dust is observable inside the enclosure at the end of the test. p/f p"
+        },
+        {
+          "row": 182,
+          "classification": "results",
+          "text_joined": "conclusion   "
+        }
+      ],
+      "key_cells": {
+        "F106": {
+          "value": null,
+          "is_formula": false,
+          "number_format": "General"
+        },
+        "I106": {
+          "value": "=VLOOKUP(F106,Options!N2:O16,2,FALSE)",
+          "is_formula": true,
+          "number_format": "General"
+        },
+        "Y109": {
+          "value": 1,
+          "is_formula": false,
+          "number_format": "General"
+        },
+        "AC109": {
+          "value": 2,
+          "is_formula": false,
+          "number_format": "General"
+        },
+        "AG109": {
+          "value": 3,
+          "is_formula": false,
+          "number_format": "General"
+        },
+        "Y136": {
+          "value": "=IFERROR((Y138-Y137),\"-\")",
+          "is_formula": true,
+          "number_format": "[h]:mm;@"
+        },
+        "Y140": {
+          "value": "=IFERROR((Y142-Y141),\"-\")",
+          "is_formula": true,
+          "number_format": "h:mm;@"
+        },
+        "Y154": {
+          "value": "=IFERROR((Y156-Y155),\"-\")",
+          "is_formula": true,
+          "number_format": "h:mm;@"
+        },
+        "Y166": {
+          "value": "<openpyxl.worksheet.formula.ArrayFormula object at 0x137a21670>",
+          "is_formula": false,
+          "number_format": "General"
+        },
+        "Y172": {
+          "value": "=IFERROR(Y174-Y173,\"---\")",
+          "is_formula": true,
+          "number_format": "[h]:mm;@"
+        },
+        "Y176": {
+          "value": "=IFERROR(Y178-Y177,\"---\")",
+          "is_formula": true,
+          "number_format": "[h]:mm;@"
+        }
+      }
+    },
+    "options_sheet_ip_values": [
+      {
+        "row": 1,
+        "N": "IP CODE",
+        "O": "DESCRIPTION IP CODE"
+      },
+      {
+        "row": 2,
+        "N": "IPX0",
+        "O": "Non Protected"
+      },
+      {
+        "row": 3,
+        "N": "IPX1",
+        "O": "Degree of protection against ingress of water (IP code)_IPX1"
+      },
+      {
+        "row": 4,
+        "N": "IPX2",
+        "O": "Degree of protection against ingress of water (IP code)_IPX2"
+      },
+      {
+        "row": 5,
+        "N": "IPX3",
+        "O": "Degree of protection against ingress of water (IP code)_IPX3"
+      },
+      {
+        "row": 6,
+        "N": "IPX4",
+        "O": "Degree of protection against ingress of water (IP code)_IPX4"
+      },
+      {
+        "row": 7,
+        "N": "IPX5",
+        "O": "Degree of protection against ingress of water (IP code)_IPX5"
+      },
+      {
+        "row": 8,
+        "N": "IPX6",
+        "O": "Degree of protection against ingress of water (IP code)_IPX6"
+      },
+      {
+        "row": 9,
+        "N": "IP0X",
+        "O": "Non Protected"
+      },
+      {
+        "row": 10,
+        "N": "IP1X",
+        "O": "Degree of protection against access to hazardous parts and solid foreign objects (IP code)_IP1X"
+      },
+      {
+        "row": 11,
+        "N": "IP2X",
+        "O": "Degree of protection against access to hazardous parts and solid foreign objects (IP code)_IP2X"
+      },
+      {
+        "row": 12,
+        "N": "IP3X",
+        "O": "Degree of protection against access to hazardous parts and solid foreign objects (IP code)_IP3X"
+      },
+      {
+        "row": 13,
+        "N": "IP4X",
+        "O": "Degree of protection against access to hazardous parts and solid foreign objects (IP code)_IP4X"
+      },
+      {
+        "row": 14,
+        "N": "IP5X (1)",
+        "O": "Degree of protection against access to hazardous parts and solid foreign objects (IP code)_IP5X Category 1"
+      },
+      {
+        "row": 15,
+        "N": "IP5X (2)",
+        "O": "Degree of protection against access to hazardous parts and solid foreign objects (IP code)_IP5X Category 2"
+      },
+      {
+        "row": 16,
+        "N": "IP6X",
+        "O": "Degree of protection against access to hazardous parts and solid foreign objects (IP code)_IP6X"
+      }
+    ],
+    "calculos_tiempos_key_formulas": {
+      "H16": "=((O11*O12)*2)+((O12*O13)*2)+((O11*O13)*2)",
+      "L26": "=IF((H16*C20>5),(H16*C20),5)",
+      "L28": "=IF((H16*C22>3),(H16*C22),3)"
+    },
+    "audit_notes": {
+      "split_required": "Rows include both execution parameters and acceptance/result criteria; must be separated into Word Test Execution vs Test Results sections.",
+      "sample_matrix_pattern": "Per-sample tested values repeat in Y/AC/AG columns with duration formulas driven by start/end datetime entries."
+    }
+  }
+}

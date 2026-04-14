@@ -1,0 +1,76 @@
+row,classification,target_word_section,rationale,source_cells_nonempty
+108,mixed,Split Across Test Execution + Test Results,Contains both setup/process and evaluative result semantics.,A108;C108;S108;Y108
+109,execution,Test Execution,Operational setup/inputs/timings.,Y109;AC109;AG109
+110,execution,Test Execution,Operational setup/inputs/timings.,C110;S110
+111,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+112,execution,Test Execution,Operational setup/inputs/timings.,D112;R112;S112
+113,execution,Test Execution,Operational setup/inputs/timings.,D113;R113;S113
+114,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,D114;R114;S114
+115,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D115;R115;S115
+116,execution,Test Execution,Operational setup/inputs/timings.,D116
+117,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D117;R117;S117
+118,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,C118;D118;R118;S118
+119,execution,Test Execution,Operational setup/inputs/timings.,C119;R119;S119
+120,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+121,execution,Test Execution,Operational setup/inputs/timings.,C121;R121;AP121
+122,mixed,Split Across Test Execution + Test Results,Contains both setup/process and evaluative result semantics.,D122;R122;S122
+123,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+124,execution,Test Execution,Operational setup/inputs/timings.,C124;D124;R124;S124
+125,execution,Test Execution,Operational setup/inputs/timings.,D125;R125;S125
+126,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+127,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",C127
+128,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D128;R128;S128;AL128
+129,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+130,execution,Test Execution,Operational setup/inputs/timings.,C130;AL130
+131,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+132,mixed,Split Across Test Execution + Test Results,Contains both setup/process and evaluative result semantics.,D132;R132;S132
+133,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+134,execution,Test Execution,Operational setup/inputs/timings.,D134;R134;S134
+135,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+136,execution,Test Execution,Operational setup/inputs/timings.,D136;R136;S136;Y136;AC136;AG136
+137,execution,Test Execution,Operational setup/inputs/timings.,D137;S137
+138,execution,Test Execution,Operational setup/inputs/timings.,D138;S138
+139,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+140,execution,Test Execution,Operational setup/inputs/timings.,D140;R140;S140;Y140;AC140;AG140
+141,execution,Test Execution,Operational setup/inputs/timings.,D141;S141
+142,execution,Test Execution,Operational setup/inputs/timings.,D142;S142
+143,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,D143;R143;S143
+144,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,A144
+145,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,A145
+146,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,A146
+147,mixed,Split Across Test Execution + Test Results,Contains both setup/process and evaluative result semantics.,A147;C147;S147;Y147
+148,execution,Test Execution,Operational setup/inputs/timings.,Y148;AC148;AG148
+149,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,D149;R149;S149
+150,execution,Test Execution,Operational setup/inputs/timings.,C150
+151,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+152,mixed,Split Across Test Execution + Test Results,Contains both setup/process and evaluative result semantics.,D152;R152;S152
+153,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,Z153;AD153;AH153
+154,execution,Test Execution,Operational setup/inputs/timings.,D154;R154;S154;Y154;AC154;AG154
+155,execution,Test Execution,Operational setup/inputs/timings.,D155;S155
+156,execution,Test Execution,Operational setup/inputs/timings.,D156;S156
+157,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+158,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D158;R158;S158
+159,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,D159
+160,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+161,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D161;R161;S161
+162,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+163,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,D163
+164,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D164;S164;AM164
+165,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+166,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D166;S166;Y166;AC166;AG166
+167,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+168,execution,Test Execution,Operational setup/inputs/timings.,C168;R168;S168
+169,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+170,execution,Test Execution,Operational setup/inputs/timings.,C170;R170;S170
+171,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+172,execution,Test Execution,Operational setup/inputs/timings.,D172;R172;S172;Y172;AC172;AG172
+173,execution,Test Execution,Operational setup/inputs/timings.,D173;S173
+174,execution,Test Execution,Operational setup/inputs/timings.,D174;S174
+175,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,
+176,execution,Test Execution,Operational setup/inputs/timings.,D176;R176;S176;Y176;AC176;AG176
+177,execution,Test Execution,Operational setup/inputs/timings.,D177;S177
+178,execution,Test Execution,Operational setup/inputs/timings.,D178;S178
+179,supporting_or_layout,Support/Context (no direct split target),Layout/header/disclaimer/supporting context.,D179;S179
+180,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D180
+181,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",D181;R181;S181
+182,results,Test Results,"Acceptance, measured outcomes, or final verdict evidence.",A182;L182

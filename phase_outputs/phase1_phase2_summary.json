@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2026-04-14T12:03:14.626227+00:00",
+  "outputs": [
+    "/Users/marcrodriguez/Desktop/IP_DUST/phase_outputs/phase1_word_audit.json",
+    "/Users/marcrodriguez/Desktop/IP_DUST/phase_outputs/phase1_excel_audit.json",
+    "/Users/marcrodriguez/Desktop/IP_DUST/phase_outputs/phase2_excel_to_word_mapping.csv",
+    "/Users/marcrodriguez/Desktop/IP_DUST/phase_outputs/phase2_row_split_matrix.csv",
+    "/Users/marcrodriguez/Desktop/IP_DUST/phase_outputs/phase2_row_to_word_target.csv"
+  ],
+  "word": {
+    "table_count": 28,
+    "content_control_count": 19,
+    "bookmark_start_count": 26,
+    "vba_present": true,
+    "event_procedures_count": 4
+  },
+  "excel": {
+    "section_nonempty_cells": 161,
+    "section_formula_cells": 16,
+    "section_merged_ranges": 224
+  }
+}

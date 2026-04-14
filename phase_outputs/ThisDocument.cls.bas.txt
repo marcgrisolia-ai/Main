@@ -1,0 +1,4458 @@
+Attribute VB_Name = "ThisDocument"
+Attribute VB_Base = "0{00020906-0000-0000-C000-000000000046}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = True
+Option Explicit
+
+Private Const DOC_PWD As String = ""
+Private Const DOCVAR_LAST_REF As String = "LAST_REFERENCE_OPENED"
+Private Const DOCVAR_FACE_SELECTION As String = "FACE_SELECTION_MASK"
+
+Private gRedirecting As Boolean
+
+Sub AutoNew()
+    If gRedirecting Then Exit Sub
+    gRedirecting = True
+
+    On Error GoTo Salir
+
+    Dim newDoc As Document
+    Set newDoc = ActiveDocument
+
+    Dim tplPath As String
+    tplPath = newDoc.AttachedTemplate.FullName
+    If Len(tplPath) = 0 Then GoTo Salir
+
+    Application.ScreenUpdating = False
+
+    Application.Documents.Open FileName:=tplPath, ReadOnly:=False, AddToRecentFiles:=False
+
+    newDoc.Close SaveChanges:=wdDoNotSaveChanges
+
+Salir:
+    Application.ScreenUpdating = True
+    gRedirecting = False
+End Sub
+
+Private Function GetDocVar(ByVal varName As String) As String
+    On Error Resume Next
+    GetDocVar = ThisDocument.Variables(varName).Value
+    If Err.Number <> 0 Then
+        Err.Clear
+        ThisDocument.Variables.Add Name:=varName, Value:=""
+        GetDocVar = ""
+    End If
+    On Error GoTo 0
+End Function
+
+Private Sub SetDocVar(ByVal varName As String, ByVal varValue As String)
+    On Error Resume Next
+    ThisDocument.Variables(varName).Value = varValue
+    If Err.Number <> 0 Then
+        Err.Clear
+        ThisDocument.Variables.Add Name:=varName, Value:=varValue
+    End If
+    On Error GoTo 0
+End Sub
+
+Private Function NormalizeReference(ByVal ref As String) As String
+    ref = Trim$(ref)
+    ref = Replace(ref, Chr(13), "")
+    ref = Replace(ref, Chr(7), "")
+    NormalizeReference = ref
+End Function
+
+Private Sub OpenReferenceUrl(ByVal ref As String)
+    Const BASE_URL As String = "https://www.se.com/us/en/product/"
+
+    ref = NormalizeReference(ref)
+    If Len(ref) = 0 Then Exit Sub
+
+    Dim url As String
+    url = BASE_URL & EncodeUrlComponent(ref)
+
+    On Error Resume Next
+    ThisDocument.FollowHyperlink Address:=url, NewWindow:=True
+    On Error GoTo 0
+End Sub
+
+
+Private Function EncodeUrlComponent(ByVal s As String) As String
+    Dim i As Long, ch As String, code As Integer, out As String
+    For i = 1 To Len(s)
+        ch = Mid$(s, i, 1)
+        code = AscW(ch)
+
+        Select Case ch
+            Case "A" To "Z", "a" To "z", "0" To "9", "-", "_", ".", "~"
+                out = out & ch
+            Case " "
+                out = out & "%20"
+            Case Else
+                out = out & "%" & Right$("0" & Hex(code And &HFF), 2)
+        End Select
+    Next i
+    EncodeUrlComponent = out
+End Function
+Private Sub UpdateLabEquipmentTables()
+    Dim lab As String
+    lab = UCase$(GetCCTextByTitle("LaboratorySelector"))
+
+    SetTableVisibleByBookmark "bmLAB_MOLINS", False
+    SetTableVisibleByBookmark "bmLAB_CAPELLADES", False
+    SetTableVisibleByBookmark "bmLAB_SARRE", False
+
+    Select Case lab
+        Case "MOLINS DE REI"
+            SetTableVisibleByBookmark "bmLAB_MOLINS", True
+
+        Case "CAPELLADES"
+            SetTableVisibleByBookmark "bmLAB_CAPELLADES", True
+
+        Case "SARRE UNION", "SARRE-UNION"
+            SetTableVisibleByBookmark "bmLAB_SARRE", True
+
+        Case Else
+    End Select
+End Sub
+
+
+
+Private Function TryUnprotectDoc(ByVal doc As Document) As WdProtectionType
+    Dim p As WdProtectionType
+    p = doc.ProtectionType
+
+    If p <> wdNoProtection Then
+        On Error Resume Next
+        doc.Unprotect
+        On Error GoTo 0
+    End If
+
+    TryUnprotectDoc = p
+End Function
+
+Private Sub RestoreProtectDoc(ByVal doc As Document, ByVal p As WdProtectionType)
+    If p <> wdNoProtection Then
+        On Error Resume Next
+        doc.Protect Type:=p, NoReset:=True
+        On Error GoTo 0
+    End If
+End Sub
+
+
+Public Sub SafeSetCCRangeText(ByVal cc As ContentControl, ByVal newText As String)
+    Dim doc As Document
+    Set doc = cc.Range.Document
+
+    Dim p As WdProtectionType
+    p = doc.ProtectionType
+
+    Dim lockContents As Boolean, lockCC As Boolean
+    lockContents = cc.lockContents
+    lockCC = cc.LockContentControl
+
+    On Error GoTo CleanUp
+
+    cc.lockContents = False
+    cc.LockContentControl = False
+
+    If p <> wdNoProtection Then
+        Call TryUnprotectDoc(doc)
+
+        If doc.ProtectionType <> wdNoProtection Then GoTo CleanUp
+    End If
+
+    On Error Resume Next
+    cc.Range.Text = newText
+    On Error GoTo 0
+
+    If p <> wdNoProtection Then
+        RestoreProtectDoc doc, p
+    End If
+
+CleanUp:
+    cc.lockContents = lockContents
+    cc.LockContentControl = lockCC
+End Sub
+
+
+Private Sub SafeSetCCFontColor(ByVal cc As ContentControl, ByVal colorValue As Long)
+    Dim doc As Document
+    Set doc = cc.Range.Document
+
+    Dim p As WdProtectionType
+    p = doc.ProtectionType
+
+    Dim lockContents As Boolean, lockCC As Boolean
+    lockContents = cc.lockContents
+    lockCC = cc.LockContentControl
+
+    On Error GoTo CleanUp
+
+    cc.lockContents = False
+    cc.LockContentControl = False
+
+    If p <> wdNoProtection Then
+        Call TryUnprotectDoc(doc)
+        If doc.ProtectionType <> wdNoProtection Then GoTo CleanUp
+    End If
+
+    On Error Resume Next
+    cc.Range.Font.Color = colorValue
+    On Error GoTo 0
+
+    If p <> wdNoProtection Then
+        RestoreProtectDoc doc, p
+    End If
+
+CleanUp:
+    cc.lockContents = lockContents
+    cc.LockContentControl = lockCC
+End Sub
+
+Private Sub SetAllCCFontColorByTitleSafe(ByVal ccTitle As String, ByVal colorValue As Long)
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = ccTitle Then
+            SafeSetCCFontColor cc, colorValue
+        End If
+    Next cc
+End Sub
+
+
+Private Sub ColorizeSelectorTest(ByVal cc As ContentControl)
+    Dim v As String
+    v = UCase$(CleanCCText(cc.Range.Text))
+
+    On Error Resume Next
+    Select Case v
+        Case "ADD VALUE"
+            cc.Range.Font.Color = RGB(127, 127, 127)
+            cc.Range.Font.Italic = True
+        Case "NA"
+            cc.Range.Font.Color = RGB(0, 112, 192)
+        Case "P"
+            cc.Range.Font.Color = RGB(0, 176, 80)
+        Case "F"
+            cc.Range.Font.Color = RGB(255, 0, 0)
+        Case "ND/R"
+            cc.Range.Font.Color = RGB(255, 0, 0)
+        Case "NP"
+            cc.Range.Font.Color = RGB(0, 112, 192)
+        Case "ALL PASS"
+            cc.Range.Font.Color = RGB(0, 176, 80)
+        Case Else
+            cc.Range.Font.Color = wdColorAutomatic
+    End Select
+    On Error GoTo 0
+End Sub
+
+Private Sub ApplyAllPassToAllSelectorTests()
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If UCase$(cc.Title) = "SELECTOR_TEST" Then
+            SetSelectorTestDropdownValue cc, "P"
+            ColorizeSelectorTest cc
+        End If
+    Next cc
+End Sub
+
+Private Sub SetSelectorTestDropdownValue(ByVal cc As ContentControl, ByVal targetValue As String)
+    On Error GoTo Fallback
+
+    Dim i As Long
+    If cc.Type = wdContentControlDropdownList Then
+        For i = 1 To cc.DropdownListEntries.Count
+            If UCase$(Trim$(cc.DropdownListEntries(i).Text)) = UCase$(Trim$(targetValue)) Then
+                cc.DropdownListEntries(i).Select
+                Exit Sub
+            End If
+        Next i
+    End If
+
+Fallback:
+    SafeSetCCRangeText cc, targetValue
+End Sub
+
+Private Function CleanCCText(ByVal s As String) As String
+    s = Replace(s, Chr(13), "")
+    s = Replace(s, Chr(7), "")
+    CleanCCText = Trim$(s)
+End Function
+Public Sub SetPlaceholderAll(ByVal ctrlTitle As String, ByVal placeholderText As String)
+
+    Dim doc As Document: Set doc = ThisDocument
+    Dim p As WdProtectionType
+    p = TryUnprotectDoc(doc)
+
+    Dim cc As ContentControl
+    For Each cc In doc.ContentControls
+        If cc.Title = ctrlTitle Then
+
+            If cc.ShowingPlaceholderText _
+               Or Len(Trim$(Replace(cc.Range.Text, ChrW(160), ""))) = 0 Then
+                SafeSetCCRangeText cc, ""
+            End If
+
+            cc.SetPlaceholderText Text:=placeholderText
+        End If
+    Next cc
+
+    RestoreProtectDoc doc, p
+
+End Sub
+
+
+
+Private Sub UpdateNozzleAndFlow_IPX56()
+    Dim ip As String
+    ip = UCase$(GetCCTextByTitle("IP_SELECTOR"))
+
+    Dim diam As String, flow As String, ipend As String
+
+    Select Case ip
+        Case "IPX5"
+            diam = "6,3 mm"
+            flow = "750 l/h - 12,5 l/min"
+            ipend = "IPX5"
+
+        Case "IPX6"
+            diam = "12,5 mm"
+            flow = "6000 l/h - 100 l/min"
+            ipend = "IPX6"
+            
+        Case "IPX4"
+            diam = "12,5 mm"
+            flow = "6000 l/h - 100 l/min"
+            ipend = "IPX4"
+        Case Else
+            diam = ChrW(160)
+            flow = ChrW(160)
+            ipend = "IPX3"
+    End Select
+
+    SetAllCCTextByTitleSafe "NOZZLE_DIAM", diam
+    SetAllCCTextByTitleSafe "NOZZLE_FLOW", flow
+    SetAllCCTextByTitleSafe "IP_SHOWER1", ipend
+
+    SetAllCCTextByTitleSafe "DURATION_HMS", GetCCTextByTitle("ENC_TOTALTIME_HMS")
+End Sub
+
+
+
+Private Sub UpdateSprayTiltFromIPSelector()
+
+    Dim ipRaw As String
+    ipRaw = GetCCTextByTitle("IP_SELECTOR")
+
+    Dim ip As String
+    ip = UCase$(ipRaw)
+
+    Dim tilt As String
+    Select Case ip
+        Case "IPX3"
+            tilt = "60"
+        Case "IPX4"
+            tilt = "Vertical  180"
+        Case Else
+            tilt = ipRaw
+    End Select
+
+    If Len(Trim$(tilt)) = 0 Then tilt = ChrW(160)
+
+    SetAllCCTextByTitleSafe "SPRAY_TILT", tilt
+End Sub
+
+
+Private Sub UpdateTestExecutionFields()
+    Dim ip As String, tilt As String, dur As String
+    ip = UCase$(GetCCTextByTitle("IP_SELECTOR"))
+    dur = GetCCTextByTitle("ENC_TOTALTIME_HMS")
+
+    Select Case ip
+        Case "IPX3"
+            tilt = "60"
+        Case "IPX4"
+            tilt = "Vertical  180"
+        Case Else
+            tilt = ""
+    End Select
+
+    SetAllCCTextByTitleSafe "SPRAY_TILT", tilt
+    SetAllCCTextByTitleSafe "DURATION_HMS", dur
+End Sub
+
+Private Sub SetAllCCTextByTitleSafe(ByVal ccTitle As String, ByVal newValue As String)
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = ccTitle Then
+            SafeSetCCRangeText cc, newValue
+        End If
+    Next cc
+End Sub
+
+
+
+Private Sub UpdateEnclosureTimeFromSurface()
+
+    Dim surf As Double
+    surf = GetCCNumberVal("ENC_SURFACE")
+
+    If surf <= 0 Then
+        SetCCTextByTitleSafe "ENC_TOTALTIME_DEC", ""
+        SetCCTextByTitleSafe "ENC_TOTALTIME_HMS", ""
+        Exit Sub
+    End If
+
+    Dim ip As String
+    ip = UCase$(GetCCTextByTitle("IP_SELECTOR"))
+
+    Dim minMinutes As Double
+    Select Case ip
+        Case "IPX3", "IPX4": minMinutes = 5
+        Case "IPX5", "IPX6": minMinutes = 3
+        Case Else:           minMinutes = 0
+    End Select
+
+    Dim totalBaseDec As Double
+    totalBaseDec = surf
+    If totalBaseDec < minMinutes Then totalBaseDec = minMinutes
+
+    Dim totalAdjDec As Double
+    totalAdjDec = totalBaseDec
+
+    If IsFloorMounted() And minMinutes > 0 Then
+
+        Dim h_mm As Double, w_mm As Double, d_mm As Double
+        h_mm = GetCCNumberVal("ENC_HEIGHT")
+        w_mm = GetCCNumberVal("ENC_WIDTH")
+        d_mm = GetCCNumberVal("ENC_DEPTH")
+
+        If h_mm > 0 And w_mm > 0 And d_mm > 0 Then
+
+            Dim h As Double, w As Double, d As Double
+            h = h_mm / 1000#
+            w = w_mm / 1000#
+            d = d_mm / 1000#
+
+            Dim aFront As Double, aRear As Double, aLeft As Double
+            Dim aRight As Double, aUp As Double, aDown As Double, aTotal As Double
+
+            aFront = h * w
+            aRear = aFront
+            aLeft = h * d
+            aRight = aLeft
+            aUp = w * d
+            aDown = aUp
+
+            aTotal = aFront + aRear + aLeft + aRight + aUp + aDown
+
+            If aTotal > 0 Then
+                Dim candidateDec As Double
+                candidateDec = totalBaseDec * ((aTotal - aDown) / aTotal)
+
+                If candidateDec >= minMinutes Then
+                    totalAdjDec = candidateDec
+                Else
+                    totalAdjDec = totalBaseDec
+                End If
+            End If
+        End If
+    End If
+
+    SetCCTextByTitleSafe "ENC_TOTALTIME_DEC", Format(totalAdjDec, "0.00")
+    SetCCTextByTitleSafe "ENC_TOTALTIME_HMS", FormatMinutesToHMS(totalAdjDec)
+
+End Sub
+
+
+Private Sub UpdateFaceTimeTable()
+
+    Dim h_mm As Double, w_mm As Double, d_mm As Double
+    h_mm = GetCCNumberVal("ENC_HEIGHT")
+    w_mm = GetCCNumberVal("ENC_WIDTH")
+    d_mm = GetCCNumberVal("ENC_DEPTH")
+    If h_mm <= 0 Or w_mm <= 0 Or d_mm <= 0 Then Exit Sub
+
+    Dim h As Double, w As Double, d As Double
+    h = h_mm / 1000#
+    w = w_mm / 1000#
+    d = d_mm / 1000#
+
+    Dim aFront As Double, aRear As Double, aLeft As Double, aRight As Double, aUp As Double, aDown As Double
+    aFront = h * w: aRear = aFront
+    aLeft = h * d:  aRight = aLeft
+    aUp = w * d:    aDown = aUp
+
+    Dim aTotal As Double
+    aTotal = aFront + aRear + aLeft + aRight + aUp + aDown
+    If aTotal <= 0 Then Exit Sub
+
+    Dim ip As String
+    ip = UCase$(GetCCTextByTitle("IP_SELECTOR"))
+
+    Dim minMinutes As Double
+    Select Case ip
+        Case "IPX3", "IPX4": minMinutes = 5
+        Case "IPX5", "IPX6": minMinutes = 3
+        Case Else:           minMinutes = 0
+    End Select
+
+    Dim minSec As Long
+    minSec = RoundToLong(minMinutes * 60#)
+
+    Dim sFront As Long, sRear As Long, sLeft As Long, sRight As Long, sUp As Long, sDown As Long
+    Dim totalBaseSec As Long
+
+    Dim baseFrontSec As Double, baseRearSec As Double, baseLeftSec As Double
+    Dim baseRightSec As Double, baseUpSec As Double, baseDownSec As Double
+    Dim sumBaseSec As Double
+
+    baseFrontSec = aFront * 60#
+    baseRearSec = aRear * 60#
+    baseLeftSec = aLeft * 60#
+    baseRightSec = aRight * 60#
+    baseUpSec = aUp * 60#
+    baseDownSec = aDown * 60#
+
+    sumBaseSec = baseFrontSec + baseRearSec + baseLeftSec + baseRightSec + baseUpSec + baseDownSec
+
+    If sumBaseSec >= minSec Then
+        sFront = RoundUpToLong(baseFrontSec)
+        sRear = RoundUpToLong(baseRearSec)
+        sLeft = RoundUpToLong(baseLeftSec)
+        sRight = RoundUpToLong(baseRightSec)
+        sUp = RoundUpToLong(baseUpSec)
+        sDown = RoundUpToLong(baseDownSec)
+        totalBaseSec = sFront + sRear + sLeft + sRight + sUp + sDown
+    Else
+        totalBaseSec = minSec
+
+        sFront = RoundToLong(totalBaseSec * (aFront / aTotal))
+        sRear = RoundToLong(totalBaseSec * (aRear / aTotal))
+        sLeft = RoundToLong(totalBaseSec * (aLeft / aTotal))
+        sRight = RoundToLong(totalBaseSec * (aRight / aTotal))
+        sUp = RoundToLong(totalBaseSec * (aUp / aTotal))
+        sDown = RoundToLong(totalBaseSec * (aDown / aTotal))
+
+        Dim sumInit As Long
+        sumInit = sFront + sRear + sLeft + sRight + sUp + sDown
+        sUp = sUp + (totalBaseSec - sumInit)
+    End If
+
+    Dim floor As Boolean
+    floor = IsFloorMounted()
+
+    Dim totalAdjSec As Long
+    totalAdjSec = totalBaseSec
+
+    If floor Then
+
+        Dim candidate As Long
+        candidate = totalBaseSec - sDown
+
+        If candidate >= minSec Then
+            totalAdjSec = candidate
+
+        Else
+            totalAdjSec = totalBaseSec
+
+            Dim aNoDown As Double
+            aNoDown = aTotal - aDown
+            If aNoDown > 0 Then
+                sFront = RoundToLong(totalAdjSec * (aFront / aNoDown))
+                sRear = RoundToLong(totalAdjSec * (aRear / aNoDown))
+                sLeft = RoundToLong(totalAdjSec * (aLeft / aNoDown))
+                sRight = RoundToLong(totalAdjSec * (aRight / aNoDown))
+                sUp = RoundToLong(totalAdjSec * (aUp / aNoDown))
+                sDown = 0
+
+                Dim sumNoDown As Long
+                sumNoDown = sFront + sRear + sLeft + sRight + sUp
+                sUp = sUp + (totalAdjSec - sumNoDown)
+            End If
+        End If
+    End If
+
+    Dim useFront As Boolean, useRear As Boolean, useLeft As Boolean
+    Dim useRight As Boolean, useUp As Boolean, useDown As Boolean
+    ResolveSelectedFaces useFront, useRear, useLeft, useRight, useUp, useDown
+
+    If floor Then useDown = False
+
+    If Not useFront Then sFront = 0
+    If Not useRear Then sRear = 0
+    If Not useLeft Then sLeft = 0
+    If Not useRight Then sRight = 0
+    If Not useUp Then sUp = 0
+    If Not useDown Then sDown = 0
+
+    totalAdjSec = sFront + sRear + sLeft + sRight + sUp + sDown
+
+    Dim selectedArea As Double
+    selectedArea = 0#
+    If useFront Then selectedArea = selectedArea + aFront
+    If useRear Then selectedArea = selectedArea + aRear
+    If useLeft Then selectedArea = selectedArea + aLeft
+    If useRight Then selectedArea = selectedArea + aRight
+    If useUp Then selectedArea = selectedArea + aUp
+    If useDown Then selectedArea = selectedArea + aDown
+
+    If useFront Then
+        SetAllCCTextByTitleSafe "FACE_FRONT_M2", Format(aFront, "0.0")
+        SetAllCCTextByTitleSafe "FACE_FRONT_S", CStr(sFront)
+        SetAllCCTextByTitleSafe "FACE_FRONT_MIN", FormatMinutesToHMS(sFront / 60#)
+    Else
+        SetAllCCTextByTitleSafe "FACE_FRONT_M2", "-"
+        SetAllCCTextByTitleSafe "FACE_FRONT_S", "-"
+        SetAllCCTextByTitleSafe "FACE_FRONT_MIN", "-"
+    End If
+
+    If useRear Then
+        SetAllCCTextByTitleSafe "FACE_REAR_M2", Format(aRear, "0.0")
+        SetAllCCTextByTitleSafe "FACE_REAR_S", CStr(sRear)
+        SetAllCCTextByTitleSafe "FACE_REAR_MIN", FormatMinutesToHMS(sRear / 60#)
+    Else
+        SetAllCCTextByTitleSafe "FACE_REAR_M2", "-"
+        SetAllCCTextByTitleSafe "FACE_REAR_S", "-"
+        SetAllCCTextByTitleSafe "FACE_REAR_MIN", "-"
+    End If
+
+    If useLeft Then
+        SetAllCCTextByTitleSafe "FACE_LEFT_M2", Format(aLeft, "0.0")
+        SetAllCCTextByTitleSafe "FACE_LEFT_S", CStr(sLeft)
+        SetAllCCTextByTitleSafe "FACE_LEFT_MIN", FormatMinutesToHMS(sLeft / 60#)
+    Else
+        SetAllCCTextByTitleSafe "FACE_LEFT_M2", "-"
+        SetAllCCTextByTitleSafe "FACE_LEFT_S", "-"
+        SetAllCCTextByTitleSafe "FACE_LEFT_MIN", "-"
+    End If
+
+    If useRight Then
+        SetAllCCTextByTitleSafe "FACE_RIGHT_M2", Format(aRight, "0.0")
+        SetAllCCTextByTitleSafe "FACE_RIGHT_S", CStr(sRight)
+        SetAllCCTextByTitleSafe "FACE_RIGHT_MIN", FormatMinutesToHMS(sRight / 60#)
+    Else
+        SetAllCCTextByTitleSafe "FACE_RIGHT_M2", "-"
+        SetAllCCTextByTitleSafe "FACE_RIGHT_S", "-"
+        SetAllCCTextByTitleSafe "FACE_RIGHT_MIN", "-"
+    End If
+
+    If useUp Then
+        SetAllCCTextByTitleSafe "FACE_UP_M2", Format(aUp, "0.0")
+        SetAllCCTextByTitleSafe "FACE_UP_S", CStr(sUp)
+        SetAllCCTextByTitleSafe "FACE_UP_MIN", FormatMinutesToHMS(sUp / 60#)
+    Else
+        SetAllCCTextByTitleSafe "FACE_UP_M2", "-"
+        SetAllCCTextByTitleSafe "FACE_UP_S", "-"
+        SetAllCCTextByTitleSafe "FACE_UP_MIN", "-"
+    End If
+
+    If floor Or Not useDown Then
+        SetAllCCTextByTitleSafe "FACE_DOWN_M2", "-"
+        SetAllCCTextByTitleSafe "FACE_DOWN_S", "-"
+        SetAllCCTextByTitleSafe "FACE_DOWN_MIN", "-"
+    Else
+        SetAllCCTextByTitleSafe "FACE_DOWN_M2", Format(aDown, "0.0")
+        SetAllCCTextByTitleSafe "FACE_DOWN_S", CStr(sDown)
+        SetAllCCTextByTitleSafe "FACE_DOWN_MIN", FormatMinutesToHMS(sDown / 60#)
+    End If
+
+    SetAllCCFontColorByTitleSafe "FACE_DOWN_M2", RGB(0, 0, 0)
+    SetAllCCFontColorByTitleSafe "FACE_DOWN_S", RGB(0, 0, 0)
+    SetAllCCFontColorByTitleSafe "FACE_DOWN_MIN", RGB(0, 0, 0)
+
+    SetAllCCTextByTitleSafe "FACE_TOTAL_M2", Format(selectedArea, "0.0")
+    SetAllCCTextByTitleSafe "FACE_TOTAL_S", CStr(totalAdjSec)
+    SetAllCCTextByTitleSafe "FACE_TOTAL_MIN", FormatMinutesToHMS(totalAdjSec / 60#)
+
+    ApplyFaceRowsVisibility useFront, useRear, useLeft, useRight, useUp, (Not floor And useDown)
+
+End Sub
+
+
+Private Sub SetFaceRowVisible(ByVal rowKeyTitle As String, ByVal visible As Boolean)
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = rowKeyTitle Then
+            SetTableRowVisibleFromRange cc.Range, visible
+        End If
+    Next cc
+End Sub
+
+Private Sub SetTableRowVisibleFromRange(ByVal rng As Range, ByVal visible As Boolean)
+    On Error GoTo SafeExit
+
+    If rng Is Nothing Then Exit Sub
+    If rng.Tables.Count = 0 Then Exit Sub
+    If rng.Cells.Count = 0 Then Exit Sub
+
+    Dim tbl As Table
+    Dim rowIdx As Long
+    Set tbl = rng.Tables(1)
+    rowIdx = rng.Cells(1).RowIndex
+
+    If rowIdx < 1 Or rowIdx > tbl.Rows.Count Then Exit Sub
+
+    With tbl.Rows(rowIdx)
+        .Range.Font.Hidden = Not visible
+
+        If visible Then
+            .HeightRule = wdRowHeightAuto
+            .Borders.Enable = True
+        Else
+            .HeightRule = wdRowHeightExactly
+            .Height = 1
+            .Borders.Enable = False
+        End If
+    End With
+
+SafeExit:
+End Sub
+
+Private Sub ApplyFaceRowsVisibility(ByVal useFront As Boolean, ByVal useRear As Boolean, _
+    ByVal useLeft As Boolean, ByVal useRight As Boolean, ByVal useUp As Boolean, ByVal useDown As Boolean)
+
+    SetFaceRowVisible "FACE_FRONT_S", useFront
+    SetFaceRowVisible "FACE_REAR_S", useRear
+    SetFaceRowVisible "FACE_LEFT_S", useLeft
+    SetFaceRowVisible "FACE_RIGHT_S", useRight
+    SetFaceRowVisible "FACE_UP_S", useUp
+    SetFaceRowVisible "FACE_DOWN_S", useDown
+
+    EnsureTotalFaceRowBox
+
+End Sub
+
+Private Sub EnsureTotalFaceRowBox()
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = "FACE_TOTAL_S" Then
+            EnsureTableRowBoxFromRange cc.Range
+        End If
+    Next cc
+End Sub
+
+Private Sub EnsureTableRowBoxFromRange(ByVal rng As Range)
+    On Error GoTo SafeExit
+
+    If rng Is Nothing Then Exit Sub
+    If rng.Tables.Count = 0 Then Exit Sub
+    If rng.Cells.Count = 0 Then Exit Sub
+
+    Dim tbl As Table
+    Dim rowIdx As Long
+    Set tbl = rng.Tables(1)
+    rowIdx = rng.Cells(1).RowIndex
+
+    If rowIdx < 1 Or rowIdx > tbl.Rows.Count Then Exit Sub
+
+    With tbl.Rows(rowIdx)
+        .Range.Font.Hidden = False
+        .HeightRule = wdRowHeightAuto
+        .Borders.Enable = True
+        .Borders(wdBorderTop).LineStyle = wdLineStyleSingle
+        .Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+        .Borders(wdBorderLeft).LineStyle = wdLineStyleSingle
+        .Borders(wdBorderRight).LineStyle = wdLineStyleSingle
+    End With
+
+SafeExit:
+End Sub
+
+Private Function FormatMinutesToHMS(ByVal minutesDec As Double) As String
+    Dim totalSeconds As Long
+    totalSeconds = RoundToLong(minutesDec * 60#)
+
+    Dim h As Long, m As Long, s As Long
+    h = totalSeconds \ 3600
+    m = (totalSeconds Mod 3600) \ 60
+    s = totalSeconds Mod 60
+
+    If h > 0 Then
+        FormatMinutesToHMS = h & " h " & Format(m, "00") & " min " & Format(s, "00") & " s"
+    Else
+        FormatMinutesToHMS = m & " min " & Format(s, "00") & " s"
+    End If
+End Function
+
+Private Function RoundToLong(ByVal x As Double) As Long
+    If x >= 0 Then
+        RoundToLong = CLng(x + 0.5)
+    Else
+        RoundToLong = -CLng(-x + 0.5)
+    End If
+End Function
+
+Private Function RoundUpToLong(ByVal x As Double) As Long
+    If x <= 0 Then
+        RoundUpToLong = 0
+    Else
+        RoundUpToLong = CLng(-Int(-x))
+    End If
+End Function
+
+
+Private Function GetCCNumberVal(ByVal ccTitle As String) As Double
+    Dim txt As String
+    txt = GetCCTextByTitle(ccTitle)
+
+    txt = Replace(txt, " ", "")
+    txt = Replace(txt, Chr(160), "")
+    txt = Replace(txt, ",", Application.International(wdDecimalSeparator))
+    txt = Replace(txt, ".", Application.International(wdDecimalSeparator))
+
+    If Len(txt) = 0 Or Not IsNumeric(txt) Then
+        GetCCNumberVal = 0
+    Else
+        GetCCNumberVal = CDbl(txt)
+    End If
+End Function
+
+Private Function GetCCTextByTitleContains(ByVal mustContain1 As String, Optional ByVal mustContain2 As String = "") As String
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        Dim t As String
+        t = UCase$(cc.Title)
+        If InStr(t, UCase$(mustContain1)) > 0 Then
+            If Len(mustContain2) = 0 Or InStr(t, UCase$(mustContain2)) > 0 Then
+                GetCCTextByTitleContains = CleanCCText(cc.Range.Text)
+                Exit Function
+            End If
+        End If
+    Next cc
+End Function
+
+Private Function GetNumbersSampleCount() As Long
+    Dim txt As String
+
+    txt = GetCCTextByTitle("NUMBERS_SAMPLE")
+    If Len(txt) = 0 Then txt = GetCCTextByTitle("NUMBER_SAMPLE")
+    If Len(txt) = 0 Then txt = GetCCTextByTitle("NUMBERSAMPLE")
+    If Len(txt) = 0 Then txt = GetCCTextByTitleContains("NUMBER", "SAMPLE")
+    If Len(txt) = 0 Then txt = GetCCTextByTitleContains("SAMPLE", "NUMBER")
+
+    GetNumbersSampleCount = Val(txt)
+End Function
+
+Private Function GetIPSelectorValue() As String
+    Dim txt As String
+    txt = GetCCTextByTitle("IP_SELECTOR")
+    If Len(txt) = 0 Then txt = GetCCTextByTitle("IP SELECTOR")
+    If Len(txt) = 0 Then txt = GetCCTextByTitleContains("IP", "SELECT")
+    GetIPSelectorValue = UCase$(txt)
+End Function
+
+Private Sub UpdateIPTables()
+    Dim ip As String
+    ip = GetIPSelectorValue()
+
+    Dim n As Long
+    n = GetNumbersSampleCount()
+    If n < 1 Or n > 5 Then n = 0
+
+    UpdateResultsByVariants n
+
+    If UpdateExecutionByVariants(ip, n) Then
+        Call UpdatePrecheckByAnchorsOnly(n)
+        Exit Sub
+    End If
+
+    If UpdateIPTablesByAnchors(ip, n) Then Exit Sub
+
+    Dim tExec As Table, tPre As Table
+    Dim hasExec As Boolean, hasPre As Boolean
+
+    hasExec = FindExecutionMatrixTable(tExec)
+    hasPre = FindPrecheckMatrixTable(tPre)
+
+    If hasExec Then
+        ApplyExecutionMatrixByIP tExec, ip
+        ApplySampleColumnsVisibility tExec, n
+    End If
+
+    If hasPre Then
+        ApplySampleColumnsVisibility tPre, n
+    End If
+
+    If (Not hasExec) Or (Not hasPre) Then
+        UpdateIPTablesLegacy ip, n
+    End If
+End Sub
+
+Private Sub UpdateResultsByVariants(ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    Dim i As Long
+    For i = 1 To 5
+        If ThisDocument.Bookmarks.Exists("RESULTS_" & CStr(i)) Then
+            SetExecutionVariantTableCollapsed "RESULTS_" & CStr(i), (i = sampleCount)
+        End If
+    Next i
+
+SafeExit:
+End Sub
+
+Private Function UpdateExecutionByVariants(ByVal ip As String, ByVal sampleCount As Long) As Boolean
+    On Error GoTo SafeExit
+
+    If sampleCount < 0 Then sampleCount = 0
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim bm As String
+    bm = "EXEC_N" & CStr(sampleCount)
+    If Not ThisDocument.Bookmarks.Exists(bm) Then Exit Function
+
+    Dim i As Long
+    For i = 0 To 5
+        If ThisDocument.Bookmarks.Exists("EXEC_N" & CStr(i)) Then
+            SetExecutionVariantTableCollapsed "EXEC_N" & CStr(i), (i = sampleCount)
+        End If
+    Next i
+
+    Dim t As Table
+    If Not TryGetTableByBookmark(bm, t) Then Exit Function
+
+    ApplyExecutionByPosition t, ip
+    EnsureExecutionSelectorsInVisibleSamples t, sampleCount
+    ForceExecutionTableLeftIndent t
+
+    UpdateExecutionByVariants = True
+    Exit Function
+
+SafeExit:
+End Function
+
+Private Sub ForceExecutionWaterPressureVisibility(ByVal t As Table, ByVal visible As Boolean, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+    If sampleCount < 0 Then sampleCount = 0
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim r As Long
+    For r = 1 To t.Rows.Count
+        If CanAccessTableCell(t, r, 1) Then
+            Dim lbl As String
+            lbl = UCase$(CleanCellText(t.Cell(r, 1).Range.Text))
+            If InStr(lbl, "WATER") > 0 And InStr(lbl, "PRESSURE") > 0 Then
+                Dim c As Long
+                For c = 1 To t.Columns.Count
+                    If CanAccessTableCell(t, r, c) Then
+                        If Not visible Then
+                            RemoveSelectorTestsFromCell t.Cell(r, c)
+                            t.Cell(r, c).Range.Text = ""
+                            t.Cell(r, c).Range.Font.Hidden = True
+                            t.Cell(r, c).Borders.Enable = False
+                        Else
+                            t.Cell(r, c).Range.Font.Hidden = False
+                            t.Cell(r, c).Borders.Enable = True
+                        End If
+                    End If
+                Next c
+
+                If visible Then
+                    If CanAccessTableCell(t, r, 1) Then
+                        t.Cell(r, 1).Range.Text = "Water pressure" & vbCr & "(bar)"
+                        t.Cell(r, 1).Range.Font.Bold = True
+                    End If
+                    t.Rows(r).HeightRule = wdRowHeightAuto
+                    t.Rows(r).Borders.Enable = True
+                    If sampleCount > 0 Then
+                        Dim firstSampleCol As Long, lastSampleCol As Long
+                        firstSampleCol = 4
+                        lastSampleCol = 3 + sampleCount
+                        If lastSampleCol > t.Columns.Count Then lastSampleCol = t.Columns.Count
+                        NormalizeSampleGridRow t, r, firstSampleCol, lastSampleCol
+                        For c = firstSampleCol To lastSampleCol
+                            If CanAccessTableCell(t, r, c) Then
+                                EnsureSelectorTestInCell t, r, c
+                            End If
+                        Next c
+                    End If
+                Else
+                    t.Rows(r).Borders.Enable = False
+                    t.Rows(r).Range.Font.Hidden = True
+                    t.Rows(r).HeightRule = wdRowHeightExactly
+                    t.Rows(r).SetHeight CentimetersToPoints(0.01), wdRowHeightExactly
+
+                    If r > 1 Then
+                        Dim cPrev As Long
+                        For cPrev = 1 To t.Columns.Count
+                            If CanAccessTableCell(t, r - 1, cPrev) Then
+                                t.Cell(r - 1, cPrev).Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+                                t.Cell(r - 1, cPrev).Borders(wdBorderBottom).LineWidth = wdLineWidth050pt
+                            End If
+                        Next cPrev
+                        If CanAccessTableCell(t, r - 1, 1) Then t.Cell(r - 1, 1).Borders(wdBorderLeft).LineStyle = wdLineStyleSingle
+                        If CanAccessTableCell(t, r - 1, t.Columns.Count) Then t.Cell(r - 1, t.Columns.Count).Borders(wdBorderRight).LineStyle = wdLineStyleSingle
+                        t.Rows(r - 1).Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+                    End If
+                    t.Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+                End If
+                Exit For
+            End If
+        End If
+    Next r
+
+SafeExit:
+End Sub
+
+Private Sub PlaceVisibleExecutionTableUnderTitle(ByVal bmName As String)
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(bmName) Then Exit Sub
+    If Not ThisDocument.Bookmarks.Exists("TITLE_EXECUTION") Then Exit Sub
+
+    Dim t As Table
+    If Not TryGetTableByBookmark(bmName, t) Then Exit Sub
+
+    Dim titleR As Range
+    Set titleR = ThisDocument.Bookmarks("TITLE_EXECUTION").Range
+
+    Dim insertPos As Long
+    insertPos = titleR.Paragraphs(1).Range.End
+
+    If t.Range.Start >= insertPos And t.Range.Start <= insertPos + 10 Then Exit Sub
+
+    Dim srcR As Range
+    Set srcR = t.Range.Duplicate
+
+    Dim dstR As Range
+    Set dstR = ThisDocument.Range(insertPos, insertPos)
+    dstR.InsertAfter vbCr
+    Set dstR = ThisDocument.Range(insertPos + 1, insertPos + 1)
+    dstR.FormattedText = srcR.FormattedText
+
+    Dim placed As Table
+    Set placed = GetFirstTableAtOrAfter(insertPos + 1)
+    If placed Is Nothing Then Exit Sub
+    If placed.Range.Start = t.Range.Start And placed.Range.End = t.Range.End Then Exit Sub
+
+    t.Delete
+    ThisDocument.Bookmarks.Add Name:=bmName, Range:=placed.Range
+    ForceExecutionTableLeftIndent placed
+    placed.Rows.Alignment = wdAlignRowLeft
+
+    On Error Resume Next
+    If placed.Rows.Count > 1 Then
+        placed.Rows(1).HeadingFormat = False
+        placed.Rows(2).HeadingFormat = False
+    End If
+    On Error GoTo SafeExit
+
+SafeExit:
+End Sub
+
+Private Function GetFirstTableAtOrAfter(ByVal pos As Long) As Table
+    On Error GoTo SafeExit
+    Dim t As Table
+    Dim best As Long
+    best = 2147483647
+
+    For Each t In ThisDocument.Tables
+        If t.Range.Start >= pos Then
+            If t.Range.Start < best Then
+                best = t.Range.Start
+                Set GetFirstTableAtOrAfter = t
+            End If
+        End If
+    Next t
+
+SafeExit:
+End Function
+
+Private Sub SetExecutionVariantTableCollapsed(ByVal bmName As String, ByVal visible As Boolean)
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(bmName) Then Exit Sub
+
+    Dim r As Range
+    Set r = ThisDocument.Bookmarks(bmName).Range
+    If r.Tables.Count = 0 Then Exit Sub
+
+    Dim t As Table
+    Set t = r.Tables(1)
+
+    On Error Resume Next
+    t.Range.Font.Hidden = Not visible
+    t.Borders.Enable = visible
+    t.Range.ParagraphFormat.SpaceBefore = 0
+    t.Range.ParagraphFormat.SpaceAfter = 0
+    On Error GoTo SafeExit
+
+    Dim rw As Row
+    For Each rw In t.Rows
+        On Error Resume Next
+        If visible Then
+            rw.Range.Font.Hidden = False
+            rw.HeightRule = wdRowHeightAuto
+            rw.Borders.Enable = True
+        Else
+            rw.Range.Font.Hidden = True
+            rw.HeightRule = wdRowHeightExactly
+            rw.Height = CentimetersToPoints(0.1)
+            rw.Borders.Enable = False
+        End If
+        On Error GoTo SafeExit
+    Next rw
+
+    On Error Resume Next
+    If visible Then
+        t.Rows.HeightRule = wdRowHeightAuto
+    End If
+    On Error GoTo SafeExit
+
+    ThisDocument.Bookmarks.Add Name:=bmName, Range:=t.Range
+
+SafeExit:
+End Sub
+
+Private Function UpdatePrecheckByAnchorsOnly(ByVal sampleCount As Long) As Boolean
+    On Error GoTo SafeExit
+
+    Dim tPre As Table
+    If Not TryGetTableByBookmark("BM_PRECHECK_MATRIX", tPre) Then Exit Function
+
+    NormalizeSampleGridForTable tPre, "BM_PRE_S"
+    EnsureSampleSelectorsByBookmarks tPre, "BM_PRE_S"
+    ApplySampleVisibilityByBookmarks tPre, "BM_PRE_S", sampleCount
+    UpdatePrecheckByAnchorsOnly = True
+    Exit Function
+
+SafeExit:
+End Function
+
+Private Sub ApplyExecutionByPosition(ByVal t As Table, ByVal ip As String)
+    On Error GoTo SafeExit
+
+    Dim durationReq As String
+    durationReq = GetCCTextByTitle("ENC_TOTALTIME_HMS")
+    If Len(durationReq) = 0 Then durationReq = "5 min 00 s"
+
+    If CanAccessTableCell(t, 1, 1) Then t.Cell(1, 1).Range.Text = ip
+    If CanAccessTableCell(t, 1, 2) Then t.Cell(1, 2).Range.Text = "Required"
+    If CanAccessTableCell(t, 1, 3) Then t.Cell(1, 3).Range.Text = "Tested"
+
+    Dim row1 As Long
+    row1 = FindExecutionBodyStartRowByFirstCol(t)
+    If row1 < 1 Then row1 = 3
+
+    Select Case UCase$(ip)
+        Case "IPX3"
+            SetExecutionParamRowByPos t, row1 + 0, "Tilt of Spray", "60º", True
+            SetExecutionParamRowByPos t, row1 + 1, "Flow mm/min or l/h", "600 l/h", True
+            SetExecutionParamRowByPos t, row1 + 2, "Duration", durationReq, True
+            SetExecutionParamRowByPos t, row1 + 3, "Distance (mm)", "300 - 500", True
+            SetExecutionParamRowByPos t, row1 + 4, "Water pressure (bar)", "0,5 - 1,5", True
+        Case "IPX4"
+            SetExecutionParamRowByPos t, row1 + 0, "Tilt of Spray", "180º", True
+            SetExecutionParamRowByPos t, row1 + 1, "Flow mm/min or l/h", "600 l/h", True
+            SetExecutionParamRowByPos t, row1 + 2, "Duration", durationReq, True
+            SetExecutionParamRowByPos t, row1 + 3, "Distance (mm)", "300 - 500", True
+            SetExecutionParamRowByPos t, row1 + 4, "Water pressure (bar)", "0,5 - 1,5", True
+        Case "IPX5"
+            SetExecutionParamRowByPos t, row1 + 0, "Nozzle diameter", "6,3 mm", True
+            SetExecutionParamRowByPos t, row1 + 1, "Flow (l/h)", "750 l/h - 12,5 l/min", True
+            SetExecutionParamRowByPos t, row1 + 2, "Duration", durationReq, True
+            SetExecutionParamRowByPos t, row1 + 3, "Distance (m)", "2,50 - 3,00", True
+            SetExecutionParamRowByPos t, row1 + 4, "Water pressure (bar)", "0,30 bar", True
+        Case "IPX6"
+            SetExecutionParamRowByPos t, row1 + 0, "Nozzle diameter", "12,5 mm", True
+            SetExecutionParamRowByPos t, row1 + 1, "Flow (l/h)", "6000 l/h - 100 l/min", True
+            SetExecutionParamRowByPos t, row1 + 2, "Duration", durationReq, True
+            SetExecutionParamRowByPos t, row1 + 3, "Distance (m)", "2,50 - 3,00", True
+            SetExecutionParamRowByPos t, row1 + 4, "Water pressure (bar)", "1 bar", True
+    End Select
+
+SafeExit:
+End Sub
+
+Private Sub SetExecutionParamRowByPos(ByVal t As Table, ByVal rowIdx As Long, ByVal labelTxt As String, ByVal reqTxt As String, ByVal visible As Boolean)
+    On Error GoTo SafeExit
+    If rowIdx < 1 Or rowIdx > t.Rows.Count Then Exit Sub
+
+    If CanAccessTableCell(t, rowIdx, 1) Then t.Cell(rowIdx, 1).Range.Text = labelTxt
+    If CanAccessTableCell(t, rowIdx, 2) Then t.Cell(rowIdx, 2).Range.Text = reqTxt
+
+    If visible Then
+        t.Rows(rowIdx).Range.Font.Hidden = False
+        t.Rows(rowIdx).HeightRule = wdRowHeightAuto
+        t.Rows(rowIdx).Borders.Enable = True
+    Else
+        t.Rows(rowIdx).Range.Font.Hidden = True
+        t.Rows(rowIdx).HeightRule = wdRowHeightExactly
+        t.Rows(rowIdx).Height = CentimetersToPoints(0.1)
+        t.Rows(rowIdx).Borders.Enable = False
+    End If
+
+SafeExit:
+End Sub
+
+Private Sub EnsureExecutionSelectorsInVisibleSamples(ByVal t As Table, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+    If sampleCount <= 0 Then Exit Sub
+
+    Dim row1 As Long
+    row1 = FindExecutionBodyStartRowByFirstCol(t)
+    If row1 < 1 Then row1 = 3
+
+    Dim numberRow As Long
+    numberRow = row1 - 1
+    If numberRow < 1 Then numberRow = 2
+
+    Dim firstSampleCol As Long
+    firstSampleCol = 4
+    Dim lastSampleCol As Long
+    lastSampleCol = 3 + sampleCount
+    If lastSampleCol > t.Columns.Count Then lastSampleCol = t.Columns.Count
+
+    Dim c As Long, r As Long
+    For c = firstSampleCol To lastSampleCol
+        If CanAccessTableCell(t, numberRow, c) Then
+            RemoveSelectorTestsFromCell t.Cell(numberRow, c)
+            t.Cell(numberRow, c).Range.Text = CStr(c - firstSampleCol + 1)
+            t.Cell(numberRow, c).Range.ParagraphFormat.Alignment = wdAlignParagraphCenter
+            t.Cell(numberRow, c).VerticalAlignment = wdCellAlignVerticalCenter
+        End If
+    Next c
+
+    For r = row1 To t.Rows.Count
+        If t.Rows(r).Range.Font.Hidden = False Then
+            For c = firstSampleCol To lastSampleCol
+                If CanAccessTableCell(t, r, c) Then EnsureSelectorTestInCell t, r, c
+            Next c
+        End If
+    Next r
+
+SafeExit:
+End Sub
+
+Private Function FindExecutionBodyStartRowByFirstCol(ByVal t As Table) As Long
+    On Error GoTo SafeExit
+    Dim r As Long
+    For r = 1 To t.Rows.Count
+        If CanAccessTableCell(t, r, 1) Then
+            Dim txt As String
+            txt = UCase$(CleanCellText(t.Cell(r, 1).Range.Text))
+            If InStr(txt, "TILT") > 0 Or InStr(txt, "NOZZLE") > 0 Then
+                FindExecutionBodyStartRowByFirstCol = r
+                Exit Function
+            End If
+        End If
+    Next r
+SafeExit:
+End Function
+
+Private Sub UpdateIPTablesLegacy(ByVal ip As String, ByVal n As Long)
+    Dim nLegacy As Long
+    nLegacy = n
+    If nLegacy < 1 Or nLegacy > 3 Then nLegacy = 0
+
+    SetTableVisibleByBookmark "bmIPX34_1", False
+    SetTableVisibleByBookmark "bmIPX34_2", False
+    SetTableVisibleByBookmark "bmIPX34_3", False
+
+    SetTableVisibleByBookmark "bmIPX56_1", False
+    SetTableVisibleByBookmark "bmIPX56_2", False
+    SetTableVisibleByBookmark "bmIPX56_3", False
+
+    SetTableVisibleByBookmark "PRECHECK_1", False
+    SetTableVisibleByBookmark "PRECHECK_2", False
+    SetTableVisibleByBookmark "PRECHECK_3", False
+
+    Select Case nLegacy
+        Case 1: SetTableVisibleByBookmark "PRECHECK_1", True
+        Case 2: SetTableVisibleByBookmark "PRECHECK_2", True
+        Case 3: SetTableVisibleByBookmark "PRECHECK_3", True
+    End Select
+
+    Select Case ip
+        Case "IPX3", "IPX4"
+            Select Case nLegacy
+                Case 1: SetTableVisibleByBookmark "bmIPX34_1", True
+                Case 2: SetTableVisibleByBookmark "bmIPX34_2", True
+                Case 3: SetTableVisibleByBookmark "bmIPX34_3", True
+            End Select
+
+        Case "IPX5", "IPX6"
+            Select Case nLegacy
+                Case 1: SetTableVisibleByBookmark "bmIPX56_1", True
+                Case 2: SetTableVisibleByBookmark "bmIPX56_2", True
+                Case 3: SetTableVisibleByBookmark "bmIPX56_3", True
+            End Select
+    End Select
+End Sub
+
+Private Function UpdateIPTablesByAnchors(ByVal ip As String, ByVal sampleCount As Long) As Boolean
+    Dim tExec As Table, tPre As Table
+
+    If Not TryGetTableByBookmark("BM_EXEC_MATRIX", tExec) Then Exit Function
+    If Not TryGetTableByBookmark("BM_PRECHECK_MATRIX", tPre) Then Exit Function
+
+    ForceExecutionTableLeftIndent tExec
+
+    If sampleCount < 0 Then sampleCount = 0
+    If sampleCount > 5 Then sampleCount = 5
+
+    SetExecutionHeaderIP tExec, ip
+    ApplyExecutionByAnchors ip
+    RebuildExecutionSampleLayout tExec, sampleCount
+    NormalizeSampleGridForTable tPre, "BM_PRE_S"
+    EnsureSampleSelectorsByBookmarks tPre, "BM_PRE_S"
+    ApplySampleVisibilityByBookmarks tPre, "BM_PRE_S", sampleCount
+    ForceExecutionTableLeftIndent tExec
+
+    UpdateIPTablesByAnchors = True
+End Function
+
+Private Sub RebuildExecutionSampleLayout(ByVal t As Table, ByVal sampleCount As Long)
+    On Error Resume Next
+
+    If sampleCount < 0 Then sampleCount = 0
+    If sampleCount > 5 Then sampleCount = 5
+
+    Const BASE_COLS As Long = 3
+
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+    t.PreferredWidthType = wdPreferredWidthAuto
+    t.Rows.Alignment = wdAlignRowLeft
+    t.Rows.SetLeftIndent LeftIndent:=CentimetersToPoints(-1.5), RulerStyle:=wdAdjustNone
+
+    Dim sampleStartCol As Long
+    sampleStartCol = BASE_COLS + 1
+
+    Dim bodyStartRow As Long
+    bodyStartRow = GetExecutionBodyStartRow(t)
+
+    Dim numberRow As Long, captionRow As Long
+    numberRow = bodyStartRow - 1
+    captionRow = bodyStartRow - 2
+    If bodyStartRow < 3 Then
+        t.Rows.Add BeforeRow:=t.Rows(2)
+        bodyStartRow = 3
+        numberRow = 2
+        captionRow = 1
+    End If
+    If numberRow < 1 Or captionRow < 1 Then GoTo SafeExit
+
+    Dim r As Long, c As Long
+    Dim currentLastCol As Long
+    currentLastCol = t.Columns.Count
+
+    ' Normalize old sample area first, then hard-delete all columns right of base col 3.
+    If currentLastCol > BASE_COLS Then
+        For r = 1 To t.Rows.Count
+            NormalizeSampleGridRow t, r, sampleStartCol, currentLastCol
+        Next r
+
+        For c = sampleStartCol To currentLastCol
+            If CanAccessTableCell(t, captionRow, c) Then RemoveSelectorTestsFromCell t.Cell(captionRow, c)
+            If CanAccessTableCell(t, numberRow, c) Then RemoveSelectorTestsFromCell t.Cell(numberRow, c)
+            For r = bodyStartRow To t.Rows.Count
+                If CanAccessTableCell(t, r, c) Then
+                    RemoveSelectorTestsFromCell t.Cell(r, c)
+                    t.Cell(r, c).Range.Text = ""
+                End If
+            Next r
+        Next c
+
+        Dim delGuard As Long
+        delGuard = 0
+        Do While t.Columns.Count > BASE_COLS And delGuard < 40
+            delGuard = delGuard + 1
+            t.Columns(t.Columns.Count).Delete
+            If Err.Number <> 0 Then
+                Err.Clear
+                Exit Do
+            End If
+        Loop
+    End If
+
+    Do While t.Columns.Count < BASE_COLS
+        t.Columns.Add
+    Loop
+
+    If sampleCount = 0 Then
+        ' No sample selected ("Elija un elemento"): keep only the 3 base columns.
+        ApplyVisibleTableFrameByRightCol t, BASE_COLS
+        GoTo SafeExit
+    End If
+
+    Dim targetCols As Long
+    targetCols = BASE_COLS + sampleCount
+    Do While t.Columns.Count < targetCols
+        t.Columns.Add
+    Loop
+
+    If t.Columns.Count >= 1 Then t.Columns(1).SetWidth CentimetersToPoints(2.5), wdAdjustNone
+    If t.Columns.Count >= 2 Then t.Columns(2).SetWidth CentimetersToPoints(2.3), wdAdjustNone
+    If t.Columns.Count >= 3 Then t.Columns(3).SetWidth CentimetersToPoints(2.2), wdAdjustNone
+
+    Dim wSample As Single
+    Select Case sampleCount
+        Case 1: wSample = CentimetersToPoints(11.5)
+        Case 2: wSample = CentimetersToPoints(5.75)
+        Case 3: wSample = CentimetersToPoints(3.84)
+        Case 4: wSample = CentimetersToPoints(2.87)
+        Case Else: wSample = CentimetersToPoints(2.3)
+    End Select
+
+    NormalizeSampleGridRow t, captionRow, sampleStartCol, targetCols
+    NormalizeSampleGridRow t, numberRow, sampleStartCol, targetCols
+    For r = bodyStartRow To t.Rows.Count
+        NormalizeSampleGridRow t, r, sampleStartCol, targetCols
+    Next r
+
+    For c = sampleStartCol To targetCols
+        t.Columns(c).SetWidth wSample, wdAdjustNone
+        If CanAccessTableCell(t, captionRow, c) Then RemoveSelectorTestsFromCell t.Cell(captionRow, c)
+        If CanAccessTableCell(t, numberRow, c) Then
+            RemoveSelectorTestsFromCell t.Cell(numberRow, c)
+            t.Cell(numberRow, c).Range.Text = CStr(c - sampleStartCol + 1)
+            t.Cell(numberRow, c).Range.ParagraphFormat.Alignment = wdAlignParagraphCenter
+            t.Cell(numberRow, c).VerticalAlignment = wdCellAlignVerticalCenter
+        End If
+    Next c
+
+    ' Force width at cell level as well, to override stale per-cell widths after merges/splits.
+    For r = 1 To t.Rows.Count
+        For c = sampleStartCol To targetCols
+            If CanAccessTableCell(t, r, c) Then
+                t.Cell(r, c).Width = wSample
+            End If
+        Next c
+    Next r
+
+    If targetCols > sampleStartCol Then
+        t.Cell(captionRow, sampleStartCol).Merge t.Cell(captionRow, targetCols)
+    End If
+    If CanAccessTableCell(t, captionRow, sampleStartCol) Then
+        With t.Cell(captionRow, sampleStartCol).Range
+            .Text = "Samples Tested"
+            .Font.Name = "Arial"
+            .Font.Size = 11
+            .Font.Bold = True
+            .Font.Italic = False
+            .ParagraphFormat.Alignment = wdAlignParagraphCenter
+        End With
+        t.Cell(captionRow, sampleStartCol).VerticalAlignment = wdCellAlignVerticalCenter
+    End If
+
+    For r = bodyStartRow To t.Rows.Count
+        NormalizeSampleGridRow t, r, sampleStartCol, targetCols
+        For c = sampleStartCol To targetCols
+            If CanAccessTableCell(t, r, c) Then
+                EnsureSelectorTestInCell t, r, c
+                t.Cell(r, c).Width = wSample
+            End If
+        Next c
+    Next r
+
+    ApplyVisibleTableFrameByRightCol t, targetCols
+
+SafeExit:
+End Sub
+
+Private Function GetExecutionBodyStartRow(ByVal t As Table) As Long
+    On Error GoTo SafeExit
+
+    Dim r As Long
+    r = GetBookmarkRowInTable("BM_EXEC_ROW_1", t)
+    If r >= 3 Then
+        GetExecutionBodyStartRow = r
+        Exit Function
+    End If
+
+    Dim i As Long
+    For i = 1 To t.Rows.Count
+        If CanAccessTableCell(t, i, 1) Then
+            Dim txt As String
+            txt = UCase$(CleanCellText(t.Cell(i, 1).Range.Text))
+            If InStr(txt, "TILT") > 0 Or InStr(txt, "NOZZLE") > 0 Then
+                If i < 3 Then
+                    GetExecutionBodyStartRow = 3
+                Else
+                    GetExecutionBodyStartRow = i
+                End If
+                Exit Function
+            End If
+        End If
+    Next i
+
+    GetExecutionBodyStartRow = 3
+    Exit Function
+SafeExit:
+    GetExecutionBodyStartRow = 3
+End Function
+
+Private Sub ApplyExecutionFixedColumnLayout(ByVal t As Table, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim sCol(1 To 5) As Long
+    Dim i As Long
+    For i = 1 To 5
+        sCol(i) = GetBookmarkColumnInTable("BM_EXEC_S" & CStr(i), t)
+    Next i
+    If sCol(1) = 0 Then Exit Sub
+
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+    t.PreferredWidthType = wdPreferredWidthAuto
+    t.Rows.Alignment = wdAlignRowLeft
+    t.Rows.SetLeftIndent LeftIndent:=CentimetersToPoints(-1.5), RulerStyle:=wdAdjustNone
+
+    If t.Columns.Count >= 1 Then t.Columns(1).SetWidth CentimetersToPoints(2.5), wdAdjustNone
+    If t.Columns.Count >= 2 Then t.Columns(2).SetWidth CentimetersToPoints(2.3), wdAdjustNone
+    If t.Columns.Count >= 3 Then t.Columns(3).SetWidth CentimetersToPoints(2.2), wdAdjustNone
+
+    Dim wSample As Single
+    Select Case sampleCount
+        Case 1: wSample = CentimetersToPoints(11.5)
+        Case 2: wSample = CentimetersToPoints(5.75)
+        Case 3: wSample = CentimetersToPoints(3.84)
+        Case 4: wSample = CentimetersToPoints(2.87)
+        Case Else: wSample = CentimetersToPoints(2.3)
+    End Select
+
+    Dim hiddenW As Single
+    hiddenW = 0.2
+
+    Dim c As Long, r As Long
+    For i = 1 To 5
+        c = sCol(i)
+        If c > 0 And c <= t.Columns.Count Then
+            If i <= sampleCount Then
+                t.Columns(c).SetWidth wSample, wdAdjustNone
+            Else
+                t.Columns(c).SetWidth hiddenW, wdAdjustNone
+            End If
+        End If
+    Next i
+
+    Dim maxSampleCol As Long
+    maxSampleCol = 0
+    For i = 1 To 5
+        If sCol(i) > maxSampleCol Then maxSampleCol = sCol(i)
+    Next i
+
+    If maxSampleCol > 0 Then
+        For c = maxSampleCol + 1 To t.Columns.Count
+            t.Columns(c).SetWidth hiddenW, wdAdjustNone
+            For r = 1 To t.Rows.Count
+                If CanAccessTableCell(t, r, c) Then
+                    t.Cell(r, c).Range.Font.Hidden = True
+                    t.Cell(r, c).Borders.Enable = False
+                End If
+            Next r
+        Next c
+    End If
+
+    ApplyVisibleTableFrameBySamples t, "BM_EXEC_S", sampleCount
+
+SafeExit:
+End Sub
+
+Private Function ApplyExecutionSampleVisibilityByHeader(ByVal t As Table, ByVal sampleCount As Long) As Boolean
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim headerRow As Long
+    headerRow = GetBookmarkRowInTable("BM_EXEC_S1", t)
+    If headerRow = 0 Then headerRow = FindSampleHeaderRow(t)
+    If headerRow = 0 Then GoTo SafeExit
+
+    Dim captionRow As Long
+    captionRow = headerRow - 1
+    If captionRow < 1 Then GoTo SafeExit
+
+    Dim colBySample(1 To 5) As Long
+    Dim i As Long
+    For i = 1 To 5
+        colBySample(i) = GetBookmarkColumnInTable("BM_EXEC_S" & CStr(i), t)
+    Next i
+    If colBySample(1) = 0 Then
+        If Not GetSampleColumnsFromHeaderRow(t, colBySample) Then GoTo SafeExit
+    End If
+    If colBySample(1) = 0 Then GoTo SafeExit
+
+    Dim maxSampleCol As Long
+    maxSampleCol = 0
+    For i = 1 To 5
+        If colBySample(i) > maxSampleCol Then maxSampleCol = colBySample(i)
+    Next i
+    If maxSampleCol = 0 Then GoTo SafeExit
+
+    Dim c As Long
+    Dim baseWidth As Single
+    baseWidth = t.Columns(colBySample(1)).Width
+    If baseWidth <= 0 Then baseWidth = 45
+
+    For i = 1 To 5
+        c = colBySample(i)
+        SetTableColumnVisibleFromRow t, c, 1, (i <= sampleCount), baseWidth
+    Next i
+
+    ApplyExecutionFixedWidthsBySampleCount t, colBySample, sampleCount
+
+    NormalizeSampleGridRow t, captionRow, colBySample(1), maxSampleCol
+    NormalizeSampleGridRow t, headerRow, colBySample(1), maxSampleCol
+
+    For c = colBySample(1) To maxSampleCol
+        If CanAccessTableCell(t, captionRow, c) Then RemoveSelectorTestsFromCell t.Cell(captionRow, c)
+        If CanAccessTableCell(t, headerRow, c) Then RemoveSelectorTestsFromCell t.Cell(headerRow, c)
+    Next c
+
+    For i = 1 To 5
+        c = colBySample(i)
+        If CanAccessTableCell(t, headerRow, c) Then
+            RemoveSelectorTestsFromCell t.Cell(headerRow, c)
+            t.Cell(headerRow, c).Range.Text = CStr(i)
+            t.Cell(headerRow, c).Range.ParagraphFormat.Alignment = wdAlignParagraphCenter
+            t.Cell(headerRow, c).VerticalAlignment = wdCellAlignVerticalCenter
+        End If
+    Next i
+
+    Dim rightCol As Long
+    rightCol = colBySample(sampleCount)
+
+    If rightCol > colBySample(1) Then
+        t.Cell(captionRow, colBySample(1)).Merge t.Cell(captionRow, rightCol)
+    End If
+    If CanAccessTableCell(t, captionRow, colBySample(1)) Then
+        t.Cell(captionRow, colBySample(1)).Range.Text = "Samples Tested"
+        t.Cell(captionRow, colBySample(1)).Range.Font.Name = "Arial"
+        t.Cell(captionRow, colBySample(1)).Range.Font.Size = 11
+        t.Cell(captionRow, colBySample(1)).Range.Font.Bold = True
+        t.Cell(captionRow, colBySample(1)).Range.Font.Italic = False
+        t.Cell(captionRow, colBySample(1)).Range.ParagraphFormat.Alignment = wdAlignParagraphCenter
+        t.Cell(captionRow, colBySample(1)).VerticalAlignment = wdCellAlignVerticalCenter
+    End If
+
+    ApplyVisibleTableFrameByRightCol t, rightCol
+    ApplySelectorTestVisibilityBySampleCount t, sampleCount, "BM_EXEC_S"
+
+    ApplyExecutionSampleVisibilityByHeader = True
+
+SafeExit:
+End Function
+
+Private Sub ApplyExecutionFixedWidthsBySampleCount(ByVal t As Table, ByRef colBySample() As Long, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+    t.PreferredWidthType = wdPreferredWidthAuto
+    t.Rows.Alignment = wdAlignRowLeft
+    t.Rows.SetLeftIndent LeftIndent:=CentimetersToPoints(-1.5), RulerStyle:=wdAdjustNone
+
+    Dim colCount As Long
+    colCount = t.Columns.Count
+
+    Dim wC1 As Single, wC2 As Single, wC3 As Single
+    wC1 = CentimetersToPoints(2.5)
+    wC2 = CentimetersToPoints(2.3)
+    wC3 = CentimetersToPoints(2.2)
+
+    If colCount >= 1 Then t.Columns(1).SetWidth wC1, wdAdjustNone
+    If colCount >= 2 Then t.Columns(2).SetWidth wC2, wdAdjustNone
+    If colCount >= 3 Then t.Columns(3).SetWidth wC3, wdAdjustNone
+
+    Dim wSample As Single
+    Select Case sampleCount
+        Case 1: wSample = CentimetersToPoints(11.5)
+        Case 2: wSample = CentimetersToPoints(5.75)
+        Case 3: wSample = CentimetersToPoints(3.84)
+        Case 4: wSample = CentimetersToPoints(2.87)
+        Case Else: wSample = CentimetersToPoints(2.3)
+    End Select
+
+    Dim hiddenW As Single
+    hiddenW = 0.2
+
+    Dim i As Long, c As Long
+    Dim isSampleCol As Boolean
+
+    For c = 4 To colCount
+        isSampleCol = False
+        For i = 1 To 5
+            If colBySample(i) = c Then
+                isSampleCol = True
+                Exit For
+            End If
+        Next i
+
+        If isSampleCol Then
+            For i = 1 To 5
+                If colBySample(i) = c Then
+                    If i <= sampleCount Then
+                        t.Columns(c).SetWidth wSample, wdAdjustNone
+                    Else
+                        t.Columns(c).SetWidth hiddenW, wdAdjustNone
+                    End If
+                    Exit For
+                End If
+            Next i
+        Else
+            t.Columns(c).SetWidth hiddenW, wdAdjustNone
+        End If
+    Next c
+
+SafeExit:
+End Sub
+
+Private Function GetBookmarkRowInTable(ByVal bmName As String, ByVal t As Table) As Long
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(bmName) Then Exit Function
+
+    Dim r As Range
+    Set r = ThisDocument.Bookmarks(bmName).Range
+    If r.Tables.Count = 0 Or r.Cells.Count = 0 Then Exit Function
+    If r.Tables(1).Range.Start <> t.Range.Start Or r.Tables(1).Range.End <> t.Range.End Then Exit Function
+
+    GetBookmarkRowInTable = r.Cells(1).RowIndex
+SafeExit:
+End Function
+
+Private Sub RebalanceSampleColumnsByHeader(ByVal t As Table, ByRef colBySample() As Long, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim hiddenW As Single
+    hiddenW = 0.2
+
+    Dim totalSampleWidth As Single
+    Dim i As Long
+    For i = 1 To 5
+        If colBySample(i) > 0 Then totalSampleWidth = totalSampleWidth + t.Columns(colBySample(i)).Width
+    Next i
+    If totalSampleWidth <= 0 Then Exit Sub
+
+    Dim visibleW As Single
+    visibleW = (totalSampleWidth - hiddenW * (5 - sampleCount)) / sampleCount
+    If visibleW < 10 Then visibleW = 10
+
+    For i = 1 To 5
+        If colBySample(i) > 0 Then
+            If i <= sampleCount Then
+                t.Columns(colBySample(i)).SetWidth visibleW, wdAdjustNone
+            Else
+                t.Columns(colBySample(i)).SetWidth hiddenW, wdAdjustNone
+            End If
+        End If
+    Next i
+
+SafeExit:
+End Sub
+
+Private Sub ApplyVisibleTableFrameByRightCol(ByVal t As Table, ByVal rightCol As Long)
+    On Error GoTo SafeExit
+    If rightCol < 1 Then Exit Sub
+
+    Dim totalCols As Long, lastVisibleRow As Long
+    Dim r As Long, c As Long
+
+    totalCols = t.Columns.Count
+    lastVisibleRow = GetLastVisibleRowForFrame(t)
+    If lastVisibleRow < 1 Then lastVisibleRow = t.Rows.Count
+
+    For c = rightCol + 1 To totalCols
+        On Error Resume Next
+        t.Columns(c).SetWidth 0.2, wdAdjustNone
+        On Error GoTo SafeExit
+        For r = 1 To t.Rows.Count
+            If CanAccessTableCell(t, r, c) Then
+                t.Cell(r, c).Range.Font.Hidden = True
+                t.Cell(r, c).Borders.Enable = False
+            End If
+        Next r
+    Next c
+
+    For c = 1 To rightCol
+        If CanAccessTableCell(t, 1, c) Then t.Cell(1, c).Borders(wdBorderTop).LineStyle = wdLineStyleSingle
+        If CanAccessTableCell(t, lastVisibleRow, c) Then t.Cell(lastVisibleRow, c).Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+    Next c
+
+    For r = 1 To lastVisibleRow
+        If CanAccessTableCell(t, r, 1) Then t.Cell(r, 1).Borders(wdBorderLeft).LineStyle = wdLineStyleSingle
+        If CanAccessTableCell(t, r, rightCol) Then t.Cell(r, rightCol).Borders(wdBorderRight).LineStyle = wdLineStyleSingle
+    Next r
+
+SafeExit:
+End Sub
+
+Private Sub SetExecutionHeaderIP(ByVal t As Table, ByVal ip As String)
+    On Error GoTo SafeExit
+    If Len(ip) = 0 Then Exit Sub
+    SetTableCellTextSafe t, 1, 1, ip
+SafeExit:
+End Sub
+
+Private Sub ApplyExecutionByAnchors(ByVal ip As String)
+    Dim durationReq As String
+    durationReq = GetCCTextByTitle("ENC_TOTALTIME_HMS")
+    If Len(durationReq) = 0 Then durationReq = "5 min 00 s"
+
+    Select Case UCase$(ip)
+        Case "IPX3"
+            SetBookmarkCellText "BM_EXEC_ROW_1", "Tilt of Spray"
+            SetBookmarkRequiredText "60"
+            SetBookmarkCellText "BM_EXEC_ROW_2", "Flow mm/min or l/h"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_2", "600 l/h"
+            SetBookmarkCellText "BM_EXEC_ROW_3", "Duration"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_3", durationReq
+            SetBookmarkCellText "BM_EXEC_ROW_4", "Distance (mm)"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_4", "300 - 500"
+            SetBookmarkCellText "BM_EXEC_ROW_5", "Water pressure (bar)"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_5", "0,5 - 1,5"
+            SetBookmarkRowVisible "BM_EXEC_ROW_5", True
+
+        Case "IPX4"
+            SetBookmarkCellText "BM_EXEC_ROW_1", "Tilt of Spray"
+            SetBookmarkRequiredText "180"
+            SetBookmarkCellText "BM_EXEC_ROW_2", "Flow mm/min or l/h"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_2", "600 l/h"
+            SetBookmarkCellText "BM_EXEC_ROW_3", "Duration"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_3", durationReq
+            SetBookmarkCellText "BM_EXEC_ROW_4", "Distance (mm)"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_4", "300 - 500"
+            SetBookmarkCellText "BM_EXEC_ROW_5", "Water pressure (bar)"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_5", "0,5 - 1,5"
+            SetBookmarkRowVisible "BM_EXEC_ROW_5", True
+
+        Case "IPX5"
+            SetBookmarkCellText "BM_EXEC_ROW_1", "Nozzle diameter"
+            SetBookmarkRequiredText "6,3 mm"
+            SetBookmarkCellText "BM_EXEC_ROW_2", "Flow (l/h)"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_2", "750 l/h - 12,5 l/min"
+            SetBookmarkCellText "BM_EXEC_ROW_3", "Duration"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_3", durationReq
+            SetBookmarkCellText "BM_EXEC_ROW_4", "Distance (m)"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_4", "2,50 - 3,00"
+            SetBookmarkRowVisible "BM_EXEC_ROW_5", False
+            FixExecutionBottomBorderForIPX56
+
+        Case "IPX6"
+            SetBookmarkCellText "BM_EXEC_ROW_1", "Nozzle diameter"
+            SetBookmarkRequiredText "12,5 mm"
+            SetBookmarkCellText "BM_EXEC_ROW_2", "Flow (l/h)"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_2", "6000 l/h - 100 l/min"
+            SetBookmarkCellText "BM_EXEC_ROW_3", "Duration"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_3", durationReq
+            SetBookmarkCellText "BM_EXEC_ROW_4", "Distance (m)"
+            SetBookmarkRequiredTextByRow "BM_EXEC_ROW_4", "2,50 - 3,00"
+            SetBookmarkRowVisible "BM_EXEC_ROW_5", False
+            FixExecutionBottomBorderForIPX56
+    End Select
+End Sub
+
+Private Sub ApplySampleVisibilityByBookmarks(ByVal t As Table, ByVal bmPrefix As String, ByVal sampleCount As Long)
+    On Error Resume Next
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+    On Error GoTo 0
+
+    Dim headerRow As Long
+    headerRow = FindSampleHeaderRow(t)
+    If headerRow = 0 Then headerRow = 2
+
+    Dim col1 As Long
+    col1 = GetBookmarkColumnInTable(bmPrefix & "1", t)
+
+    Dim baseWidth As Single
+    baseWidth = 45
+    If col1 > 0 Then
+        On Error Resume Next
+        baseWidth = t.Columns(col1).Width
+        On Error GoTo 0
+    End If
+
+    Dim i As Long
+    For i = 1 To 5
+        Dim c As Long
+        c = GetBookmarkColumnInTable(bmPrefix & CStr(i), t)
+        If c > 0 Then
+            SetTableColumnVisibleFromRow t, c, 1, (i <= sampleCount), baseWidth
+        End If
+    Next i
+
+    RebalanceSampleColumnsByBookmarks t, bmPrefix, sampleCount
+    ApplyVisibleTableFrameBySamples t, bmPrefix, sampleCount
+    ApplySelectorTestVisibilityBySampleCount t, sampleCount, bmPrefix
+    EnsureSampleHeaderCaption t, bmPrefix, headerRow
+    EnsureSampleNumberHeaderRow t, bmPrefix, headerRow
+End Sub
+
+Private Sub ApplyExecutionSampleVisibilityDirect(ByVal t As Table, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+
+    Dim headerRow As Long
+    headerRow = FindSampleHeaderRow(t)
+    If headerRow = 0 Then headerRow = 2
+
+    Dim colBySample(1 To 5) As Long
+    Dim i As Long
+    For i = 1 To 5
+        colBySample(i) = GetBookmarkColumnInTable("BM_EXEC_S" & CStr(i), t)
+    Next i
+
+    If colBySample(1) = 0 Then
+        If Not GetSampleColumnsFromHeaderRow(t, colBySample) Then Exit Sub
+    End If
+
+    Dim baseWidth As Single
+    baseWidth = 45
+    If colBySample(1) > 0 Then
+        On Error Resume Next
+        baseWidth = t.Columns(colBySample(1)).Width
+        On Error GoTo SafeExit
+    End If
+
+    For i = 1 To 5
+        If colBySample(i) > 0 Then
+            SetTableColumnVisibleFromRow t, colBySample(i), 1, (i <= sampleCount), baseWidth
+        End If
+    Next i
+
+    NormalizeExecutionSampleHeaderBand t, "BM_EXEC_S", sampleCount
+    ForceExecutionVisibleLayoutByHeader t, sampleCount
+    ApplyExecutionFrameByHeader t, sampleCount
+    ApplySelectorTestVisibilityBySampleCount t, sampleCount, "BM_EXEC_S"
+    EnsureSampleHeaderCaption t, "BM_EXEC_S", headerRow
+    EnsureSampleNumberHeaderRow t, "BM_EXEC_S", headerRow
+    ForceExecutionTableLeftIndent t
+
+SafeExit:
+End Sub
+
+Private Sub ForceExecutionVisibleLayoutByHeader(ByVal t As Table, ByVal sampleCount As Long)
+    On Error Resume Next
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim colBySample(1 To 5) As Long
+    If Not GetSampleColumnsFromHeaderRow(t, colBySample) Then GoTo SafeExit
+    If colBySample(1) = 0 Then GoTo SafeExit
+
+    Dim rightCol As Long
+    rightCol = colBySample(sampleCount)
+    If rightCol = 0 Then rightCol = colBySample(1)
+    If rightCol = 0 Then GoTo SafeExit
+
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+    t.PreferredWidthType = wdPreferredWidthAuto
+
+    Dim targetW As Single
+    targetW = CentimetersToPoints(18.5)
+    t.Rows.Alignment = wdAlignRowLeft
+    t.Rows.SetLeftIndent LeftIndent:=CentimetersToPoints(-1.5), RulerStyle:=wdAdjustNone
+
+    Dim w1 As Single, w2 As Single, w3 As Single
+    w1 = CentimetersToPoints(3.2)
+    w2 = CentimetersToPoints(2.2)
+    w3 = CentimetersToPoints(2#)
+
+    If t.Columns.Count >= 1 Then t.Columns(1).SetWidth w1, wdAdjustNone
+    If t.Columns.Count >= 2 Then t.Columns(2).SetWidth w2, wdAdjustNone
+    If t.Columns.Count >= 3 Then t.Columns(3).SetWidth w3, wdAdjustNone
+
+    Dim fixedW As Single
+    fixedW = 0
+    Dim c As Long
+    For c = 1 To colBySample(1) - 1
+        fixedW = fixedW + t.Columns(c).Width
+    Next c
+
+    Dim sampleW As Single
+    sampleW = (targetW - fixedW) / sampleCount
+    If sampleW < 25 Then sampleW = 25
+
+    For c = colBySample(1) To rightCol
+        t.Columns(c).SetWidth sampleW, wdAdjustNone
+    Next c
+
+    For c = rightCol + 1 To t.Columns.Count
+        t.Columns(c).SetWidth 0.2, wdAdjustNone
+    Next c
+
+    Dim visibleW As Single
+    visibleW = 0
+    For c = 1 To rightCol
+        visibleW = visibleW + t.Columns(c).Width
+    Next c
+
+    If visibleW > 0 Then
+        Dim k As Double
+        k = targetW / visibleW
+        If Abs(1# - k) > 0.001 Then
+            For c = 1 To rightCol
+                t.Columns(c).SetWidth t.Columns(c).Width * k, wdAdjustNone
+            Next c
+        End If
+    End If
+
+    Dim r As Long
+    For c = rightCol + 1 To t.Columns.Count
+        For r = 1 To t.Rows.Count
+            If CanAccessTableCell(t, r, c) Then
+                t.Cell(r, c).Range.Font.Hidden = True
+                t.Cell(r, c).Borders(wdBorderLeft).LineStyle = wdLineStyleNone
+                t.Cell(r, c).Borders(wdBorderRight).LineStyle = wdLineStyleNone
+                t.Cell(r, c).Borders(wdBorderTop).LineStyle = wdLineStyleNone
+                t.Cell(r, c).Borders(wdBorderBottom).LineStyle = wdLineStyleNone
+            End If
+        Next r
+    Next c
+
+SafeExit:
+End Sub
+
+Private Sub ApplyExecutionFrameByHeader(ByVal t As Table, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim colBySample(1 To 5) As Long
+    If Not GetSampleColumnsFromHeaderRow(t, colBySample) Then Exit Sub
+
+    Dim rightCol As Long
+    rightCol = colBySample(sampleCount)
+    If rightCol = 0 Then rightCol = colBySample(1)
+    If rightCol = 0 Then Exit Sub
+
+    Dim r As Long, c As Long
+    Dim lastVisibleRow As Long
+    lastVisibleRow = GetLastVisibleRowForFrame(t)
+    If lastVisibleRow < 1 Then lastVisibleRow = t.Rows.Count
+
+    For c = rightCol + 1 To t.Columns.Count
+        For r = 1 To t.Rows.Count
+            If CanAccessTableCell(t, r, c) Then
+                t.Cell(r, c).Range.Font.Hidden = True
+                With t.Cell(r, c).Borders
+                    .Enable = False
+                End With
+            End If
+        Next r
+    Next c
+
+    For c = 1 To rightCol
+        If CanAccessTableCell(t, 1, c) Then t.Cell(1, c).Borders(wdBorderTop).LineStyle = wdLineStyleSingle
+        If CanAccessTableCell(t, lastVisibleRow, c) Then t.Cell(lastVisibleRow, c).Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+    Next c
+
+    For r = 1 To lastVisibleRow
+        If CanAccessTableCell(t, r, 1) Then t.Cell(r, 1).Borders(wdBorderLeft).LineStyle = wdLineStyleSingle
+        If CanAccessTableCell(t, r, rightCol) Then t.Cell(r, rightCol).Borders(wdBorderRight).LineStyle = wdLineStyleSingle
+    Next r
+
+SafeExit:
+End Sub
+
+Private Sub RebalanceExecutionColumnsExact(ByVal t As Table, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+    t.PreferredWidthType = wdPreferredWidthAuto
+
+    Dim targetW As Single
+    targetW = CentimetersToPoints(18.5)
+    t.Rows.Alignment = wdAlignRowLeft
+    t.Rows.SetLeftIndent LeftIndent:=CentimetersToPoints(-1.5), RulerStyle:=wdAdjustNone
+
+    Dim sCol(1 To 5) As Long
+    Dim i As Long
+    If Not GetSampleColumnsFromHeaderRow(t, sCol) Then Exit Sub
+    If sCol(1) = 0 Then Exit Sub
+
+    Dim colCount As Long
+    colCount = t.Columns.Count
+
+    Dim w1 As Single, w2 As Single, w3 As Single
+    w1 = CentimetersToPoints(3.2)
+    w2 = CentimetersToPoints(2.2)
+    w3 = CentimetersToPoints(2#)
+
+    On Error Resume Next
+    If colCount >= 1 Then t.Columns(1).SetWidth w1, wdAdjustNone
+    If colCount >= 2 Then t.Columns(2).SetWidth w2, wdAdjustNone
+    If colCount >= 3 Then t.Columns(3).SetWidth w3, wdAdjustNone
+    On Error GoTo SafeExit
+
+    Dim fixedW As Single
+    fixedW = 0
+    Dim c As Long
+    For c = 1 To sCol(1) - 1
+        fixedW = fixedW + t.Columns(c).Width
+    Next c
+
+    Dim hiddenW As Single
+    hiddenW = 0.2
+
+    Dim sampleW As Single
+    sampleW = (targetW - fixedW - hiddenW * (5 - sampleCount)) / sampleCount
+    If sampleW < 25 Then sampleW = 25
+
+    For i = 1 To 5
+        If sCol(i) > 0 And sCol(i) <= colCount Then
+            On Error Resume Next
+            If i <= sampleCount Then
+                t.Columns(sCol(i)).SetWidth sampleW, wdAdjustNone
+            Else
+                t.Columns(sCol(i)).SetWidth hiddenW, wdAdjustNone
+            End If
+            On Error GoTo SafeExit
+        End If
+    Next i
+
+    Dim rightCol As Long
+    rightCol = sCol(sampleCount)
+    If rightCol = 0 Then rightCol = sCol(1)
+
+    For c = rightCol + 1 To colCount
+        On Error Resume Next
+        t.Columns(c).SetWidth hiddenW, wdAdjustNone
+        On Error GoTo SafeExit
+    Next c
+
+    Dim r As Long
+    For c = rightCol + 1 To colCount
+        For r = 1 To t.Rows.Count
+            If CanAccessTableCell(t, r, c) Then
+                With t.Cell(r, c)
+                    .Range.Font.Hidden = True
+                    .Borders(wdBorderLeft).LineStyle = wdLineStyleNone
+                    .Borders(wdBorderRight).LineStyle = wdLineStyleNone
+                    .Borders(wdBorderTop).LineStyle = wdLineStyleNone
+                    .Borders(wdBorderBottom).LineStyle = wdLineStyleNone
+                End With
+            End If
+        Next r
+    Next c
+
+    Dim visW As Single
+    visW = 0
+    For c = 1 To rightCol
+        visW = visW + t.Columns(c).Width
+    Next c
+
+    If visW > 0 Then
+        Dim k As Double
+        k = targetW / visW
+        If Abs(1# - k) > 0.001 Then
+            For c = 1 To rightCol
+                t.Columns(c).SetWidth t.Columns(c).Width * k, wdAdjustNone
+            Next c
+        End If
+    End If
+
+SafeExit:
+End Sub
+
+Private Sub NormalizeExecutionSampleHeaderBand(ByVal t As Table, ByVal bmPrefix As String, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim headerRow As Long
+    headerRow = FindSampleHeaderRow(t)
+    If headerRow < 2 Then Exit Sub
+
+    Dim captionRow As Long
+    captionRow = headerRow - 1
+
+    Dim sCol(1 To 5) As Long
+    Dim i As Long
+    For i = 1 To 5
+        sCol(i) = GetBookmarkColumnInTable(bmPrefix & CStr(i), t)
+    Next i
+    If sCol(1) = 0 Or sCol(5) = 0 Then Exit Sub
+
+    NormalizeSampleGridRow t, captionRow, sCol(1), sCol(5)
+    NormalizeSampleGridRow t, headerRow, sCol(1), sCol(5)
+
+    Dim c As Long
+    For c = sCol(1) To sCol(5)
+        If CanAccessTableCell(t, captionRow, c) Then RemoveSelectorTestsFromCell t.Cell(captionRow, c)
+        If CanAccessTableCell(t, headerRow, c) Then RemoveSelectorTestsFromCell t.Cell(headerRow, c)
+    Next c
+
+    Dim rightCol As Long
+    rightCol = sCol(sampleCount)
+    If rightCol = 0 Then rightCol = sCol(1)
+
+    If rightCol > sCol(1) Then
+        t.Cell(captionRow, sCol(1)).Merge t.Cell(captionRow, rightCol)
+    End If
+
+    If CanAccessTableCell(t, captionRow, sCol(1)) Then
+        With t.Cell(captionRow, sCol(1)).Range
+            .Text = "Samples Tested"
+            .Font.Name = "Arial"
+            .Font.Size = 11
+            .Font.Bold = True
+            .Font.Italic = False
+            .ParagraphFormat.Alignment = wdAlignParagraphCenter
+        End With
+        t.Cell(captionRow, sCol(1)).VerticalAlignment = wdCellAlignVerticalCenter
+    End If
+
+SafeExit:
+End Sub
+
+Private Sub NormalizeExecutionTableLayout(ByVal t As Table, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 0 Then sampleCount = 0
+    If sampleCount > 5 Then sampleCount = 5
+
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+    t.PreferredWidthType = wdPreferredWidthAuto
+
+    Dim targetW As Single
+    targetW = CentimetersToPoints(18.5)
+
+    t.Rows.Alignment = wdAlignRowLeft
+    t.Rows.SetLeftIndent LeftIndent:=CentimetersToPoints(-1.5), RulerStyle:=wdAdjustNone
+
+    Dim sCol(1 To 5) As Long
+    Dim i As Long
+    If Not GetSampleColumnsFromHeaderRow(t, sCol) Then
+        For i = 1 To 5
+            sCol(i) = GetBookmarkColumnInTable("BM_EXEC_S" & CStr(i), t)
+        Next i
+    End If
+    If sCol(1) = 0 Then Exit Sub
+
+    Dim colCount As Long
+    colCount = t.Columns.Count
+    If colCount < sCol(1) Then Exit Sub
+
+    Dim s5 As Long
+    s5 = sCol(5)
+    If s5 = 0 Then s5 = sCol(1)
+
+    Dim w1 As Single, w2 As Single, w3 As Single
+    w1 = CentimetersToPoints(3.2)
+    w2 = CentimetersToPoints(2.2)
+    w3 = CentimetersToPoints(2#)
+
+    If sCol(1) - 1 >= 1 Then t.Columns(1).SetWidth w1, wdAdjustNone
+    If sCol(1) - 1 >= 2 Then t.Columns(2).SetWidth w2, wdAdjustNone
+    If sCol(1) - 1 >= 3 Then t.Columns(3).SetWidth w3, wdAdjustNone
+
+    Dim fixedW As Single
+    fixedW = 0
+    Dim c As Long
+    For c = 1 To sCol(1) - 1
+        fixedW = fixedW + t.Columns(c).Width
+    Next c
+
+    Dim hiddenW As Single
+    hiddenW = 0.2
+
+    Dim visN As Long
+    visN = sampleCount
+    If visN < 1 Then visN = 1
+
+    Dim sampleAreaW As Single
+    sampleAreaW = targetW - fixedW
+    If sampleAreaW < (5 * hiddenW + 30) Then sampleAreaW = 5 * hiddenW + 30
+
+    Dim visW As Single
+    visW = (sampleAreaW - hiddenW * (5 - visN)) / visN
+    If visW < 30 Then visW = 30
+
+    For i = 1 To 5
+        If sCol(i) > 0 And sCol(i) <= colCount Then
+            If i <= sampleCount Then
+                t.Columns(sCol(i)).SetWidth visW, wdAdjustNone
+            Else
+                t.Columns(sCol(i)).SetWidth hiddenW, wdAdjustNone
+            End If
+        End If
+    Next i
+
+    Dim rightCol As Long
+    rightCol = sCol(sampleCount)
+    If rightCol = 0 Then rightCol = sCol(1)
+    If rightCol = 0 Then rightCol = s5
+
+    Dim visibleW As Single
+    visibleW = 0
+    For c = 1 To rightCol
+        visibleW = visibleW + t.Columns(c).Width
+    Next c
+
+    If visibleW > 0 Then
+        Dim k As Double
+        k = targetW / visibleW
+        If Abs(1# - k) > 0.001 Then
+            For c = 1 To rightCol
+                t.Columns(c).SetWidth t.Columns(c).Width * k, wdAdjustNone
+            Next c
+        End If
+    End If
+
+    For c = rightCol + 1 To colCount
+        On Error Resume Next
+        t.Columns(c).SetWidth hiddenW, wdAdjustNone
+        On Error GoTo SafeExit
+    Next c
+
+    ForceExecutionVisibleWidthByCells t, sCol, sampleCount, targetW
+
+    Dim r As Long
+    For c = rightCol + 1 To colCount
+        For r = 1 To t.Rows.Count
+            If CanAccessTableCell(t, r, c) Then
+                With t.Cell(r, c)
+                    .Range.Font.Hidden = True
+                    .Borders(wdBorderLeft).LineStyle = wdLineStyleNone
+                    .Borders(wdBorderRight).LineStyle = wdLineStyleNone
+                    .Borders(wdBorderTop).LineStyle = wdLineStyleNone
+                    .Borders(wdBorderBottom).LineStyle = wdLineStyleNone
+                End With
+            End If
+        Next r
+    Next c
+
+    t.PreferredWidth = targetW
+
+SafeExit:
+End Sub
+
+Private Function GetSampleColumnsFromHeaderRow(ByVal t As Table, ByRef colBySample() As Long) As Boolean
+    On Error GoTo SafeExit
+
+    Dim r As Long
+    r = FindSampleHeaderRow(t)
+    If r = 0 Then Exit Function
+
+    Dim c As Cell
+    For Each c In t.Rows(r).Cells
+        Dim txt As String
+        txt = UCase$(CleanCellText(c.Range.Text))
+        If txt = "1" Then colBySample(1) = c.ColumnIndex
+        If txt = "2" Then colBySample(2) = c.ColumnIndex
+        If txt = "3" Then colBySample(3) = c.ColumnIndex
+        If txt = "4" Then colBySample(4) = c.ColumnIndex
+        If txt = "5" Then colBySample(5) = c.ColumnIndex
+    Next c
+
+    GetSampleColumnsFromHeaderRow = (colBySample(1) > 0)
+    Exit Function
+SafeExit:
+    GetSampleColumnsFromHeaderRow = False
+End Function
+
+Private Sub ForceExecutionVisibleWidthByCells(ByVal t As Table, ByRef sCol() As Long, ByVal sampleCount As Long, ByVal targetW As Single)
+    On Error GoTo SafeExit
+
+    If sampleCount < 1 Then sampleCount = 1
+    If sampleCount > 5 Then sampleCount = 5
+    If sCol(1) = 0 Then Exit Sub
+
+    Dim w1 As Single, w2 As Single, w3 As Single
+    w1 = CentimetersToPoints(3.2)
+    w2 = CentimetersToPoints(2.2)
+    w3 = CentimetersToPoints(2#)
+
+    Dim sampleW As Single
+    sampleW = (targetW - (w1 + w2 + w3)) / sampleCount
+    If sampleW < 30 Then sampleW = 30
+
+    Dim rightCol As Long
+    rightCol = sCol(sampleCount)
+    If rightCol = 0 Then rightCol = sCol(1)
+    If rightCol = 0 Then Exit Sub
+
+    Dim r As Long, c As Long
+    For r = 1 To t.Rows.Count
+        If CanAccessTableCell(t, r, 1) Then t.Cell(r, 1).Width = w1
+        If CanAccessTableCell(t, r, 2) Then t.Cell(r, 2).Width = w2
+        If CanAccessTableCell(t, r, 3) Then t.Cell(r, 3).Width = w3
+
+        For c = 1 To 5
+            If sCol(c) > 0 And CanAccessTableCell(t, r, sCol(c)) Then
+                If c <= sampleCount Then
+                    t.Cell(r, sCol(c)).Width = sampleW
+                Else
+                    t.Cell(r, sCol(c)).Width = 0.2
+                End If
+            End If
+        Next c
+    Next r
+
+SafeExit:
+End Sub
+
+Private Function GetBookmarkColumnInTable(ByVal bmName As String, ByVal t As Table) As Long
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(bmName) Then Exit Function
+
+    Dim r As Range
+    Set r = ThisDocument.Bookmarks(bmName).Range
+    If r.Tables.Count = 0 Then Exit Function
+    If r.Cells.Count = 0 Then Exit Function
+
+    Dim tb As Table
+    Set tb = r.Tables(1)
+
+    If tb.Range.Start <> t.Range.Start Or tb.Range.End <> t.Range.End Then Exit Function
+
+    GetBookmarkColumnInTable = r.Cells(1).ColumnIndex
+SafeExit:
+End Function
+
+Private Sub SetBookmarkCellText(ByVal bmName As String, ByVal newText As String)
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(bmName) Then Exit Sub
+
+    Dim r As Range
+    Set r = ThisDocument.Bookmarks(bmName).Range
+    If r.Tables.Count = 0 Or r.Cells.Count = 0 Then Exit Sub
+
+    Dim t As Table
+    Dim rowIdx As Long, colIdx As Long
+    Set t = r.Tables(1)
+    rowIdx = r.Cells(1).RowIndex
+    colIdx = r.Cells(1).ColumnIndex
+
+    SetTableCellTextSafe t, rowIdx, colIdx, newText
+
+    On Error Resume Next
+    ThisDocument.Bookmarks.Add Name:=bmName, Range:=t.Cell(rowIdx, colIdx).Range
+    On Error GoTo SafeExit
+SafeExit:
+End Sub
+
+Private Sub FixExecutionBottomBorderForIPX56()
+    On Error GoTo SafeExit
+
+    If Not ThisDocument.Bookmarks.Exists("BM_EXEC_ROW_4") Then Exit Sub
+
+    Dim r As Range
+    Set r = ThisDocument.Bookmarks("BM_EXEC_ROW_4").Range
+    If r.Tables.Count = 0 Or r.Cells.Count = 0 Then Exit Sub
+
+    Dim t As Table
+    Set t = r.Tables(1)
+
+    Dim rowIdx As Long
+    rowIdx = r.Cells(1).RowIndex
+
+    Dim c As Long
+    For c = 1 To t.Columns.Count
+        If CanAccessTableCell(t, rowIdx, c) Then
+            t.Cell(rowIdx, c).Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+        End If
+    Next c
+
+SafeExit:
+End Sub
+
+
+Private Sub SetBookmarkRowVisible(ByVal bmName As String, ByVal visible As Boolean)
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(bmName) Then Exit Sub
+
+    Dim r As Range
+    Set r = ThisDocument.Bookmarks(bmName).Range
+    If r.Tables.Count = 0 Then Exit Sub
+    If r.Cells.Count = 0 Then Exit Sub
+
+    SetTableRowVisibleByIndex r.Tables(1), r.Cells(1).RowIndex, visible
+SafeExit:
+End Sub
+
+Private Sub SetBookmarkRequiredText(ByVal newText As String)
+    SetBookmarkRequiredTextByRow "BM_EXEC_ROW_1", newText
+End Sub
+
+Private Sub SetBookmarkRequiredTextByRow(ByVal rowBookmark As String, ByVal newText As String)
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(rowBookmark) Then Exit Sub
+
+    Dim rRow As Range
+    Set rRow = ThisDocument.Bookmarks(rowBookmark).Range
+    If rRow.Tables.Count = 0 Or rRow.Cells.Count = 0 Then Exit Sub
+
+    Dim t As Table
+    Dim rowIdx As Long, colIdx As Long
+    Set t = rRow.Tables(1)
+    rowIdx = rRow.Cells(1).RowIndex
+
+    colIdx = 2
+
+    If ThisDocument.Bookmarks.Exists("BM_EXEC_COL_REQUIRED") Then
+        Dim rCol As Range
+        Set rCol = ThisDocument.Bookmarks("BM_EXEC_COL_REQUIRED").Range
+        If rCol.Tables.Count > 0 And rCol.Cells.Count > 0 Then
+            If rCol.Tables(1) Is t Then
+                colIdx = rCol.Cells(1).ColumnIndex
+            End If
+        End If
+    End If
+
+    SetTableCellTextSafe t, rowIdx, colIdx, newText
+SafeExit:
+End Sub
+
+Private Function FindExecutionMatrixTable(ByRef outTable As Table) As Boolean
+    If TryGetTableByBookmark("bmIPX34_1", outTable) Then
+        If TableLooksLikeExecutionMatrix(outTable) Then
+            FindExecutionMatrixTable = True
+            Exit Function
+        End If
+    End If
+
+    If TryGetTableByBookmark("bmIPX56_1", outTable) Then
+        If TableLooksLikeExecutionMatrix(outTable) Then
+            FindExecutionMatrixTable = True
+            Exit Function
+        End If
+    End If
+
+    Dim t As Table
+    For Each t In ThisDocument.Tables
+        If TableLooksLikeExecutionMatrix(t) Then
+            If CountSelectorTestInTable(t) >= 20 Then
+                Set outTable = t
+                FindExecutionMatrixTable = True
+                Exit Function
+            End If
+        End If
+    Next t
+End Function
+
+Private Function FindPrecheckMatrixTable(ByRef outTable As Table) As Boolean
+    If TryGetTableByBookmark("PRECHECK_3", outTable) Then
+        If TableLooksLikePrecheckMatrix(outTable) Then
+            FindPrecheckMatrixTable = True
+            Exit Function
+        End If
+    End If
+
+    If TryGetTableByBookmark("PRECHECK_1", outTable) Then
+        If TableLooksLikePrecheckMatrix(outTable) Then
+            FindPrecheckMatrixTable = True
+            Exit Function
+        End If
+    End If
+
+    Dim t As Table
+    For Each t In ThisDocument.Tables
+        If TableLooksLikePrecheckMatrix(t) Then
+            If CountSelectorTestInTable(t) >= 8 Then
+                Set outTable = t
+                FindPrecheckMatrixTable = True
+                Exit Function
+            End If
+        End If
+    Next t
+End Function
+
+Private Function TryGetTableByBookmark(ByVal bmName As String, ByRef outTable As Table) As Boolean
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(bmName) Then Exit Function
+
+    Dim rng As Range
+    Set rng = ThisDocument.Bookmarks(bmName).Range
+    If rng.Tables.Count = 0 Then Exit Function
+
+    Set outTable = rng.Tables(1)
+    TryGetTableByBookmark = True
+SafeExit:
+End Function
+
+Private Function CountSelectorTestInTable(ByVal t As Table) As Long
+    On Error GoTo SafeExit
+    Dim cc As ContentControl
+    For Each cc In t.Range.ContentControls
+        If UCase$(cc.Title) = "SELECTOR_TEST" Then
+            CountSelectorTestInTable = CountSelectorTestInTable + 1
+        End If
+    Next cc
+SafeExit:
+End Function
+
+Private Function TableLooksLikeExecutionMatrix(ByVal t As Table) As Boolean
+    Dim hasReq As Boolean, hasTested As Boolean, hasSamples As Boolean, hasIP As Boolean
+    hasReq = TableHasToken(t, "REQUIRED")
+    hasTested = TableHasToken(t, "TESTED")
+    hasSamples = TableHasToken(t, "SAMPLES TESTED")
+    hasIP = TableHasToken(t, "IPX")
+
+    TableLooksLikeExecutionMatrix = hasReq And hasTested And hasSamples And hasIP
+End Function
+
+Private Function TableLooksLikePrecheckMatrix(ByVal t As Table) As Boolean
+    Dim hasReq As Boolean, hasSamples As Boolean, hasWater As Boolean
+    hasReq = TableHasToken(t, "REQUIRED")
+    hasSamples = TableHasToken(t, "SAMPLES TESTED")
+    hasWater = TableHasToken(t, "DIFFERENCE BETWEEN WATER")
+
+    TableLooksLikePrecheckMatrix = hasReq And hasSamples And hasWater
+End Function
+
+Private Function TableHasToken(ByVal t As Table, ByVal token As String) As Boolean
+    Dim allText As String
+    allText = UCase$(CleanCellText(t.Range.Text))
+    TableHasToken = (InStr(allText, UCase$(token)) > 0)
+End Function
+
+Private Function CleanCellText(ByVal s As String) As String
+    s = Replace(s, Chr(13), " ")
+    s = Replace(s, Chr(7), " ")
+    s = Replace(s, ChrW(160), " ")
+    s = Replace(s, vbTab, " ")
+    Do While InStr(s, "  ") > 0
+        s = Replace(s, "  ", " ")
+    Loop
+    CleanCellText = Trim$(s)
+End Function
+
+Private Function FindSampleHeaderRow(ByVal t As Table) As Long
+    Dim r As Long, maxR As Long
+    maxR = t.Rows.Count
+    If maxR > 8 Then maxR = 8
+
+    For r = 1 To maxR
+        Dim nHits As Long
+        nHits = CountSampleNumbersInRow(t, r)
+        If nHits >= 3 Then
+            FindSampleHeaderRow = r
+            Exit Function
+        End If
+    Next r
+End Function
+
+Private Function CountSampleNumbersInRow(ByVal t As Table, ByVal rowIdx As Long) As Long
+    On Error GoTo SafeExit
+    Dim c As Cell
+    For Each c In t.Rows(rowIdx).Cells
+        Dim txt As String
+        txt = UCase$(CleanCellText(c.Range.Text))
+        If txt = "1" Or txt = "2" Or txt = "3" Or txt = "4" Or txt = "5" Then
+            CountSampleNumbersInRow = CountSampleNumbersInRow + 1
+        End If
+    Next c
+SafeExit:
+End Function
+
+Private Sub ApplySampleColumnsVisibility(ByVal t As Table, ByVal sampleCount As Long)
+    If sampleCount < 0 Then sampleCount = 0
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim sampleHeaderRow As Long
+    sampleHeaderRow = FindSampleHeaderRow(t)
+    If sampleHeaderRow = 0 Then Exit Sub
+
+    Dim colBySample(1 To 5) As Long
+    Dim c As Cell
+    For Each c In t.Rows(sampleHeaderRow).Cells
+        Dim txt As String
+        txt = UCase$(CleanCellText(c.Range.Text))
+        If txt = "1" Then colBySample(1) = c.ColumnIndex
+        If txt = "2" Then colBySample(2) = c.ColumnIndex
+        If txt = "3" Then colBySample(3) = c.ColumnIndex
+        If txt = "4" Then colBySample(4) = c.ColumnIndex
+        If txt = "5" Then colBySample(5) = c.ColumnIndex
+    Next c
+
+    Dim baseWidth As Single
+    baseWidth = 0
+    If colBySample(1) > 0 Then
+        On Error Resume Next
+        baseWidth = t.Columns(colBySample(1)).Width
+        On Error GoTo 0
+    End If
+    If baseWidth <= 0 Then baseWidth = 45
+
+    Dim i As Long
+    For i = 1 To 5
+        If colBySample(i) > 0 Then
+            SetTableColumnVisibleFromRow t, colBySample(i), sampleHeaderRow, (i <= sampleCount), baseWidth
+        End If
+    Next i
+
+    ApplySelectorTestVisibilityBySampleCount t, sampleCount
+End Sub
+
+Private Sub EnsureSampleSelectorsByBookmarks(ByVal t As Table, ByVal bmPrefix As String)
+    On Error GoTo SafeExit
+
+    Dim headerRow As Long
+    headerRow = FindSampleHeaderRow(t)
+    If headerRow = 0 Then headerRow = 2
+    Dim bodyStartRow As Long
+    bodyStartRow = headerRow + 1
+
+    RemoveSelectorTestsOutsideSampleBody t, bmPrefix, bodyStartRow
+    EnsureSampleHeaderCaption t, bmPrefix, headerRow
+    EnsureSampleNumberHeaderRow t, bmPrefix, headerRow
+
+    Dim i As Long, colIdx As Long, r As Long
+    For i = 1 To 5
+        colIdx = GetBookmarkColumnInTable(bmPrefix & CStr(i), t)
+        If colIdx > 0 Then
+            For r = bodyStartRow To t.Rows.Count
+                EnsureSelectorTestInCell t, r, colIdx
+            Next r
+        End If
+    Next i
+
+SafeExit:
+End Sub
+
+Private Sub ForceExecutionTableLeftIndent(ByVal t As Table)
+    On Error GoTo SafeExit
+
+    t.AllowAutoFit = False
+    t.AutoFitBehavior wdAutoFitFixed
+    t.PreferredWidthType = wdPreferredWidthAuto
+
+    t.Rows.Alignment = wdAlignRowLeft
+    t.Rows.SetLeftIndent LeftIndent:=CentimetersToPoints(-1.5), RulerStyle:=wdAdjustNone
+
+SafeExit:
+End Sub
+
+Private Sub RemoveSelectorTestsOutsideSampleBody(ByVal t As Table, ByVal bmPrefix As String, ByVal bodyStartRow As Long)
+    On Error GoTo SafeExit
+
+    Dim i As Long, c As Long, r As Long
+    For i = 1 To 5
+        c = GetBookmarkColumnInTable(bmPrefix & CStr(i), t)
+        If c > 0 Then
+            For r = 1 To bodyStartRow - 1
+                If CanAccessTableCell(t, r, c) Then
+                    RemoveSelectorTestsFromCell t.Cell(r, c)
+                End If
+            Next r
+        End If
+    Next i
+
+SafeExit:
+End Sub
+
+Private Sub RemoveSelectorTestsFromCell(ByVal c As Cell)
+    On Error GoTo SafeExit
+
+    Dim i As Long
+    For i = c.Range.ContentControls.Count To 1 Step -1
+        Dim cc As ContentControl
+        Set cc = c.Range.ContentControls(i)
+
+        If UCase$(Trim$(cc.Title)) = "SELECTOR_TEST" _
+            Or UCase$(Trim$(cc.Tag)) = "SELECTOR_TEST" _
+            Or cc.Type = wdContentControlDropdownList _
+            Or cc.Type = wdContentControlComboBox Then
+            cc.Delete False
+        End If
+    Next i
+
+SafeExit:
+End Sub
+
+Private Sub EnsureSampleHeaderCaption(ByVal t As Table, ByVal bmPrefix As String, ByVal sampleNumberRow As Long)
+    On Error GoTo SafeExit
+
+    Dim captionRow As Long
+    captionRow = sampleNumberRow - 1
+    If captionRow < 1 Then Exit Sub
+
+    Dim c As Long
+    c = GetBookmarkColumnInTable(bmPrefix & "1", t)
+    If c = 0 Then Exit Sub
+    If Not CanAccessTableCell(t, captionRow, c) Then Exit Sub
+
+    Dim txt As String
+    txt = UCase$(CleanCellText(t.Cell(captionRow, c).Range.Text))
+    If Len(txt) = 0 Or InStr(txt, "ELIJA") > 0 Or InStr(txt, "ADD VALUE") > 0 Then
+        t.Cell(captionRow, c).Range.Text = "Samples Tested"
+    End If
+
+    Dim i As Long, c2 As Long
+    For i = 2 To 5
+        c2 = GetBookmarkColumnInTable(bmPrefix & CStr(i), t)
+        If c2 > 0 And CanAccessTableCell(t, captionRow, c2) Then
+            RemoveSelectorTestsFromCell t.Cell(captionRow, c2)
+            t.Cell(captionRow, c2).Range.Text = ""
+        End If
+    Next i
+
+SafeExit:
+End Sub
+
+Private Sub EnsureSampleNumberHeaderRow(ByVal t As Table, ByVal bmPrefix As String, ByVal sampleNumberRow As Long)
+    On Error GoTo SafeExit
+    If sampleNumberRow < 1 Then Exit Sub
+
+    Dim i As Long, c As Long
+
+    For i = 1 To 5
+        c = GetBookmarkColumnInTable(bmPrefix & CStr(i), t)
+        If c > 0 And CanAccessTableCell(t, sampleNumberRow, c) Then
+            RemoveSelectorTestsFromCell t.Cell(sampleNumberRow, c)
+            t.Cell(sampleNumberRow, c).Range.Text = CStr(i)
+            t.Cell(sampleNumberRow, c).Range.ParagraphFormat.Alignment = wdAlignParagraphCenter
+            t.Cell(sampleNumberRow, c).VerticalAlignment = wdCellAlignVerticalCenter
+        End If
+    Next i
+
+SafeExit:
+End Sub
+
+
+
+Private Sub EnsureSelectorTestInCell(ByVal t As Table, ByVal rowIdx As Long, ByVal colIdx As Long)
+    On Error GoTo SafeExit
+
+    Dim c As Cell
+    Set c = t.Cell(rowIdx, colIdx)
+
+    Dim cc As ContentControl
+    For Each cc In c.Range.ContentControls
+        If UCase$(cc.Title) = "SELECTOR_TEST" Then
+            If cc.ShowingPlaceholderText Or Len(CleanCCText(cc.Range.Text)) = 0 Then
+                SafeSetCCRangeText cc, "Add Value"
+            End If
+            ColorizeSelectorTest cc
+            Exit Sub
+        End If
+    Next cc
+
+    Dim newCC As ContentControl
+    Dim rInsert As Range
+    Set rInsert = c.Range
+    rInsert.End = rInsert.End - 1
+    rInsert.Text = ""
+
+    Set newCC = c.Range.ContentControls.Add(wdContentControlDropdownList)
+    newCC.Title = "SELECTOR_TEST"
+    newCC.Tag = "SELECTOR_TEST"
+
+    On Error Resume Next
+    newCC.DropdownListEntries.Add "Add Value"
+    newCC.DropdownListEntries.Add "ALL PASS"
+    newCC.DropdownListEntries.Add "NA"
+    newCC.DropdownListEntries.Add "P"
+    newCC.DropdownListEntries.Add "F"
+    newCC.DropdownListEntries.Add "ND/R"
+    newCC.DropdownListEntries.Add "NP"
+    On Error GoTo SafeExit
+
+    SafeSetCCRangeText newCC, "Add Value"
+    ColorizeSelectorTest newCC
+
+SafeExit:
+End Sub
+
+Private Sub ApplySelectorTestVisibilityBySampleCount(ByVal t As Table, ByVal sampleCount As Long, Optional ByVal bmPrefix As String = "")
+    On Error GoTo SafeExit
+    If sampleCount < 0 Then sampleCount = 0
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim sampleCol1 As Long, sampleColN As Long, sampleCol5 As Long
+    If Len(bmPrefix) > 0 Then
+        sampleCol1 = GetBookmarkColumnInTable(bmPrefix & "1", t)
+        sampleCol5 = GetBookmarkColumnInTable(bmPrefix & "5", t)
+        If sampleCount >= 1 Then sampleColN = GetBookmarkColumnInTable(bmPrefix & CStr(sampleCount), t)
+    End If
+
+    Dim cc As ContentControl
+    For Each cc In t.Range.ContentControls
+        If UCase$(cc.Title) = "SELECTOR_TEST" Then
+            Dim showIt As Boolean
+            showIt = True
+
+            If sampleCount = 0 Then
+                showIt = False
+            ElseIf sampleCol1 > 0 And sampleCol5 > 0 And sampleColN > 0 Then
+                Dim ccCol As Long
+                ccCol = 0
+                On Error Resume Next
+                If cc.Range.Cells.Count > 0 Then ccCol = cc.Range.Cells(1).ColumnIndex
+                On Error GoTo SafeExit
+
+                If ccCol >= sampleCol1 And ccCol <= sampleCol5 Then
+                    showIt = (ccCol <= sampleColN)
+                End If
+            End If
+
+            On Error Resume Next
+            cc.Range.Font.Hidden = Not showIt
+            On Error GoTo SafeExit
+        End If
+    Next cc
+
+SafeExit:
+End Sub
+
+Private Sub NormalizeSampleGridForTable(ByVal t As Table, ByVal bmPrefix As String)
+    On Error GoTo SafeExit
+
+    Dim sampleCol1 As Long, sampleCol5 As Long
+    sampleCol1 = GetBookmarkColumnInTable(bmPrefix & "1", t)
+    sampleCol5 = GetBookmarkColumnInTable(bmPrefix & "5", t)
+    If sampleCol1 = 0 Or sampleCol5 = 0 Then Exit Sub
+
+    Dim headerRow As Long
+    headerRow = FindSampleHeaderRow(t)
+    If headerRow = 0 Then headerRow = 2
+    Dim bodyStartRow As Long
+    bodyStartRow = headerRow + 1
+
+    Dim r As Long
+    For r = bodyStartRow To t.Rows.Count
+        NormalizeSampleGridRow t, r, sampleCol1, sampleCol5
+    Next r
+
+SafeExit:
+End Sub
+
+Private Sub NormalizeSampleGridRow(ByVal t As Table, ByVal rowIdx As Long, ByVal firstCol As Long, ByVal lastCol As Long)
+    On Error GoTo SafeExit
+
+    Dim pass As Long
+    For pass = 1 To 80
+        Dim c As Long
+        Dim missingCol As Long
+        missingCol = 0
+        For c = firstCol To lastCol
+            If Not CanAccessTableCell(t, rowIdx, c) Then
+                missingCol = c
+                Exit For
+            End If
+        Next c
+
+        If missingCol = 0 Then Exit Sub
+
+        Dim srcCol As Long
+        srcCol = 0
+        For c = missingCol - 1 To firstCol Step -1
+            If CanAccessTableCell(t, rowIdx, c) Then
+                srcCol = c
+                Exit For
+            End If
+        Next c
+        If srcCol = 0 Then Exit Sub
+
+        Dim baseCell As Cell
+        Set baseCell = t.Cell(rowIdx, srcCol)
+        baseCell.Split NumRows:=1, NumColumns:=2
+    Next pass
+
+SafeExit:
+End Sub
+
+Private Function CanAccessTableCell(ByVal t As Table, ByVal rowIdx As Long, ByVal colIdx As Long) As Boolean
+    On Error GoTo NoCell
+    Dim tmp As Cell
+    Set tmp = t.Cell(rowIdx, colIdx)
+    CanAccessTableCell = True
+    Exit Function
+NoCell:
+    Err.Clear
+    CanAccessTableCell = False
+End Function
+
+Private Sub SetTableColumnVisibleFromRow(ByVal t As Table, ByVal colIdx As Long, ByVal rowFrom As Long, _
+    ByVal visible As Boolean, ByVal visibleWidth As Single)
+
+    On Error GoTo SafeExit
+
+    Dim r As Long
+    For r = rowFrom To t.Rows.Count
+        On Error Resume Next
+        Dim cellObj As Cell
+        Set cellObj = t.Cell(r, colIdx)
+        If Err.Number = 0 Then
+            If RowIsCollapsedByIndex(t, r) Then
+                cellObj.Borders.Enable = False
+                cellObj.Borders(wdBorderTop).LineStyle = wdLineStyleNone
+                cellObj.Borders(wdBorderBottom).LineStyle = wdLineStyleNone
+                cellObj.Range.Font.Hidden = True
+            Else
+                cellObj.Range.Font.Hidden = Not visible
+                If visible Then
+                    cellObj.Borders.Enable = True
+                    cellObj.Width = visibleWidth
+                Else
+                    cellObj.Borders.Enable = False
+                    cellObj.Borders(wdBorderLeft).LineStyle = wdLineStyleNone
+                    cellObj.Borders(wdBorderRight).LineStyle = wdLineStyleNone
+                    cellObj.Borders(wdBorderTop).LineStyle = wdLineStyleNone
+                    cellObj.Borders(wdBorderBottom).LineStyle = wdLineStyleNone
+                    cellObj.Width = 0.2
+                End If
+            End If
+        End If
+        Err.Clear
+        On Error GoTo SafeExit
+    Next r
+
+    On Error Resume Next
+    If visible Then
+        t.Columns(colIdx).SetWidth visibleWidth, wdAdjustNone
+    Else
+        t.Columns(colIdx).SetWidth 0.2, wdAdjustNone
+    End If
+    On Error GoTo 0
+
+SafeExit:
+End Sub
+
+Private Function RowIsCollapsedByIndex(ByVal t As Table, ByVal rowIdx As Long) As Boolean
+    On Error GoTo SafeExit
+    If rowIdx < 1 Or rowIdx > t.Rows.Count Then Exit Function
+
+    With t.Rows(rowIdx)
+        If .HeightRule = wdRowHeightExactly And .Height <= 1.5 Then
+            If .Range.Font.Hidden = True Then
+                RowIsCollapsedByIndex = True
+                Exit Function
+            End If
+        End If
+    End With
+
+SafeExit:
+End Function
+
+
+Private Sub RebalanceSampleColumnsByBookmarks(ByVal t As Table, ByVal bmPrefix As String, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    If sampleCount < 0 Then sampleCount = 0
+    If sampleCount > 5 Then sampleCount = 5
+
+    Dim colBySample(1 To 5) As Long
+    Dim i As Long
+    For i = 1 To 5
+        colBySample(i) = GetBookmarkColumnInTable(bmPrefix & CStr(i), t)
+    Next i
+
+    Dim totalSampleWidth As Single
+    totalSampleWidth = GetStoredSampleAreaWidth(t, bmPrefix, colBySample)
+    If totalSampleWidth <= 0 Then Exit Sub
+
+    Dim hiddenW As Single
+    hiddenW = 1
+
+    Dim visibleW As Single
+    If sampleCount > 0 Then
+        visibleW = (totalSampleWidth - hiddenW * (5 - sampleCount)) / sampleCount
+        If visibleW < 10 Then visibleW = 10
+    End If
+
+    For i = 1 To 5
+        If colBySample(i) > 0 Then
+            On Error Resume Next
+            If i <= sampleCount Then
+                t.Columns(colBySample(i)).SetWidth visibleW, wdAdjustNone
+            Else
+                t.Columns(colBySample(i)).SetWidth hiddenW, wdAdjustNone
+            End If
+            On Error GoTo SafeExit
+        End If
+    Next i
+
+SafeExit:
+End Sub
+
+Private Function GetStoredSampleAreaWidth(ByVal t As Table, ByVal bmPrefix As String, ByRef colBySample() As Long) As Single
+    On Error GoTo SafeExit
+
+    Dim key As String
+    key = "SAMPLE_AREA_" & UCase$(Replace(bmPrefix, "_S", ""))
+
+    Dim raw As String
+    raw = GetDocVar(key)
+    If Len(raw) > 0 Then
+        Dim v As Double
+        v = Val(Replace(raw, ",", "."))
+        If v > 0 Then
+            GetStoredSampleAreaWidth = CSng(v)
+            Exit Function
+        End If
+    End If
+
+    Dim total As Single
+    Dim i As Long
+    For i = 1 To 5
+        If colBySample(i) > 0 Then
+            On Error Resume Next
+            total = total + t.Columns(colBySample(i)).Width
+            On Error GoTo SafeExit
+        End If
+    Next i
+
+    If total > 0 Then
+        SetDocVar key, Replace(CStr(total), ",", ".")
+        GetStoredSampleAreaWidth = total
+    End If
+
+SafeExit:
+End Function
+
+Private Sub ResetSampleAreaWidthCache(ByVal bmPrefix As String)
+    On Error GoTo SafeExit
+
+    Dim key As String
+    key = "SAMPLE_AREA_" & UCase$(Replace(bmPrefix, "_S", ""))
+
+    Dim v As Variable
+    Set v = Nothing
+    On Error Resume Next
+    Set v = ThisDocument.Variables(key)
+    On Error GoTo SafeExit
+    If Not v Is Nothing Then v.Delete
+
+SafeExit:
+End Sub
+
+Private Sub ApplyVisibleTableFrameBySamples(ByVal t As Table, ByVal bmPrefix As String, ByVal sampleCount As Long)
+    On Error GoTo SafeExit
+
+    Dim rightCol As Long
+    If sampleCount >= 1 Then
+        rightCol = GetBookmarkColumnInTable(bmPrefix & CStr(sampleCount), t)
+    Else
+        rightCol = GetBookmarkColumnInTable(bmPrefix & "1", t) - 1
+    End If
+    If rightCol < 1 Then Exit Sub
+
+    Dim totalCols As Long
+    totalCols = t.Columns.Count
+
+    Dim lastVisibleRow As Long
+    lastVisibleRow = GetLastVisibleRowForFrame(t)
+    If lastVisibleRow < 1 Then lastVisibleRow = t.Rows.Count
+
+    Dim r As Long, c As Long
+
+    For c = rightCol + 1 To totalCols
+        On Error Resume Next
+        t.Columns(c).SetWidth 0.2, wdAdjustNone
+        On Error GoTo SafeExit
+        For r = 1 To t.Rows.Count
+            If CanAccessTableCell(t, r, c) Then
+                With t.Cell(r, c).Borders
+                    .Enable = False
+                End With
+                t.Cell(r, c).Range.Font.Hidden = True
+            End If
+        Next r
+    Next c
+
+    For c = 1 To rightCol
+        If CanAccessTableCell(t, 1, c) Then
+            t.Cell(1, c).Borders(wdBorderTop).LineStyle = wdLineStyleSingle
+        End If
+        If CanAccessTableCell(t, lastVisibleRow, c) Then
+            t.Cell(lastVisibleRow, c).Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+        End If
+    Next c
+
+    For r = 1 To lastVisibleRow
+        If CanAccessTableCell(t, r, 1) Then
+            t.Cell(r, 1).Borders(wdBorderLeft).LineStyle = wdLineStyleSingle
+        End If
+        If CanAccessTableCell(t, r, rightCol) Then
+            t.Cell(r, rightCol).Borders(wdBorderRight).LineStyle = wdLineStyleSingle
+        End If
+    Next r
+
+    If lastVisibleRow < t.Rows.Count Then
+        For r = lastVisibleRow + 1 To t.Rows.Count
+            For c = 1 To rightCol
+                If CanAccessTableCell(t, r, c) Then
+                    t.Cell(r, c).Borders(wdBorderBottom).LineStyle = wdLineStyleNone
+                End If
+            Next c
+        Next r
+    End If
+
+SafeExit:
+End Sub
+
+Private Function GetLastVisibleRowForFrame(ByVal t As Table) As Long
+    On Error GoTo SafeExit
+
+    Dim r As Long
+    For r = t.Rows.Count To 1 Step -1
+        If RowLooksVisible(t.Rows(r)) Then
+            GetLastVisibleRowForFrame = r
+            Exit Function
+        End If
+    Next r
+
+SafeExit:
+End Function
+
+Private Function RowLooksVisible(ByVal rw As Row) As Boolean
+    On Error GoTo SafeExit
+
+    If rw.HeightRule = wdRowHeightExactly And rw.Height <= 1.5 Then
+        If rw.Range.Font.Hidden = True Then
+            RowLooksVisible = False
+            Exit Function
+        End If
+    End If
+
+    RowLooksVisible = True
+    Exit Function
+
+SafeExit:
+    RowLooksVisible = True
+End Function
+
+
+Private Function FindHeaderColumnByToken(ByVal t As Table, ByVal rowIdx As Long, ByVal token As String) As Long
+    On Error GoTo SafeExit
+    Dim c As Cell
+    For Each c In t.Rows(rowIdx).Cells
+        Dim txt As String
+        txt = UCase$(CleanCellText(c.Range.Text))
+        If InStr(txt, UCase$(token)) > 0 Then
+            FindHeaderColumnByToken = c.ColumnIndex
+            Exit Function
+        End If
+    Next c
+SafeExit:
+End Function
+
+Private Function FindHeaderColumnExact(ByVal t As Table, ByVal rowIdx As Long, ByVal token As String) As Long
+    On Error GoTo SafeExit
+    Dim c As Cell
+    Dim target As String
+    target = UCase$(Trim$(token))
+
+    For Each c In t.Rows(rowIdx).Cells
+        Dim txt As String
+        txt = UCase$(Trim$(CleanCellText(c.Range.Text)))
+        If txt = target Then
+            FindHeaderColumnExact = c.ColumnIndex
+            Exit Function
+        End If
+    Next c
+SafeExit:
+End Function
+
+Private Function FirstBodyRow(ByVal t As Table) As Long
+    FirstBodyRow = FindSampleHeaderRow(t) + 1
+    If FirstBodyRow < 3 Then FirstBodyRow = 3
+End Function
+
+Private Sub SetTableCellTextSafe(ByVal t As Table, ByVal rowIdx As Long, ByVal colIdx As Long, ByVal newText As String)
+    On Error GoTo SafeExit
+    If rowIdx < 1 Or rowIdx > t.Rows.Count Then Exit Sub
+    If colIdx < 1 Then Exit Sub
+
+    Dim c As Cell
+    Set c = t.Cell(rowIdx, colIdx)
+    c.Range.Text = newText
+SafeExit:
+End Sub
+
+Private Sub ApplyExecutionMatrixByIP(ByVal t As Table, ByVal ip As String)
+    Dim headerRow As Long
+    headerRow = FindSampleHeaderRow(t)
+    If headerRow = 0 Then Exit Sub
+
+    Dim colReq As Long
+    colReq = FindHeaderColumnByToken(t, 1, "REQUIRED")
+    If colReq = 0 Then colReq = 2
+
+    Dim row0 As Long
+    row0 = FirstBodyRow(t)
+
+    Dim durationReq As String
+    durationReq = GetCCTextByTitle("ENC_TOTALTIME_HMS")
+    If Len(durationReq) = 0 Then durationReq = "5 min 00 s"
+
+    Dim colFirst As Long
+    colFirst = 1
+
+    Select Case UCase$(ip)
+        Case "IPX3"
+            SetTableCellTextSafe t, 1, colFirst, "IPX3"
+            SetTableCellTextSafe t, row0 + 0, colFirst, "Tilt of Spray"
+            SetTableCellTextSafe t, row0 + 0, colReq, "60"
+            SetTableCellTextSafe t, row0 + 1, colFirst, "Flow mm/min or l/h"
+            SetTableCellTextSafe t, row0 + 1, colReq, "600 l/h"
+            SetTableCellTextSafe t, row0 + 2, colFirst, "Duration"
+            SetTableCellTextSafe t, row0 + 2, colReq, durationReq
+            SetTableCellTextSafe t, row0 + 3, colFirst, "Distance (mm)"
+            SetTableCellTextSafe t, row0 + 3, colReq, "300 - 500"
+            SetTableCellTextSafe t, row0 + 4, colFirst, "Water pressure (bar)"
+            SetTableCellTextSafe t, row0 + 4, colReq, "0,5 - 1,5"
+            SetTableRowVisibleByIndex t, row0 + 4, True
+
+        Case "IPX4"
+            SetTableCellTextSafe t, 1, colFirst, "IPX4"
+            SetTableCellTextSafe t, row0 + 0, colFirst, "Tilt of Spray"
+            SetTableCellTextSafe t, row0 + 0, colReq, "180"
+            SetTableCellTextSafe t, row0 + 1, colFirst, "Flow mm/min or l/h"
+            SetTableCellTextSafe t, row0 + 1, colReq, "600 l/h"
+            SetTableCellTextSafe t, row0 + 2, colFirst, "Duration"
+            SetTableCellTextSafe t, row0 + 2, colReq, durationReq
+            SetTableCellTextSafe t, row0 + 3, colFirst, "Distance (mm)"
+            SetTableCellTextSafe t, row0 + 3, colReq, "300 - 500"
+            SetTableCellTextSafe t, row0 + 4, colFirst, "Water pressure (bar)"
+            SetTableCellTextSafe t, row0 + 4, colReq, "0,5 - 1,5"
+            SetTableRowVisibleByIndex t, row0 + 4, True
+
+        Case "IPX5"
+            SetTableCellTextSafe t, 1, colFirst, "IPX5"
+            SetTableCellTextSafe t, row0 + 0, colFirst, "Nozzle diameter"
+            SetTableCellTextSafe t, row0 + 0, colReq, "6,3 mm"
+            SetTableCellTextSafe t, row0 + 1, colFirst, "Flow (l/h)"
+            SetTableCellTextSafe t, row0 + 1, colReq, "750 l/h - 12,5 l/min"
+            SetTableCellTextSafe t, row0 + 2, colFirst, "Duration"
+            SetTableCellTextSafe t, row0 + 2, colReq, durationReq
+            SetTableCellTextSafe t, row0 + 3, colFirst, "Distance (m)"
+            SetTableCellTextSafe t, row0 + 3, colReq, "2,50 - 3,00"
+            SetTableRowVisibleByIndex t, row0 + 4, False
+
+        Case "IPX6"
+            SetTableCellTextSafe t, 1, colFirst, "IPX6"
+            SetTableCellTextSafe t, row0 + 0, colFirst, "Nozzle diameter"
+            SetTableCellTextSafe t, row0 + 0, colReq, "12,5 mm"
+            SetTableCellTextSafe t, row0 + 1, colFirst, "Flow (l/h)"
+            SetTableCellTextSafe t, row0 + 1, colReq, "6000 l/h - 100 l/min"
+            SetTableCellTextSafe t, row0 + 2, colFirst, "Duration"
+            SetTableCellTextSafe t, row0 + 2, colReq, durationReq
+            SetTableCellTextSafe t, row0 + 3, colFirst, "Distance (m)"
+            SetTableCellTextSafe t, row0 + 3, colReq, "2,50 - 3,00"
+            SetTableRowVisibleByIndex t, row0 + 4, False
+
+        Case Else
+    End Select
+End Sub
+
+
+
+Private Function GetCCTextByTitle(ByVal ccTitle As String) As String
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If UCase$(cc.Title) = UCase$(ccTitle) Then
+            GetCCTextByTitle = CleanCCText(cc.Range.Text)
+            Exit Function
+        End If
+    Next cc
+    GetCCTextByTitle = vbNullString
+End Function
+
+Private Function IsFloorMounted() As Boolean
+
+    Dim v As String
+    v = UCase$(GetCCTextByTitle("MOUNTING_TYPE"))
+    IsFloorMounted = (InStr(v, "FLOOR") > 0)
+
+End Function
+
+Private Function ParseFaceSelectionText(ByVal txt As String, _
+    ByRef useFront As Boolean, ByRef useRear As Boolean, ByRef useLeft As Boolean, _
+    ByRef useRight As Boolean, ByRef useUp As Boolean, ByRef useDown As Boolean) As Boolean
+
+    txt = UCase$(txt)
+    txt = Replace(txt, ";", ",")
+    txt = Replace(txt, "/", ",")
+    txt = Replace(txt, "+", ",")
+    txt = Replace(txt, vbCr, ",")
+    txt = Replace(txt, vbLf, ",")
+
+    If InStr(txt, "ALL") > 0 Then
+        useFront = True: useRear = True: useLeft = True
+        useRight = True: useUp = True: useDown = True
+        ParseFaceSelectionText = True
+        Exit Function
+    End If
+
+    useFront = False: useRear = False: useLeft = False
+    useRight = False: useUp = False: useDown = False
+
+    Dim token As Variant
+    Dim matched As Boolean
+    matched = False
+
+    For Each token In Split(txt, ",")
+        Dim t As String
+        t = Trim$(CStr(token))
+        t = Replace(t, "  ", " ")
+
+        Select Case t
+            Case "1", "FRONT", "FRONT FACE", "FRONT SIDE", "F"
+                useFront = True: matched = True
+            Case "2", "REAR", "REAR FACE", "REAR SIDE", "R"
+                useRear = True: matched = True
+            Case "3", "LEFT", "LEFT SIDE", "LEFTSIDE", "L"
+                useLeft = True: matched = True
+            Case "4", "RIGHT", "RIGHT SIDE", "RIGHTSIDE", "RI"
+                useRight = True: matched = True
+            Case "5", "UP", "UP SIDE", "UPSIDE", "TOP", "U"
+                useUp = True: matched = True
+            Case "6", "DOWN", "DOWN SIDE", "DOWNSIDE", "BOTTOM", "D"
+                useDown = True: matched = True
+        End Select
+    Next token
+
+    ParseFaceSelectionText = matched
+End Function
+
+Private Sub NormalizeFaceSelectionForMounting(ByRef useFront As Boolean, ByRef useRear As Boolean, _
+    ByRef useLeft As Boolean, ByRef useRight As Boolean, ByRef useUp As Boolean, ByRef useDown As Boolean)
+
+    If IsFloorMounted() Then
+        useDown = False
+    End If
+End Sub
+
+Private Function HasAnySelectedFace(ByVal useFront As Boolean, ByVal useRear As Boolean, ByVal useLeft As Boolean, _
+    ByVal useRight As Boolean, ByVal useUp As Boolean, ByVal useDown As Boolean) As Boolean
+
+    HasAnySelectedFace = (useFront Or useRear Or useLeft Or useRight Or useUp Or useDown)
+End Function
+
+Private Function GetDefaultAllFacesLabel() As String
+    If IsFloorMounted() Then
+        GetDefaultAllFacesLabel = "All testable faces"
+    Else
+        GetDefaultAllFacesLabel = "All faces"
+    End If
+End Function
+
+Private Sub SetFaceSelectorDisplay(ByVal selectedLabel As String)
+    Dim cc As ContentControl
+    Dim allLabel As String
+
+    allLabel = GetDefaultAllFacesLabel()
+    If Len(selectedLabel) = 0 Then selectedLabel = allLabel
+
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = "FACE_SELECTOR" Then
+            If cc.Type = wdContentControlDropdownList Then
+                ConfigureFaceSelectorDropdown cc, selectedLabel, allLabel
+            Else
+                SafeSetCCRangeText cc, selectedLabel
+            End If
+        End If
+    Next cc
+End Sub
+
+Private Sub ConfigureFaceSelectorDropdown(ByVal cc As ContentControl, ByVal selectedLabel As String, ByVal allLabel As String)
+    On Error GoTo Fallback
+
+    Dim i As Long
+    For i = cc.DropdownListEntries.Count To 1 Step -1
+        cc.DropdownListEntries(i).Delete
+    Next i
+
+    cc.DropdownListEntries.Add allLabel, "ALL"
+
+    If UCase$(selectedLabel) <> UCase$(allLabel) And Len(selectedLabel) > 0 Then
+        cc.DropdownListEntries.Add selectedLabel, "SEL"
+    End If
+
+    cc.DropdownListEntries.Add "Custom...", "CUSTOM"
+    SafeSetCCRangeText cc, selectedLabel
+    Exit Sub
+
+Fallback:
+    SafeSetCCRangeText cc, selectedLabel
+End Sub
+
+Private Function BuildFaceSelectionLabel(ByVal useFront As Boolean, ByVal useRear As Boolean, _
+    ByVal useLeft As Boolean, ByVal useRight As Boolean, ByVal useUp As Boolean, ByVal useDown As Boolean) As String
+
+    Dim floor As Boolean
+    floor = IsFloorMounted()
+
+    If floor Then
+        If useFront And useRear And useLeft And useRight And useUp And (Not useDown) Then
+            BuildFaceSelectionLabel = "All testable faces"
+            Exit Function
+        End If
+    Else
+        If useFront And useRear And useLeft And useRight And useUp And useDown Then
+            BuildFaceSelectionLabel = "All faces"
+            Exit Function
+        End If
+    End If
+
+    Dim s As String
+    If useFront Then s = s & "Front side, "
+    If useRear Then s = s & "Rear side, "
+    If useLeft Then s = s & "Left side, "
+    If useRight Then s = s & "Right side, "
+    If useUp Then s = s & "Up side, "
+    If useDown Then s = s & "Down side, "
+
+    If Len(s) >= 2 Then s = Left$(s, Len(s) - 2)
+    BuildFaceSelectionLabel = s
+End Function
+
+Private Function FaceSelectionPromptText() As String
+    Dim allLabel As String
+    allLabel = GetDefaultAllFacesLabel()
+
+    FaceSelectionPromptText = _
+        "Choose faces using numbers separated by comma:" & vbCrLf & _
+        "1 Front" & vbCrLf & _
+        "2 Rear" & vbCrLf & _
+        "3 Left" & vbCrLf & _
+        "4 Right" & vbCrLf & _
+        "5 Up" & vbCrLf & _
+        "6 Down" & vbCrLf & _
+        vbCrLf & _
+        "Examples: 1,2,3,4,5,6  or  1,3,5" & vbCrLf & _
+        "Type ALL to include " & allLabel & "."
+End Function
+
+Private Function PromptAndStoreCustomFaceSelection() As Boolean
+    Dim raw As String
+    raw = InputBox(FaceSelectionPromptText(), "Face Selection")
+
+    If Len(Trim$(raw)) = 0 Then
+        PromptAndStoreCustomFaceSelection = False
+        Exit Function
+    End If
+
+    Dim useFront As Boolean, useRear As Boolean, useLeft As Boolean
+    Dim useRight As Boolean, useUp As Boolean, useDown As Boolean
+
+    If Not ParseFaceSelectionText(raw, useFront, useRear, useLeft, useRight, useUp, useDown) Then
+        MsgBox "Invalid face selection. Use numbers 1..6 separated by commas, or ALL.", vbExclamation, "Face Selection"
+        PromptAndStoreCustomFaceSelection = False
+        Exit Function
+    End If
+
+    NormalizeFaceSelectionForMounting useFront, useRear, useLeft, useRight, useUp, useDown
+
+    If Not HasAnySelectedFace(useFront, useRear, useLeft, useRight, useUp, useDown) Then
+        MsgBox "For floor standing, Down side is not testable. Select at least one other face.", vbExclamation, "Face Selection"
+        PromptAndStoreCustomFaceSelection = False
+        Exit Function
+    End If
+
+    Dim selectionList As String
+    selectionList = BuildFaceSelectionLabel(useFront, useRear, useLeft, useRight, useUp, useDown)
+
+    If Len(selectionList) = 0 Then
+        MsgBox "At least one face must be selected.", vbExclamation, "Face Selection"
+        PromptAndStoreCustomFaceSelection = False
+        Exit Function
+    End If
+
+    SetDocVar DOCVAR_FACE_SELECTION, selectionList
+    SetFaceSelectorDisplay selectionList
+
+    PromptAndStoreCustomFaceSelection = True
+End Function
+
+Private Sub ResolveSelectedFaces(ByRef useFront As Boolean, ByRef useRear As Boolean, ByRef useLeft As Boolean, _
+    ByRef useRight As Boolean, ByRef useUp As Boolean, ByRef useDown As Boolean)
+
+    useFront = True: useRear = True: useLeft = True
+    useRight = True: useUp = True: useDown = True
+    NormalizeFaceSelectionForMounting useFront, useRear, useLeft, useRight, useUp, useDown
+
+    Dim selector As String
+    selector = UCase$(GetCCTextByTitle("FACE_SELECTOR"))
+
+    If Len(selector) = 0 Or InStr(selector, "SELECT") > 0 Then Exit Sub
+
+    If InStr(selector, "ALL") > 0 Then
+        Exit Sub
+    End If
+
+    Dim src As String
+    src = GetDocVar(DOCVAR_FACE_SELECTION)
+    If Len(src) = 0 Then src = selector
+    If Len(src) = 0 Then Exit Sub
+
+    Dim ok As Boolean
+    ok = ParseFaceSelectionText(src, useFront, useRear, useLeft, useRight, useUp, useDown)
+
+    If ok Then
+        NormalizeFaceSelectionForMounting useFront, useRear, useLeft, useRight, useUp, useDown
+        If Not HasAnySelectedFace(useFront, useRear, useLeft, useRight, useUp, useDown) Then
+            useFront = True: useRear = True: useLeft = True
+            useRight = True: useUp = True: useDown = True
+            NormalizeFaceSelectionForMounting useFront, useRear, useLeft, useRight, useUp, useDown
+        End If
+    Else
+        useFront = True: useRear = True: useLeft = True
+        useRight = True: useUp = True: useDown = True
+        NormalizeFaceSelectionForMounting useFront, useRear, useLeft, useRight, useUp, useDown
+    End If
+End Sub
+
+Private Sub HandleFaceSelectorChange(ByVal cc As ContentControl)
+    Dim v As String
+    v = UCase$(CleanCCText(cc.Range.Text))
+
+    If Len(v) = 0 Or InStr(v, "ALL") > 0 Then
+        SetDocVar DOCVAR_FACE_SELECTION, ""
+        SetFaceSelectorDisplay GetDefaultAllFacesLabel()
+        Exit Sub
+    End If
+
+    If InStr(v, "CUSTOM") > 0 Then
+        If Not PromptAndStoreCustomFaceSelection() Then
+            SetDocVar DOCVAR_FACE_SELECTION, ""
+            SetFaceSelectorDisplay GetDefaultAllFacesLabel()
+        End If
+        Exit Sub
+    End If
+
+    Dim useFront As Boolean, useRear As Boolean, useLeft As Boolean
+    Dim useRight As Boolean, useUp As Boolean, useDown As Boolean
+
+    If ParseFaceSelectionText(v, useFront, useRear, useLeft, useRight, useUp, useDown) Then
+        NormalizeFaceSelectionForMounting useFront, useRear, useLeft, useRight, useUp, useDown
+
+        If Not HasAnySelectedFace(useFront, useRear, useLeft, useRight, useUp, useDown) Then
+            MsgBox "For floor standing, Down side is not testable. Select at least one other face.", vbExclamation, "Face Selection"
+            SetDocVar DOCVAR_FACE_SELECTION, ""
+            SetFaceSelectorDisplay GetDefaultAllFacesLabel()
+            Exit Sub
+        End If
+
+        Dim selectionList As String
+        selectionList = BuildFaceSelectionLabel(useFront, useRear, useLeft, useRight, useUp, useDown)
+
+        If UCase$(selectionList) = UCase$(GetDefaultAllFacesLabel()) Then
+            SetDocVar DOCVAR_FACE_SELECTION, ""
+            SetFaceSelectorDisplay GetDefaultAllFacesLabel()
+        Else
+            SetDocVar DOCVAR_FACE_SELECTION, selectionList
+            SetFaceSelectorDisplay selectionList
+        End If
+    Else
+        MsgBox "Use All faces, Custom, or a list like 1,2,3.", vbExclamation, "Face Selection"
+        SetDocVar DOCVAR_FACE_SELECTION, ""
+        SetFaceSelectorDisplay GetDefaultAllFacesLabel()
+    End If
+End Sub
+
+Private Sub RefreshFaceSelectorAfterMountingChange()
+    Dim useFront As Boolean, useRear As Boolean, useLeft As Boolean
+    Dim useRight As Boolean, useUp As Boolean, useDown As Boolean
+
+    ResolveSelectedFaces useFront, useRear, useLeft, useRight, useUp, useDown
+
+    Dim selectionList As String
+    selectionList = BuildFaceSelectionLabel(useFront, useRear, useLeft, useRight, useUp, useDown)
+    If Len(selectionList) = 0 Then selectionList = GetDefaultAllFacesLabel()
+
+    SetFaceSelectorDisplay selectionList
+
+    If UCase$(selectionList) = UCase$(GetDefaultAllFacesLabel()) Then
+        SetDocVar DOCVAR_FACE_SELECTION, ""
+    Else
+        SetDocVar DOCVAR_FACE_SELECTION, selectionList
+    End If
+End Sub
+
+Public Sub SelectEnclosureFaces()
+    If PromptAndStoreCustomFaceSelection() Then
+        UpdateEnclosureTimeFromSurface
+        UpdateFaceTimeTable
+        UpdateNozzleAndFlow_IPX56
+    End If
+End Sub
+Public Sub RefreshIPMatrixNow()
+    UpdateIPTables
+    UpdateTestExecutionFields
+    UpdateNozzleAndFlow_IPX56
+End Sub
+
+Private Sub SetTableRowVisibleByIndex(ByVal t As Table, ByVal rowIdx As Long, ByVal visible As Boolean)
+    On Error GoTo SafeExit
+    If rowIdx < 1 Or rowIdx > t.Rows.Count Then Exit Sub
+
+    With t.Rows(rowIdx)
+        .Range.Font.Hidden = Not visible
+
+        If visible Then
+            .HeightRule = wdRowHeightAuto
+            .Borders.Enable = True
+        Else
+            .HeightRule = wdRowHeightExactly
+            .Height = 1
+            .Borders.Enable = False
+        End If
+    End With
+
+SafeExit:
+End Sub
+
+Private Sub SetTableVisibleByBookmark(ByVal bmName As String, ByVal visible As Boolean)
+    On Error GoTo SafeExit
+    If Not ThisDocument.Bookmarks.Exists(bmName) Then Exit Sub
+
+    Dim rng As Range
+    Set rng = ThisDocument.Bookmarks(bmName).Range
+
+    If rng.Tables.Count > 0 Then
+        Dim t As Table
+        Set t = rng.Tables(1)
+
+        t.Range.Font.Hidden = Not visible
+
+        Dim cc As ContentControl
+        For Each cc In t.Range.ContentControls
+            cc.Range.Font.Hidden = Not visible
+            If Not visible Then
+                If cc.ShowingPlaceholderText Then SafeSetCCRangeText cc, ChrW(160)
+            End If
+        Next cc
+
+        If visible Then
+            t.Borders.Enable = True
+            t.Rows.HeightRule = wdRowHeightAuto
+        Else
+            t.Borders.Enable = False
+            t.Rows.HeightRule = wdRowHeightExactly
+            t.Rows.Height = 1
+        End If
+
+        ThisDocument.Bookmarks.Add Name:=bmName, Range:=t.Range
+
+    Else
+        rng.Font.Hidden = Not visible
+        ThisDocument.Bookmarks.Add Name:=bmName, Range:=rng
+    End If
+
+SafeExit:
+End Sub
+
+
+
+
+Private Sub Image1_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal x As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)
+
+End Sub
+Private Sub UpdateEncDimsFromSampleDimensions()
+    Dim raw As String
+    raw = GetCCTextByTitle("SAMPLE_DIMENSIONS")
+    raw = CleanCCText(raw)
+    If Len(raw) = 0 Then Exit Sub
+
+    Dim h As Double, w As Double, d As Double
+    If Not TryParseHWD(raw, h, w, d) Then Exit Sub
+
+    SetAllCCTextByTitleSafe "ENC_HEIGHT", FormatNumberSmart(h)
+    SetAllCCTextByTitleSafe "ENC_WIDTH", FormatNumberSmart(w)
+    SetAllCCTextByTitleSafe "ENC_DEPTH", FormatNumberSmart(d)
+End Sub
+
+Private Function TryParseHWD(ByVal s As String, ByRef h As Double, ByRef w As Double, ByRef d As Double) As Boolean
+    s = UCase$(s)
+    s = Replace(s, "MM", "")
+    s = Replace(s, ChrW(160), " ")
+    s = Replace(s, "", "X")
+    s = Replace(s, "*", "X")
+    s = Replace(s, "-", " ")
+    s = Replace(s, "/", " ")
+    s = Replace(s, "\", " ")
+
+    s = Replace(s, " X ", "X")
+    s = Replace(s, " X", "X")
+    s = Replace(s, "X ", "X")
+
+    s = Replace(s, "  ", " ")
+    s = Replace(s, " ", "")
+
+    Dim parts() As String
+    parts = Split(s, "X")
+    If UBound(parts) <> 2 Then Exit Function
+
+    Dim a As Double, b As Double, c As Double
+    If Not TryParseNumber(parts(0), a) Then Exit Function
+    If Not TryParseNumber(parts(1), b) Then Exit Function
+    If Not TryParseNumber(parts(2), c) Then Exit Function
+
+    If a <= 0 Or b <= 0 Or c <= 0 Then Exit Function
+
+    h = a: w = b: d = c
+    TryParseHWD = True
+End Function
+
+Private Function TryParseNumber(ByVal token As String, ByRef outVal As Double) As Boolean
+    token = Replace(token, ChrW(160), "")
+    token = Replace(token, " ", "")
+
+    token = Replace(token, ".", Application.International(wdDecimalSeparator))
+    token = Replace(token, ",", Application.International(wdDecimalSeparator))
+
+    If Len(token) = 0 Then Exit Function
+    If Not IsNumeric(token) Then Exit Function
+
+    outVal = CDbl(token)
+    TryParseNumber = True
+End Function
+
+Private Function FormatNumberSmart(ByVal v As Double) As String
+    If Abs(v - CLng(v)) < 0.0000001 Then
+        FormatNumberSmart = CStr(CLng(v))
+    Else
+        FormatNumberSmart = Format(v, "0.00")
+    End If
+End Function
+
+Private Sub PASS119_Click()
+    FAIL119.Width = 1: FAIL119.Height = 1
+    NDR.Width = 1:     NDR.Height = 1
+End Sub
+
+Private Sub PASS119_DblClick(ByVal Cancel As MSForms.ReturnBoolean)
+    FAIL119.Width = 62.5: FAIL119.Height = 21.5
+    NDR.Width = 62.6:     NDR.Height = 21.3
+End Sub
+
+Private Sub FAIL119_Click()
+    PASS119.Width = 1: PASS119.Height = 1
+    NDR.Width = 1:     NDR.Height = 1
+
+End Sub
+
+Private Sub FAIL119_DblClick(ByVal Cancel As MSForms.ReturnBoolean)
+    PASS119.Width = 62.5: PASS119.Height = 21.5
+    NDR.Width = 62.6:     NDR.Height = 21.3
+End Sub
+
+Private Sub NDR_Click()
+    PASS119.Width = 1: PASS119.Height = 1
+    FAIL119.Width = 1: FAIL119.Height = 1
+End Sub
+
+Private Sub NDR_DblClick(ByVal Cancel As MSForms.ReturnBoolean)
+    PASS119.Width = 62.5: PASS119.Height = 21.5
+    FAIL119.Width = 62.5: FAIL119.Height = 21.5
+End Sub
+Private Sub UpdateIPShower1FromFields()
+
+    Dim tilt As String, diam As String
+    tilt = CleanCCText(GetCCTextByTitle("SPRAY_TILT"))
+    diam = CleanCCText(GetCCTextByTitle("NOZZLE_DIAM"))
+
+    Dim ip As String
+    ip = ""
+
+    If UCase$(tilt) Like "*60*" Then
+        ip = "IPX3"
+    ElseIf UCase$(tilt) Like "*VERTICAL*" And (InStr(tilt, "180") > 0) Then
+        ip = "IPX4"
+    End If
+
+    If ip = "" Then
+        Dim d As String
+        d = Replace(diam, " ", "")
+        d = Replace(d, ChrW(160), "")
+        d = Replace(d, ".", ",")
+
+        If InStr(d, "6,3MM") > 0 Then
+            ip = "IPX5"
+        ElseIf InStr(d, "12,5MM") > 0 Then
+            ip = "IPX6"
+        End If
+    End If
+
+    SetCCTextByTitleSafe "IP_SHOWER1", ip
+
+End Sub
+
+
+Private Sub Document_ContentControlOnExit(ByVal ContentControl As ContentControl, Cancel As Boolean)
+    If ContentControl.Tag = "Datetraceability" Or ContentControl.Title = "Datetraceability" Then
+        
+        If IsDate(ContentControl.Range.Text) Then
+        
+            Dim d As Date
+            Dim wk As Integer
+            
+            d = CDate(ContentControl.Range.Text)
+            
+            wk = DatePart("ww", d, vbMonday, vbFirstFourDays)
+            
+            ContentControl.Range.Text = Format(d, "yyyy") & "-" & Format(wk, "00")
+        
+        End If
+        
+    End If
+
+    If UCase$(ContentControl.Title) = "SAMPLE_DIMENSIONS" Then
+        UpdateEncDimsFromSampleDimensions
+        Exit Sub
+    End If
+    
+    If UCase$(ContentControl.Title) = "REFERENCE" Then
+
+        Dim refNow As String
+        refNow = NormalizeReference(GetCCTextByTitle("REFERENCE"))
+        If Len(refNow) = 0 Then Exit Sub
+
+        Dim refLast As String
+        refLast = GetDocVar(DOCVAR_LAST_REF)
+
+        If StrComp(refNow, refLast, vbTextCompare) <> 0 Then
+            OpenReferenceUrl refNow
+            SetDocVar DOCVAR_LAST_REF, refNow
+        End If
+
+        Exit Sub
+    End If
+    
+    If UCase$(ContentControl.Title) = "SELECTOR_TEST" Then
+        If UCase$(CleanCCText(ContentControl.Range.Text)) = "ALL PASS" Then
+            ApplyAllPassToAllSelectorTests
+            Exit Sub
+        End If
+        ColorizeSelectorTest ContentControl
+        Exit Sub
+    End If
+    
+    
+    If UCase$(ContentControl.Title) = "SPRAY_TILT" _
+        Or UCase$(ContentControl.Title) = "NOZZLE_DIAM" Then
+        UpdateIPShower1FromFields
+        Exit Sub
+    End If
+
+    If UCase$(ContentControl.Title) = "IP_SELECTOR" Then
+        SyncIPShower
+        UpdateIPTables
+        UpdateEnclosureTimeFromSurface
+        UpdateTestExecutionFields
+        UpdateSprayTiltFromIPSelector
+        UpdateNozzleAndFlow_IPX56
+        UpdateFaceTimeTable
+        
+        Exit Sub
+    End If
+
+    If UCase$(ContentControl.Title) = "FACE_SELECTOR" Then
+        HandleFaceSelectorChange ContentControl
+        UpdateEnclosureTimeFromSurface
+        UpdateFaceTimeTable
+        UpdateNozzleAndFlow_IPX56
+        Exit Sub
+    End If
+    
+    If UCase$(ContentControl.Title) = "ENC_HEIGHT" _
+    Or UCase$(ContentControl.Title) = "ENC_WIDTH" _
+    Or UCase$(ContentControl.Title) = "ENC_DEPTH" Then
+        UpdateEnclosureSurface
+        UpdateEnclosureTimeFromSurface
+        UpdateTestExecutionFields
+        UpdateNozzleAndFlow_IPX56
+        UpdateFaceTimeTable
+        Exit Sub
+    End If
+    
+    If UCase$(ContentControl.Title) = "NUMBERS_SAMPLE" _
+        Or UCase$(ContentControl.Title) = "NUMBER_SAMPLE" _
+        Or (InStr(UCase$(ContentControl.Title), "NUMBER") > 0 And InStr(UCase$(ContentControl.Title), "SAMPLE") > 0) Then
+        UpdateIPTables
+        Exit Sub
+    End If
+    
+    
+    If ContentControl.Title = "TechnicianSelector" Then
+
+        Dim tech As String
+        tech = ContentControl.Range.Text
+
+        Dim TechPosition As String
+        Dim TechEmail As String
+
+Select Case tech
+            Case "François Metzger"
+                TechPosition = "Laboratory Technician"
+                TechEmail = "francois_metzger@se.com"
+
+            Case "Sylvia Thirion"
+                TechPosition = "Laboratory Technician"
+                TechEmail = "sylvia.thirion@se.com"
+
+            Case "Jorge Romera"
+                TechPosition = "Laboratory Technician"
+                TechEmail = "jordi.romera@se.com"
+
+            Case "Antonio Trucharte"
+                TechPosition = "Laboratory Technician"
+                TechEmail = "toni.trucharte@se.com"
+
+            Case "Nuria Bas"
+                TechPosition = "Customer Satisfaction & Quality Manager"
+                TechEmail = "nuria.bas@se.com"
+
+            Case "Francisco Alfaro"
+                TechPosition = "Laboratories Test and Expert Leader"
+                TechEmail = "francisco.alfaro@se.com"
+                
+            Case "Antony RAPP"
+                TechPosition = "ALTERNANT Technicien laboratoire"
+                TechEmail = "antony.rapp@se.com"
+
+            Case Else
+                TechPosition = " "
+                TechEmail = " "
+        End Select
+
+
+        Call UpdateTextControl("TechPosition", TechPosition)
+        Call UpdateTextControl("TechEmail", TechEmail)
+
+        Exit Sub
+    End If
+
+
+    If ContentControl.Title = "LaboratorySelector" Then
+
+        Dim selectedLab As String
+        selectedLab = ContentControl.Range.Text
+
+        Dim labAddress As String
+
+        Select Case selectedLab
+
+            Case "MOLINS DE REI"
+                labAddress = "C/ Llobregat, 9" & vbCrLf & _
+                             "08750 Molins de Rei" & vbCrLf & _
+                             "(Barcelona) SPAIN" & vbCrLf & _
+                             "SCHNEIDER ELECTRIC ESPAÑA, S.A.U"
+
+            Case "CAPELLADES"
+                labAddress = "C/ Call, 64" & vbCrLf & _
+                             "08786 Capellades" & vbCrLf & _
+                             "(Barcelona) SPAIN" & vbCrLf & _
+                             "SCHNEIDER ELECTRIC ESPAÑA, S.A.U"
+
+            Case "SARRE UNION"
+                labAddress = "52, route de Phalsbourg BP106" & vbCrLf & _
+                             "67269 Sarre Union" & vbCrLf & _
+                             "CEDEX FRANCE" & vbCrLf & _
+                             "SAREL APPAREILLAGE ELECTRIQUE, S.A.S"
+
+            Case Else
+                labAddress = " "
+        End Select
+
+        Call UpdateTextControl("LabAddress", labAddress)
+        UpdateLabEquipmentTables
+        Exit Sub
+        
+    End If
+        
+    If ContentControl.Title = "CustomerSelector" Then
+    
+        Dim customer As String
+        customer = ContentControl.Range.Text
+    
+        Dim CustPosition As String
+        
+        Dim CustEmail As String
+    
+        Select Case customer
+    
+            Case "Francisco FERNÁNDEZ"
+                CustPosition = "Senior Project Quality Leader"
+                
+                CustEmail = "francisco.fernandez@se.com"
+    
+            Case "Francisco-Javier CASAS"
+                CustPosition = "Quality Control Multi Skilled"
+                
+                CustEmail = "francisco-javier.casas@se.com"
+    
+            Case "Joan PONCE"
+                CustPosition = "Quality Control Multi Skilled"
+                
+                CustEmail = "joan.ponce@se.com"
+    
+            Case "Queralt BADÍA"
+                CustPosition = "Customer Satisfaction & Quality Manager"
+                
+                CustEmail = "Queralt.Badia@se.com"
+    
+            Case "Lino VILLEGAS"
+                CustPosition = "Supply Quality Engineer"
+                
+                CustEmail = "lino.villegas@se.com"
+    
+            Case "Ana Gisela CERPA"
+                CustPosition = "Offer Quality Engineer"
+               
+                CustEmail = "ana.cerpa@se.com"
+    
+            Case "Andreu POCH"
+                CustPosition = "Manufacturing Quality Assurance Senior Engineer"
+                
+                CustEmail = "andreu.poch@se.com"
+
+    
+            Case "Alvar VIDAL"
+                CustPosition = "Project manager calidad & Gestor de reclamaciones"
+                
+                CustEmail = "alvar.vidal@se.com"
+    
+            Case "Claire SCHNEIDER"
+                CustPosition = "Project Quality Leader"
+                
+                CustEmail = "claire.schneider@se.com"
+    
+            Case "Christelle DAGNEAUX"
+                CustPosition = "Manufacturing Quality Assurance – Suppliers"
+                
+                CustEmail = "christelle.dagneaux@se.com"
+    
+            Case "Philippe GOETTMANN"
+                CustPosition = "Manufacturing Quality Assurance – Suppliers"
+                
+                CustEmail = "philippe_goettmann@se.com"
+    
+            Case "Pamela CANNEAUX"
+                CustPosition = "Pilote Satisfaction Clients"
+                
+                CustEmail = "pamela.canneaux@se.com"
+    
+            Case "Jean Louis BRAUN"
+                CustPosition = "Team Leader AQPP"
+                
+                CustEmail = "jean-louis_braun@se.com"
+    
+            Case "Roland MAURER"
+                CustPosition = "SAREL Factory Quality Manager"
+                
+                CustEmail = "Roland_maurer@se.com"
+    
+            Case "José María CASTELLTORT"
+                CustPosition = "Capellades - Molins Factory Quality Manager"
+               
+                CustEmail = "Josep-maria.castelltort@se.com"
+    
+            Case "Alfons BOLADERAS"
+                CustPosition = "Technical Electromechanic / electrotechnology"
+               
+                CustEmail = "Alfons.boladeras@se.com"
+    
+            Case "Francisco ALFARO"
+                CustPosition = "Test and Expert Leader UE Laboratories"
+                
+                CustEmail = "Francisco.alfaro@se.com"
+    
+            Case "Francine LAGUNA"
+                CustPosition = "Certification Leader"
+                
+                CustEmail = "francine.laguna@se.com"
+    
+            Case "Francisco MERINO"
+                CustPosition = "Contractors & Panel Builders & OEM´s Manager"
+                
+                CustEmail = "francesc.merino@se.com"
+    
+            Case "Marion REB"
+                CustPosition = "Quality Manager for the UE Energy Management Offering"
+                
+                CustEmail = "marion.reb@se.com"
+    
+            Case "Manon TRITSCHER"
+                CustPosition = "Supplier Quality Assurance"
+                
+                CustEmail = "manon.tritscher@se.com"
+    
+            Case "Dario SANCHO"
+                CustPosition = "Suppliers Manufacturing Quality Assurance"
+              
+                CustEmail = "dario.sancho@se.com"
+    
+            Case "Thomas GRESSEL"
+                CustPosition = "Intermediate Methods Technician"
+               
+                CustEmail = "thomas.gressel@se.com"
+    
+            Case "Clément DECKER"
+                CustPosition = "Quality Inspector"
+                
+                CustEmail = "clement.decker@se.com"
+    
+            Case "Juan Ramón TAMAYO"
+                CustPosition = "Purchasing Technician"
+                
+                CustEmail = "juan-ramon.tamayo@se.com"
+            
+    
+            Case "Domenec MARSAL"
+                CustPosition = "Customer Complaint & Continuous Improvement Management"
+                CustEmail = "domenec.marsal@se.com"
+    
+            Case Else
+                CustPosition = " "
+                
+                CustEmail = " "
+    
+        End Select
+
+    
+        Call UpdateTextControl("CustomerPosition", CustPosition)
+        Call UpdateTextControl("CustomerEmail", CustEmail)
+    
+        Exit Sub
+    End If
+    
+    If UCase$(ContentControl.Title) = "MOUNTING_TYPE" Then
+        RefreshFaceSelectorAfterMountingChange
+        UpdateEnclosureTimeFromSurface
+        UpdateFaceTimeTable
+        UpdateNozzleAndFlow_IPX56
+        UpdateDisclaimerDown
+        Exit Sub
+    End If
+    
+    If ContentControl.Tag = "FINAL_RESULT_END" Then
+        FormatFinalResult ContentControl
+    End If
+    
+    
+End Sub
+Public Sub FormatFinalResult(cc As ContentControl)
+
+    Dim txt As String
+    txt = Trim(cc.Range.Text)
+
+    ' Limpiar formato previo
+    With cc.Range.Font
+        .Bold = False
+        .Italic = False
+        .Color = wdColorAutomatic
+    End With
+
+    Select Case txt
+
+        Case "SELECT FINAL RESULT"
+            With cc.Range.Font
+                .Bold = False
+                .Italic = True
+                .Color = RGB(128, 128, 128) ' Gris
+            End With
+
+        Case "PASS"
+            With cc.Range.Font
+                .Bold = True
+                .Italic = False
+                .Color = RGB(0, 176, 80) ' Verde tipo Office (muy similar al de tu captura)
+            End With
+
+        Case "FAIL"
+            With cc.Range.Font
+                .Bold = True
+                .Italic = False
+                .Color = RGB(192, 0, 0) ' Rojo Office
+            End With
+
+        Case "ND/R"
+            With cc.Range.Font
+                .Bold = True
+                .Italic = False
+                .Color = RGB(0, 112, 192) ' Azul Office
+            End With
+
+    End Select
+
+End Sub
+Private Sub UpdateDisclaimerDown()
+    Dim showIt As Boolean
+    showIt = IsFloorMounted()
+
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = "DISCLAIMER_DOWN" Then
+            cc.Range.Font.Hidden = Not showIt
+        End If
+    Next cc
+End Sub
+
+
+Private Sub InitSelectorTestOnOpen()
+    Dim cc As ContentControl
+    Dim v As String
+
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = "SELECTOR_TEST" Then
+
+            v = CleanCCText(cc.Range.Text)
+
+            If cc.ShowingPlaceholderText Or Len(v) = 0 Then
+                SafeSetCCRangeText cc, "Add value"
+                v = "Add value"
+            End If
+
+            ColorizeSelectorTest cc
+        End If
+    Next cc
+End Sub
+
+
+
+Sub SetPlaceholder(ctrlTitle As String, placeholderText As String)
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = ctrlTitle Then
+            If cc.ShowingPlaceholderText _
+               Or Len(Trim(Replace(cc.Range.Text, ChrW(160), ""))) = 0 Then
+                SafeSetCCRangeText cc, ""
+                cc.SetPlaceholderText Text:=placeholderText
+            End If
+            Exit Sub
+        End If
+    Next cc
+End Sub
+
+Private Sub Document_Open()
+
+    SetPlaceholder "TestStartDate", "Select date"
+    SetPlaceholder "TestFinishDate", "Select date"
+    SetPlaceholder "DateReceipt", "Select date"
+    SetPlaceholder "TestReportDate", "Select date"
+    
+
+    SetPlaceholder "Rev_History_Date1", "Select date"
+    SetPlaceholder "Rev_History_Date2", "Select date"
+    SetPlaceholder "Rev_History_Date3", "Select date"
+    SetPlaceholder "Rev_History_Date4", "Select date"
+    SetPlaceholderAll "APPROVER", "Choose approver"
+    SetPlaceholder "IP_SELECTOR", "Select IP Degree"
+    SetPlaceholder "FACE_SELECTOR", ""
+    SetFaceSelectorDisplay GetDefaultAllFacesLabel()
+    SetPlaceholder "MOUNTING_TYPE", "Select type"
+    SetPlaceholder "FAMILY_PRODUCT", "Select family product"
+    SetPlaceholder "IP_SHOWER", "-"
+    SetPlaceholder "Datetraceability", "Select date"
+    SetPlaceholder "Reference", "Type reference"
+    UpdateIPTables
+    SyncIPShower
+    UpdateSprayTiltFromIPSelector
+    UpdateFaceTimeTable
+    InitSelectorTestOnOpen
+    UpdateDisclaimerDown
+    UpdateLabEquipmentTables
+
+
+
+End Sub
+Private Sub SyncIPShower()
+    Dim v As String
+    v = GetCCTextByTitle("IP_SELECTOR")
+
+    If UCase$(v) Like "*SELECT*" Then v = "-"
+
+    SetCCTextByTitle "IP_SHOWER", v
+
+    
+End Sub
+
+
+
+Private Sub UpdateEnclosureSurface()
+    Dim h_mm As Double, w_mm As Double, d_mm As Double
+    h_mm = GetCCNumber("ENC_HEIGHT")
+    w_mm = GetCCNumber("ENC_WIDTH")
+    d_mm = GetCCNumber("ENC_DEPTH")
+
+    If h_mm <= 0 Or w_mm <= 0 Or d_mm <= 0 Then
+        SetCCTextByTitleSafe "ENC_SURFACE", ""
+        Exit Sub
+    End If
+
+    Dim h As Double, w As Double, d As Double
+    h = h_mm / 1000#
+    w = w_mm / 1000#
+    d = d_mm / 1000#
+
+    Dim s As Double
+    s = 2# * (h * w + h * d + w * d)
+
+    SetCCTextByTitleSafe "ENC_SURFACE", Format(s, "0.00")
+End Sub
+
+Private Function GetCCNumber(ByVal ccTitle As String) As Double
+    Dim txt As String
+    txt = GetCCTextByTitle(ccTitle)
+
+    txt = Replace(txt, " ", "")
+    txt = Replace(txt, Chr(160), "")
+    txt = Replace(txt, ",", Application.International(wdDecimalSeparator))
+    txt = Replace(txt, ".", Application.International(wdDecimalSeparator))
+
+    If Len(txt) = 0 Or Not IsNumeric(txt) Then
+        GetCCNumber = 0
+    Else
+        GetCCNumber = CDbl(txt)
+    End If
+End Function
+
+Private Sub SetCCTextByTitleSafe(ByVal ccTitle As String, ByVal newValue As String)
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = ccTitle Then
+            SafeSetCCRangeText cc, newValue
+            Exit Sub
+        End If
+    Next cc
+End Sub
+
+
+Private Sub SetCCTextByTitle(ByVal ccTitle As String, ByVal newValue As String)
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = ccTitle Then
+            SafeSetCCRangeText cc, newValue
+            Exit Sub
+        End If
+    Next cc
+End Sub
+
+
+Private Sub UpdateTextControl(ctrlTitle As String, newValue As String)
+    Dim cc As ContentControl
+    For Each cc In ThisDocument.ContentControls
+        If cc.Title = ctrlTitle Then
+            SafeSetCCRangeText cc, newValue
+            Exit Sub
+        End If
+    Next cc
+End Sub
+
+

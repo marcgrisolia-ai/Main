@@ -1,0 +1,78 @@
+row,classification,text_joined
+108,mixed,test parameter and results    requiered samples  tested
+109,execution,1 2 3
+110,execution,5.1 proteccion against access to hazardous parts  (meaning for the protection of equipment) <openpyxl.worksheet.formula.arrayformula object at 0x13791aca0>
+111,supporting_or_layout,
+112,execution,diameter of probe mm <openpyxl.worksheet.formula.arrayformula object at 0x13791eac0>
+113,execution,force n <openpyxl.worksheet.formula.arrayformula object at 0x137921220>
+114,supporting_or_layout,acceptance conditions en 60529    
+115,results,<openpyxl.worksheet.formula.arrayformula object at 0x13793a040> p/f p
+116,execution,test according to the standard iec 62208
+117,results,probe no penetrates in the enclosure p/f p
+118,supporting_or_layout,       
+119,execution,5.2 protection against solid foreign objets  (meaning for the protection of persons)    
+120,supporting_or_layout,
+121,execution,"13.2 test conditions for first characteristic numerals 1, 2, 3, 4   ±"
+122,mixed,the object probe is pushed against any openings of the enclosure with the force specified. p/f p
+123,supporting_or_layout,
+124,execution,  diameter of probe mm <openpyxl.worksheet.formula.arrayformula object at 0x137944eb0>
+125,execution,force n <openpyxl.worksheet.formula.arrayformula object at 0x137947610>
+126,supporting_or_layout,
+127,results,13.3 acceptance conditions
+128,results,the protection is satisfactory if the full diameter of the probe specified does not pass through any opening. p/f p  
+129,supporting_or_layout,
+130,execution,13.4 ip5x protection degree  
+131,supporting_or_layout,
+132,mixed,"category 1: enclosures where the normal working cycle of the equipment causes reductions in air pressure within the enclosure below that of the surrounding air, for example, due to thermal cycling effects. p/f p"
+133,supporting_or_layout,
+134,execution,the depression no exceed 2 kpa (20 mbar) mbar ≤ 2 kpa (20 mbar)
+135,supporting_or_layout,
+136,execution,"if an extraction rate of 40 to 60 volumes per hour is obtained the duration of the test is 2 h. h 2h =iferror((y138-y137),""-"") =iferror((ac138-ac137),""-"") =iferror((ag138-ag137),""-"")"
+137,execution,start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+138,execution,end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+139,supporting_or_layout,
+140,execution,"the extraction rate is < 40 volumes per hour, the test is continued until 80 volumes have been drawn through, or a period of 8 h has elapsed. h continued until 80 volumes have been drawn through, or a period of 8 h =iferror((y142-y141),""-"") =iferror((ac142-ac141),""-"") =iferror((ag142-ag141),""-"")"
+141,execution,start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+142,execution,end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+143,supporting_or_layout,     
+144,supporting_or_layout,"the results are referred exclusively to the sample, product or material delivered to the laboratory, as indicated in the paragraph regarding the description of the material received, and tested under the conditions described in this document. this document is confidential and property of schneider electric and universal enclosures division."
+145,supporting_or_layout,"without the approval of the schneider electric laboratory, this report should not be reproduced, except when reproduced in full  to provide assurance that parts of a report are not taken out of context."
+146,supporting_or_layout,=a1
+147,mixed,test parameter and results    requiered samples  tested
+148,execution,1 2 3
+149,supporting_or_layout,     
+150,execution,13.4 ip5x protection degree
+151,supporting_or_layout,
+152,mixed,category 2: enclosures where no pressure difference relative to the surrounding air is present. p/f p
+153,supporting_or_layout,     
+154,execution,"the test shall be continued for a period of  h 8 h =iferror((y156-y155),""-"") =ac156-ac155 =ag156-ag155"
+155,execution,start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+156,execution,end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+157,supporting_or_layout,
+158,results,13.5.2 acceptance conditions for first characteristic numeral 5    
+159,supporting_or_layout,according to iec 60529
+160,supporting_or_layout,
+161,results,"the protection is satisfactory if, on inspection, talcum powder has not accumulated in a
+quantity or location such that, as with any other kind of dust, it could interfere with the correct
+operation of the equipment or impair safety. except for special cases to be clearly specified in the relevant product standard, no dust shall deposit where it could lead to tracking along the creepage distances. p/f p"
+162,supporting_or_layout,
+163,supporting_or_layout,according to iec 62208
+164,results,"after the test, talcum powder shall not form deposits of more than 1 g/m2. ≤ 1 g/m2. indicar el peso del cristal antes y después + polvo en report remark"
+165,supporting_or_layout,
+166,results,according to iec 62208 p <openpyxl.worksheet.formula.arrayformula object at 0x137a21670> <openpyxl.worksheet.formula.arrayformula object at 0x137a216d0> <openpyxl.worksheet.formula.arrayformula object at 0x137a21730>
+167,supporting_or_layout,
+168,execution,ipx6 protection degree (with depression)    
+169,supporting_or_layout,
+170,execution,  mbar ≤ 2 kpa (20 mbar)
+171,supporting_or_layout,
+172,execution,"if an extraction rate of 40 to 60 volumes per hour is obtained the duration of the test is 2 h. h 2h =iferror(y174-y173,""---"") =iferror(ac174-ac173,""---"") =iferror(ag174-ag173,""---"")"
+173,execution,start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+174,execution,end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+175,supporting_or_layout,
+176,execution,"the extraction rate is < 40 volumes per hour, the test is continued until 80 volumes have been drawn through, or a period of 8 h has elapsed. h continued until 80 volumes have been drawn through, or a period of 8 h =iferror(y178-y177,""---"") =iferror(ac178-ac177,""---"") =iferror(ag178-ag177,""---"")"
+177,execution,start date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+178,execution,end date (dd/mm/yyyy hh:mm) (dd/mm/yyyy hh:mm)
+179,supporting_or_layout,   
+180,results,13.6.2 acceptance conditions
+181,results,the protection is satisfactory if no deposit of dust is observable inside the enclosure at the end of the test. p/f p
+182,results,conclusion   
